@@ -2,97 +2,158 @@
 <html lang="ro">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
     <title>Country Founder · Quiz cu harta lumii</title>
     <meta name="description" content="Găsește țările pe harta lumii cât mai repede. Cu cât răspunzi mai repede, cu atât primești mai multe puncte." />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23cfe6f5' stroke='%23264653' stroke-width='2'/%3E%3Cpath d='M9 12c3-3 6-1 7 1s4 2 6 0M8 19c2 2 5 3 8 1s5-1 7 1' fill='none' stroke='%232a9d8f' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23007aff'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M7 16h18M16 7c3 3 3 15 0 18M16 7c-3 3-3 15 0 18' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E" />
   </head>
   <body>
-    <div id="app">
-      <header class="hud" id="hud" hidden>
-        <div class="hud-prompt">
-          <span class="hud-label">Găsește</span>
-          <strong id="prompt-name">—</strong>
-          <span class="difficulty" id="prompt-difficulty"></span>
-        </div>
-        <div class="hud-stats">
-          <div class="stat"><span class="stat-label">Întrebare</span><span id="stat-progress">0/0</span></div>
-          <div class="stat"><span class="stat-label">Timp</span><span id="stat-time">0.0s</span></div>
-          <div class="stat"><span class="stat-label">Valoare</span><span id="stat-value">+1000</span></div>
-          <div class="stat stat-score"><span class="stat-label">Scor</span><span id="stat-score">0</span></div>
-          <button class="btn btn-ghost" id="btn-skip" type="button" title="Arată răspunsul și treci mai departe (0 puncte)">Sari peste</button>
-          <button class="btn btn-ghost" id="btn-quit" type="button" title="Înapoi la meniu">✕</button>
-        </div>
-      </header>
+    <!-- Simboluri SVG (în stilul SF Symbols), folosite cu <use href="#i-..."> -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.8 2.6 2.8 15.4 0 18M12 3c-2.8 2.6-2.8 15.4 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+      <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9.5v4l2.5 2M9.5 3h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.2l2.6 5.6 6.1.7-4.5 4.2 1.2 6.1L12 16.8l-5.4 3 1.2-6.1-4.5-4.2 6.1-.7z" fill="currentColor"/></symbol>
+      <symbol id="i-xmark" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2L18.5 7.8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+      <symbol id="i-location" viewBox="0 0 24 24"><path d="M20 4L4 11l7 2 2 7z" fill="currentColor"/></symbol>
+      <symbol id="i-forward" viewBox="0 0 24 24"><path d="M5 6l7 6-7 6zM12 6l7 6-7 6z" fill="currentColor"/></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 01-10 0zM7 6H4v1.5A3.5 3.5 0 007.5 11M17 6h3v1.5a3.5 3.5 0 01-3.5 3.5M12 14v3M8.5 20h7M10 17h4v3h-4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+      <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 11V5.5a1.5 1.5 0 013 0V10m0-1.5V4a1.5 1.5 0 013 0v6m0-3.5a1.5 1.5 0 013 0V13a7 7 0 01-7 7h-.5a6 6 0 01-4.9-2.6L4 13.6a1.5 1.5 0 012.4-1.8L8 13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </svg>
 
+    <div id="app">
       <main class="map-wrap">
         <svg id="map" role="img" aria-label="Harta lumii"></svg>
-        <div class="zoom-controls" aria-label="Zoom">
-          <button class="btn btn-round" id="zoom-in" type="button" aria-label="Mărește">+</button>
-          <button class="btn btn-round" id="zoom-out" type="button" aria-label="Micșorează">−</button>
-          <button class="btn btn-round" id="zoom-reset" type="button" aria-label="Resetează zoom-ul">⟲</button>
+
+        <!-- Bara de joc: panou flotant translucid -->
+        <header class="hud material" id="hud" hidden>
+          <div class="hud-top">
+            <div class="hud-prompt">
+              <span class="caption">Găsește</span>
+              <div class="prompt-line">
+                <strong id="prompt-name">—</strong>
+                <span class="difficulty" id="prompt-difficulty"></span>
+              </div>
+            </div>
+            <div class="hud-actions">
+              <button class="pill-btn" id="btn-skip" type="button" title="Arată răspunsul și treci mai departe (0 puncte)">
+                <svg class="sym"><use href="#i-forward" /></svg><span>Sari peste</span>
+              </button>
+              <button class="icon-btn" id="btn-quit" type="button" aria-label="Înapoi la meniu" title="Înapoi la meniu">
+                <svg class="sym"><use href="#i-xmark" /></svg>
+              </button>
+            </div>
+          </div>
+          <div class="hud-stats">
+            <div class="stat"><span class="caption">Întrebare</span><span class="value" id="stat-progress">0/0</span></div>
+            <div class="stat"><span class="caption">Timp</span><span class="value" id="stat-time">0.0s</span></div>
+            <div class="stat"><span class="caption">Valoare</span><span class="value tint-orange" id="stat-value">+1000</span></div>
+            <div class="stat"><span class="caption">Scor</span><span class="value tint-blue" id="stat-score">0</span></div>
+          </div>
+          <div class="progress" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+        </header>
+
+        <!-- Controale de zoom, grupate ca în Apple Maps -->
+        <div class="zoom-controls material" aria-label="Zoom">
+          <button id="zoom-in" type="button" aria-label="Mărește"><svg class="sym"><use href="#i-plus" /></svg></button>
+          <button id="zoom-out" type="button" aria-label="Micșorează"><svg class="sym"><use href="#i-minus" /></svg></button>
+          <button id="zoom-reset" type="button" aria-label="Arată toată harta"><svg class="sym"><use href="#i-location" /></svg></button>
         </div>
-        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+        <div class="toast material" id="toast" role="status" aria-live="polite">
+          <svg class="sym toast-icon"><use id="toast-icon" href="#i-check" /></svg><span id="toast-text"></span>
+        </div>
         <div class="hover-name" id="hover-name"></div>
       </main>
 
+      <!-- Ecran de start -->
       <section class="overlay" id="screen-start">
-        <div class="card">
-          <h1>Country <span>Founder</span></h1>
-          <p class="lead">
-            Pe hartă se văd doar granițele. Primești pe rând <b><span id="questions-count">30</span> de țări</b> și trebuie
-            să dai click pe fiecare cât mai repede. Țările găsite se colorează în verde.
+        <div class="sheet">
+          <div class="app-icon"><svg class="sym"><use href="#i-globe" /></svg></div>
+          <h1>Country Founder</h1>
+          <p class="subtitle">
+            Pe hartă se văd doar granițele. Găsește <b><span id="questions-count">30</span> de țări</b>, una câte una,
+            cât mai repede.
           </p>
-          <ul class="rules">
-            <li><b>Timpul contează:</b> 1.000 de puncte dacă răspunzi în primele 1,5 secunde, apoi tot mai puține, până la 100 la 15 secunde.</li>
-            <li><b>Și țara contează:</b> <span class="difficulty" data-level="1">★☆☆</span> cunoscută ×1,
-              <span class="difficulty" data-level="2">★★☆</span> mai puțin cunoscută ×1,5,
-              <span class="difficulty" data-level="3">★★★</span> mică sau greu de găsit ×2.</li>
-            <li>Statele prea mici ca să poată fi găsite pe hartă (de exemplu, Vatican, Monaco sau insulele din Pacific) nu intră în joc.</li>
-            <li><b>Greșelile costă:</b> fiecare greșeală înjumătățește punctele. După 3 greșeli, țara îți este arătată și primești 0 puncte.</li>
-            <li>Mărește harta cu rotița mouse-ului, cu degetele sau cu butoanele +/−.</li>
+
+          <ul class="inset-list">
+            <li>
+              <span class="badge bg-blue"><svg class="sym"><use href="#i-timer" /></svg></span>
+              <div><b>Timpul contează</b><small>1.000 de puncte în primele 1,5 secunde, apoi tot mai puține, până la 100 la 15 secunde.</small></div>
+            </li>
+            <li>
+              <span class="badge bg-orange"><svg class="sym"><use href="#i-star" /></svg></span>
+              <div><b>Și țara contează</b><small>
+                <span class="difficulty" data-level="1">★☆☆</span> cunoscută ×1 ·
+                <span class="difficulty" data-level="2">★★☆</span> ×1,5 ·
+                <span class="difficulty" data-level="3">★★★</span> greu de găsit ×2</small></div>
+            </li>
+            <li>
+              <span class="badge bg-red"><svg class="sym"><use href="#i-xmark" /></svg></span>
+              <div><b>Greșelile costă</b><small>Fiecare greșeală înjumătățește punctele. După 3 greșeli, țara îți este arătată.</small></div>
+            </li>
+            <li>
+              <span class="badge bg-green"><svg class="sym"><use href="#i-hand" /></svg></span>
+              <div><b>Mărește harta</b><small>Cu rotița mouse-ului, cu două degete sau cu butoanele +/−. Statele foarte mici nu intră în joc.</small></div>
+            </li>
           </ul>
-          <div class="actions">
-            <button class="btn btn-primary" id="btn-start" type="button">Începe jocul</button>
-            <button class="btn" id="btn-board" type="button">🏆 Clasament</button>
+
+          <div class="buttons">
+            <button class="btn btn-filled" id="btn-start" type="button"><svg class="sym"><use href="#i-play" /></svg>Începe jocul</button>
+            <button class="btn btn-gray" id="btn-board" type="button"><svg class="sym"><use href="#i-trophy" /></svg>Clasament</button>
           </div>
         </div>
       </section>
 
+      <!-- Ecran final -->
       <section class="overlay" id="screen-end" hidden>
-        <div class="card">
-          <h2>Joc terminat</h2>
-          <p class="final-score"><span id="end-score">0</span> puncte</p>
-          <div class="summary">
+        <div class="sheet">
+          <p class="caption center">Joc terminat</p>
+          <p class="final-score" id="end-score">0</p>
+          <p class="center secondary">puncte</p>
+
+          <div class="stat-grid">
             <div><span id="end-correct">0</span><small>ghicite</small></div>
             <div><span id="end-accuracy">0%</span><small>din prima</small></div>
             <div><span id="end-avg">0s</span><small>timp mediu</small></div>
           </div>
+
           <div class="missed" id="end-missed"></div>
+
           <form class="save-form" id="save-form" autocomplete="on">
-            <label for="player-name">Numele tău pentru clasament</label>
+            <label for="player-name" class="caption">Numele tău pentru clasament</label>
             <div class="save-row">
               <input id="player-name" name="nickname" maxlength="20" placeholder="ex. Alex" required />
-              <button class="btn btn-accent" id="btn-save" type="submit">Salvează scorul</button>
+              <button class="btn btn-filled btn-compact" id="btn-save" type="submit">Salvează</button>
             </div>
           </form>
           <p class="rank" id="end-rank"></p>
           <div id="end-board"></div>
-          <div class="actions">
-            <button class="btn btn-primary" id="btn-again" type="button">Joacă din nou</button>
-            <button class="btn" id="btn-menu" type="button">Meniu</button>
+
+          <div class="buttons">
+            <button class="btn btn-filled" id="btn-again" type="button"><svg class="sym"><use href="#i-play" /></svg>Joacă din nou</button>
+            <button class="btn btn-gray" id="btn-menu" type="button">Meniu</button>
           </div>
         </div>
       </section>
 
+      <!-- Clasament -->
       <section class="overlay" id="screen-board" hidden>
-        <div class="card">
-          <h2>🏆 Clasament</h2>
-          <p class="lead">Cele mai bune scoruri pentru o sesiune de 30 de țări.</p>
+        <div class="sheet">
+          <div class="sheet-nav">
+            <button class="link-btn" id="btn-board-back" type="button"><svg class="sym"><use href="#i-back" /></svg>Înapoi</button>
+          </div>
+          <h1 class="title-left">Clasament</h1>
+          <p class="subtitle left">Cele mai bune scoruri pentru o sesiune de 30 de țări.</p>
           <div id="board-list"></div>
-          <div class="actions">
-            <button class="btn btn-primary" id="btn-board-play" type="button">Joacă</button>
-            <button class="btn" id="btn-board-back" type="button">Înapoi</button>
+          <div class="buttons">
+            <button class="btn btn-filled" id="btn-board-play" type="button"><svg class="sym"><use href="#i-play" /></svg>Joacă</button>
           </div>
         </div>
       </section>

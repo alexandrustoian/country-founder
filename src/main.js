@@ -45,7 +45,7 @@ const playableNodes = () => root.selectAll('.country:not(.other)');
 // ---------------------------------------------------------------------------
 const zoomBehavior = d3zoom()
   .scaleExtent([1, 60])
-  .translateExtent([[0, 0], [WIDTH, HEIGHT]])
+  .translateExtent([[-40, -160], [WIDTH + 40, HEIGHT + 40]])
   .clickDistance(5)
   .on('zoom', (event) => {
     root.attr('transform', event.transform);
@@ -53,7 +53,15 @@ const zoomBehavior = d3zoom()
 svg.call(zoomBehavior).on('dblclick.zoom', null);
 $('zoom-in').addEventListener('click', () => svg.transition().duration(250).call(zoomBehavior.scaleBy, 1.8));
 $('zoom-out').addEventListener('click', () => svg.transition().duration(250).call(zoomBehavior.scaleBy, 1 / 1.8));
-$('zoom-reset').addEventListener('click', () => svg.transition().duration(400).call(zoomBehavior.transform, zoomIdentity));
+// Pe ecrane înguste (telefon în portret) harta pornește mărită, ca să umple mai mult din ecran
+function homeTransform() {
+  const { clientWidth: cw, clientHeight: ch } = svg.node();
+  const s = Math.min(cw / WIDTH, ch / HEIGHT);
+  const k = Math.max(1, Math.min(3, (0.62 * ch) / (HEIGHT * s)));
+  if (k === 1) return zoomIdentity;
+  return zoomIdentity.translate(WIDTH / 2, HEIGHT / 2).scale(k).translate(-WIDTH * 0.52, -HEIGHT * 0.48);
+}
+$('zoom-reset').addEventListener('click', () => svg.transition().duration(400).call(zoomBehavior.transform, homeTransform()));
 
 // ---------------------------------------------------------------------------
 // Interfață
@@ -67,6 +75,9 @@ const ui = {
   value: $('stat-value'),
   score: $('stat-score'),
   toast: $('toast'),
+  toastText: $('toast-text'),
+  toastIcon: $('toast-icon'),
+  progressFill: $('progress-fill'),
   hoverName: $('hover-name'),
   start: $('screen-start'),
   end: $('screen-end'),
@@ -85,11 +96,27 @@ function show(screen) {
   ui.hud.hidden = screen !== null;
 }
 
+const TOAST_ICONS = { good: '#i-check', bad: '#i-xmark', info: '#i-forward' };
 function toast(text, kind) {
-  ui.toast.textContent = text;
-  ui.toast.className = `toast show ${kind}`;
+  ui.toastText.textContent = text;
+  ui.toastIcon.setAttribute('href', TOAST_ICONS[kind] || '#i-check');
+  ui.toast.className = `toast material show ${kind}`;
   clearTimeout(toast.timer);
-  toast.timer = setTimeout(() => (ui.toast.className = 'toast'), 1700);
+  toast.timer = setTimeout(() => (ui.toast.className = 'toast material'), 1700);
+}
+
+// Numărătoare animată pentru scorul final
+function countUp(el, to) {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || to === 0) return (el.textContent = fmt(to));
+  const start = performance.now();
+  const dur = 900;
+  const step = (now) => {
+    const p = Math.min(1, (now - start) / dur);
+    el.textContent = fmt(Math.round(to * (1 - (1 - p) ** 3)));
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
 }
 
 // ---------------------------------------------------------------------------
@@ -121,7 +148,7 @@ function startGame() {
   playableNodes().classed('correct', false).classed('playable', true);
   ui.score.textContent = '0';
   show(null);
-  svg.call(zoomBehavior.transform, zoomIdentity);
+  svg.call(zoomBehavior.transform, homeTransform());
   nextQuestion();
   requestAnimationFrame(tick);
 }
@@ -138,6 +165,7 @@ function nextQuestion() {
   ui.difficulty.title = `Dificultate: ${DIFFICULTY[c.difficulty].label} (×${DIFFICULTY[c.difficulty].multiplier} puncte)`;
   ui.difficulty.dataset.level = c.difficulty;
   ui.progress.textContent = `${game.index + 1}/${game.queue.length}`;
+  ui.progressFill.style.width = `${(game.index / game.queue.length) * 100}%`;
 }
 
 // Timpul e rotunjit la sutimi, exact cum îl primește serverul
@@ -231,7 +259,8 @@ function finishGame() {
   const firstTry = hits.filter((a) => a.wrong === 0).length;
   const missed = game.queue.filter((c) => !game.correct.has(c.key));
 
-  $('end-score').textContent = fmt(game.score);
+  ui.progressFill.style.width = '100%';
+  countUp($('end-score'), game.score);
   $('end-correct').textContent = `${hits.length}/${total}`;
   $('end-accuracy').textContent = `${Math.round((firstTry / total) * 100)}%`;
   $('end-avg').textContent = `${avg.toFixed(1)}s`;
@@ -278,8 +307,10 @@ function renderBoard(container, rows, highlightId, local) {
       .map(
         (r, i) => `<li class="${r.id === highlightId ? 'me' : ''}">
           <span class="pos">${i + 1}</span>
-          <span class="name">${escapeHtml(r.name)}</span>
-          <span class="meta">${r.correct}/${QUESTIONS_PER_GAME} · ${new Date(r.date).toLocaleDateString('ro-RO')}</span>
+          <span class="who">
+            <span class="name">${escapeHtml(r.name)}</span>
+            <span class="meta">${r.correct}/${QUESTIONS_PER_GAME} țări · ${new Date(r.date).toLocaleDateString('ro-RO')}</span>
+          </span>
           <span class="pts">${fmt(r.score)}</span>
         </li>`,
       )
