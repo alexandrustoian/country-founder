@@ -59,6 +59,15 @@ npm test           # testele pentru punctaj și validarea scorurilor
 npm run data       # regenerează src/data/countries.json (nume, regiuni, dificultate)
 ```
 
+## Publicare pe GitHub Pages
+
+La fiecare push pe ramura `main`, GitHub Actions construiește jocul și îl publică la
+**https://alexandrustoian.github.io/country-founder/** (configurarea e în `.github/workflows/pages.yml`).
+
+Pe GitHub Pages nu rulează serverul Node.js, deci clasamentul e local: fiecare jucător își vede scorurile salvate în browserul lui. Pentru un clasament comun, jocul trebuie găzduit împreună cu serverul (vezi „Rulare locală”).
+
+Ca să funcționeze, o singură dată: în repository, la **Settings → Pages → Build and deployment → Source**, alege **GitHub Actions**.
+
 ## Structura proiectului
 
 ```
