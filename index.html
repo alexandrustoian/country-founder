@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Country Founder · Quiz cu harta lumii</title>
+    <meta name="description" content="Găsește țările pe harta lumii cât mai repede. Cu cât răspunzi mai repede, cu atât primești mai multe puncte." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23cfe6f5' stroke='%23264653' stroke-width='2'/%3E%3Cpath d='M9 12c3-3 6-1 7 1s4 2 6 0M8 19c2 2 5 3 8 1s5-1 7 1' fill='none' stroke='%232a9d8f' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="hud" id="hud" hidden>
+        <div class="hud-prompt">
+          <span class="hud-label">Găsește</span>
+          <strong id="prompt-name">—</strong>
+          <span class="difficulty" id="prompt-difficulty"></span>
+        </div>
+        <div class="hud-stats">
+          <div class="stat"><span class="stat-label">Întrebare</span><span id="stat-progress">0/0</span></div>
+          <div class="stat"><span class="stat-label">Timp</span><span id="stat-time">0.0s</span></div>
+          <div class="stat"><span class="stat-label">Valoare</span><span id="stat-value">+1000</span></div>
+          <div class="stat stat-score"><span class="stat-label">Scor</span><span id="stat-score">0</span></div>
+          <button class="btn btn-ghost" id="btn-skip" type="button" title="Arată răspunsul și treci mai departe (0 puncte)">Sari peste</button>
+          <button class="btn btn-ghost" id="btn-quit" type="button" title="Înapoi la meniu">✕</button>
+        </div>
+      </header>
+
+      <main class="map-wrap">
+        <svg id="map" role="img" aria-label="Harta lumii"></svg>
+        <div class="zoom-controls" aria-label="Zoom">
+          <button class="btn btn-round" id="zoom-in" type="button" aria-label="Mărește">+</button>
+          <button class="btn btn-round" id="zoom-out" type="button" aria-label="Micșorează">−</button>
+          <button class="btn btn-round" id="zoom-reset" type="button" aria-label="Resetează zoom-ul">⟲</button>
+        </div>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        <div class="hover-name" id="hover-name"></div>
+      </main>
+
+      <section class="overlay" id="screen-start">
+        <div class="card">
+          <h1>Country <span>Founder</span></h1>
+          <p class="lead">
+            Pe hartă se văd doar granițele. Primești pe rând <b><span id="questions-count">30</span> de țări</b> și trebuie
+            să dai click pe fiecare cât mai repede. Țările găsite se colorează în verde.
+          </p>
+          <ul class="rules">
+            <li><b>Timpul contează:</b> 1.000 de puncte dacă răspunzi în primele 1,5 secunde, apoi tot mai puține, până la 100 la 15 secunde.</li>
+            <li><b>Și țara contează:</b> <span class="difficulty" data-level="1">★☆☆</span> cunoscută ×1,
+              <span class="difficulty" data-level="2">★★☆</span> mai puțin cunoscută ×1,5,
+              <span class="difficulty" data-level="3">★★★</span> mică sau greu de găsit ×2.</li>
+            <li><b>Greșelile costă:</b> fiecare greșeală înjumătățește punctele. După 3 greșeli, țara îți este arătată și primești 0 puncte.</li>
+            <li>Mărește harta cu rotița mouse-ului, cu degetele sau cu butoanele +/−. Statele foarte mici sunt marcate cu un cerc.</li>
+          </ul>
+          <div class="actions">
+            <button class="btn btn-primary" id="btn-start" type="button">Începe jocul</button>
+            <button class="btn" id="btn-board" type="button">🏆 Clasament</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="overlay" id="screen-end" hidden>
+        <div class="card">
+          <h2>Joc terminat</h2>
+          <p class="final-score"><span id="end-score">0</span> puncte</p>
+          <div class="summary">
+            <div><span id="end-correct">0</span><small>ghicite</small></div>
+            <div><span id="end-accuracy">0%</span><small>din prima</small></div>
+            <div><span id="end-avg">0s</span><small>timp mediu</small></div>
+          </div>
+          <div class="missed" id="end-missed"></div>
+          <form class="save-form" id="save-form" autocomplete="on">
+            <label for="player-name">Numele tău pentru clasament</label>
+            <div class="save-row">
+              <input id="player-name" name="nickname" maxlength="20" placeholder="ex. Alex" required />
+              <button class="btn btn-accent" id="btn-save" type="submit">Salvează scorul</button>
+            </div>
+          </form>
+          <p class="rank" id="end-rank"></p>
+          <div id="end-board"></div>
+          <div class="actions">
+            <button class="btn btn-primary" id="btn-again" type="button">Joacă din nou</button>
+            <button class="btn" id="btn-menu" type="button">Meniu</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="overlay" id="screen-board" hidden>
+        <div class="card">
+          <h2>🏆 Clasament</h2>
+          <p class="lead">Cele mai bune scoruri pentru o sesiune de 30 de țări.</p>
+          <div id="board-list"></div>
+          <div class="actions">
+            <button class="btn btn-primary" id="btn-board-play" type="button">Joacă</button>
+            <button class="btn" id="btn-board-back" type="button">Înapoi</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

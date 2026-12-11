@@ -1,2 +1,69 @@
-# country-founder
-Geography Quizz Game
+# Country Founder
+
+Quiz de geografie cu harta lumii. Pe hartă se văd doar granițele țărilor. Jucătorul primește pe rând **30 de țări** și trebuie să dea click pe fiecare cât mai repede. Țările găsite se colorează în verde. La final, scorul intră într-un **clasament** comun.
+
+## Cum se calculează punctajul
+
+Pentru fiecare țară găsită:
+
+```
+puncte = puncte_după_timp × multiplicator_dificultate ÷ 2^greșeli
+```
+
+- **Timp:** 1000 de puncte dacă răspunzi în primele 1,5 s, apoi scade liniar până la 100 de puncte la 15 s.
+- **Dificultatea țării:** ★☆☆ cunoscută ×1, ★★☆ mai puțin cunoscută ×1,5, ★★★ mică sau greu de găsit ×2.
+- **Greșeli:** fiecare greșeală înjumătățește punctele. După 3 greșeli, țara e arătată și valorează 0 puncte. „Sari peste” arată și el țara, tot cu 0 puncte.
+
+Scorul maxim posibil este 60.000 de puncte. Formula se află în [`src/config.js`](src/config.js) și o folosesc atât jocul, cât și serverul. Serverul recalculează scorul din răspunsuri și respinge scorurile care nu se potrivesc.
+
+## Rulare locală
+
+Ai nevoie de [Node.js](https://nodejs.org) 20 sau mai nou.
+
+```bash
+npm install
+npm run dev        # http://localhost:3000, cu reîncărcare automată
+```
+
+Pentru producție:
+
+```bash
+npm run build      # creează folderul dist/
+npm start          # servește site-ul și API-ul pe portul 3000 (sau $PORT)
+```
+
+Alte comenzi:
+
+```bash
+npm test           # testele pentru punctaj și validarea scorurilor
+npm run data       # regenerează src/data/countries.json (nume, regiuni, dificultate)
+```
+
+## Structura proiectului
+
+```
+index.html              pagina jocului
+src/main.js             harta (D3), logica jocului, ecranele
+src/config.js           numărul de țări și formula de punctaj
+src/leaderboard.js      comunicarea cu API-ul de clasament
+src/style.css           stilurile
+src/data/countries.json cele 196 de țări din joc (generat de scripts/build-data.mjs)
+server/index.js         serverul Express: site + API
+server/validate.js      verificarea scorurilor trimise
+server/store.js         salvarea scorurilor în data/scores.json
+```
+
+## API
+
+- `GET /api/leaderboard?limit=20`: cele mai bune scoruri.
+- `POST /api/scores`: trimite un scor, în formatul `{ name, score, answers: [{ code, seconds, wrong }] }`.
+
+Scorurile se salvează în `data/scores.json`. Calea se poate schimba cu variabila de mediu `SCORES_FILE`. Fișierul nu intră în git.
+
+Dacă site-ul e servit fără server (de exemplu, doar fișierele statice din `dist/`), clasamentul trece automat pe o variantă locală, salvată în browser.
+
+## Date
+
+- Harta vine din [world-atlas](https://github.com/topojson/world-atlas), pe baza datelor Natural Earth 1:50m.
+- Numele țărilor vin din [i18n-iso-countries](https://github.com/michaelwittig/node-i18n-iso-countries).
+- Tuvalu nu apare în harta la scara 1:50m, așa că jocul are 196 de țări.

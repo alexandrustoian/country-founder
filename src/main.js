@@ -1,0 +1,355 @@
+import { geoEqualEarth, geoPath } from 'd3-geo';
+import { select } from 'd3-selection';
+import { zoom as d3zoom, zoomIdentity } from 'd3-zoom';
+import 'd3-transition';
+import { feature } from 'topojson-client';
+import topo from 'world-atlas/countries-50m.json';
+import COUNTRIES from './data/countries.json';
+import { QUESTIONS_PER_GAME, MAX_WRONG, DIFFICULTY, pointsFor, NAME_MAX_LENGTH } from './config.js';
+import { fetchLeaderboard, submitScore } from './leaderboard.js';
+import './style.css';
+
+// ---------------------------------------------------------------------------
+// Harta
+// ---------------------------------------------------------------------------
+const WIDTH = 1000;
+const HEIGHT = 520;
+const SMALL_AREA = 22; // px² în viewBox: sub acest prag, țara primește un cerc marker
+
+const featureKey = (f) => (f.id ? f.id : `name:${f.properties.name}`);
+const features = feature(topo, topo.objects.countries).features;
+const byKey = new Map(COUNTRIES.map((c) => [c.key, c]));
+
+const $ = (id) => document.getElementById(id);
+const svg = select('#map').attr('viewBox', `0 0 ${WIDTH} ${HEIGHT}`);
+const root = svg.append('g');
+
+const projection = geoEqualEarth().fitExtent([[8, 8], [WIDTH - 8, HEIGHT - 8]], { type: 'Sphere' });
+const path = geoPath(projection);
+let currentK = 1;
+
+function drawMap() {
+  root.append('path').attr('class', 'sphere').attr('d', path({ type: 'Sphere' }));
+  root
+    .append('g')
+    .selectAll('path')
+    .data(features)
+    .join('path')
+    .attr('class', (f) => (byKey.has(featureKey(f)) ? 'country' : 'country other'))
+    .attr('data-key', featureKey)
+    .attr('d', path);
+
+  // Cercuri pentru statele foarte mici (Vatican, Monaco, insule...)
+  const small = features.filter((f) => byKey.has(featureKey(f)) && path.area(f) < SMALL_AREA);
+  root
+    .append('g')
+    .selectAll('circle')
+    .data(small)
+    .join('circle')
+    .attr('class', 'marker')
+    .attr('data-key', featureKey)
+    .attr('cx', (f) => path.centroid(f)[0])
+    .attr('cy', (f) => path.centroid(f)[1]);
+  updateMarkerSize();
+}
+
+function updateMarkerSize() {
+  root.selectAll('circle.marker').attr('r', 4.2 / Math.sqrt(currentK) + 1.2 / currentK);
+}
+
+const nodesFor = (key) => root.selectAll(`[data-key="${CSS.escape(String(key))}"]`);
+const playableNodes = () => root.selectAll('.country:not(.other), .marker');
+
+// ---------------------------------------------------------------------------
+// Zoom
+// ---------------------------------------------------------------------------
+const zoomBehavior = d3zoom()
+  .scaleExtent([1, 60])
+  .translateExtent([[0, 0], [WIDTH, HEIGHT]])
+  .clickDistance(5)
+  .on('zoom', (event) => {
+    currentK = event.transform.k;
+    root.attr('transform', event.transform);
+    updateMarkerSize();
+  });
+svg.call(zoomBehavior).on('dblclick.zoom', null);
+$('zoom-in').addEventListener('click', () => svg.transition().duration(250).call(zoomBehavior.scaleBy, 1.8));
+$('zoom-out').addEventListener('click', () => svg.transition().duration(250).call(zoomBehavior.scaleBy, 1 / 1.8));
+$('zoom-reset').addEventListener('click', () => svg.transition().duration(400).call(zoomBehavior.transform, zoomIdentity));
+
+// ---------------------------------------------------------------------------
+// Interfață
+// ---------------------------------------------------------------------------
+const ui = {
+  hud: $('hud'),
+  prompt: $('prompt-name'),
+  difficulty: $('prompt-difficulty'),
+  progress: $('stat-progress'),
+  time: $('stat-time'),
+  value: $('stat-value'),
+  score: $('stat-score'),
+  toast: $('toast'),
+  hoverName: $('hover-name'),
+  start: $('screen-start'),
+  end: $('screen-end'),
+  board: $('screen-board'),
+};
+
+const fmt = (n) => n.toLocaleString('ro-RO');
+const stars = (d) => '★'.repeat(d) + '☆'.repeat(3 - d);
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
+}
+
+function show(screen) {
+  for (const s of [ui.start, ui.end, ui.board]) s.hidden = s !== screen;
+  ui.hud.hidden = screen !== null;
+}
+
+function toast(text, kind) {
+  ui.toast.textContent = text;
+  ui.toast.className = `toast show ${kind}`;
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => (ui.toast.className = 'toast'), 1700);
+}
+
+// ---------------------------------------------------------------------------
+// Jocul
+// ---------------------------------------------------------------------------
+let game = null;
+
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startGame() {
+  game = {
+    queue: shuffle(COUNTRIES.slice()).slice(0, QUESTIONS_PER_GAME),
+    index: -1,
+    score: 0,
+    answers: [], // { code, seconds, wrong, points } — trimise serverului pentru verificare
+    correct: new Set(),
+    wrong: 0,
+    startedAt: 0,
+    locked: false,
+    finished: false,
+    submitted: false,
+  };
+  playableNodes().classed('correct', false).classed('playable', true);
+  ui.score.textContent = '0';
+  show(null);
+  svg.call(zoomBehavior.transform, zoomIdentity);
+  nextQuestion();
+  requestAnimationFrame(tick);
+}
+
+function nextQuestion() {
+  game.index++;
+  if (game.index >= game.queue.length) return finishGame();
+  const c = game.queue[game.index];
+  game.wrong = 0;
+  game.locked = false;
+  game.startedAt = performance.now();
+  ui.prompt.textContent = c.ro;
+  ui.difficulty.textContent = stars(c.difficulty);
+  ui.difficulty.title = `Dificultate: ${DIFFICULTY[c.difficulty].label} (×${DIFFICULTY[c.difficulty].multiplier} puncte)`;
+  ui.difficulty.dataset.level = c.difficulty;
+  ui.progress.textContent = `${game.index + 1}/${game.queue.length}`;
+}
+
+// Timpul e rotunjit la sutimi, exact cum îl primește serverul
+const elapsed = () => Math.round((performance.now() - game.startedAt) / 10) / 100;
+
+function tick() {
+  if (!game || game.finished) return;
+  if (!game.locked) {
+    const t = elapsed();
+    const c = game.queue[game.index];
+    ui.time.textContent = `${t.toFixed(1)}s`;
+    ui.value.textContent = `+${fmt(pointsFor(t, c.difficulty, game.wrong))}`;
+  }
+  requestAnimationFrame(tick);
+}
+
+root.on('click', (event) => {
+  const el = event.target.closest('.playable');
+  if (!el || !game || game.locked || game.finished) return;
+  answer(el.getAttribute('data-key'));
+});
+
+function answer(key) {
+  const target = game.queue[game.index];
+  if (key === target.key) {
+    const t = elapsed();
+    const pts = pointsFor(t, target.difficulty, game.wrong);
+    game.score += pts;
+    game.correct.add(key);
+    game.answers.push({ code: target.code, seconds: t, wrong: game.wrong, points: pts });
+    ui.score.textContent = fmt(game.score);
+    nodesFor(key).classed('correct', true);
+    toast(`Corect! +${fmt(pts)}`, 'good');
+    game.locked = true;
+    setTimeout(nextQuestion, 450);
+    return;
+  }
+  if (game.correct.has(key)) return; // click pe o țară deja ghicită: nu contează
+  game.wrong++;
+  const n = nodesFor(key).classed('wrong', true);
+  setTimeout(() => n.classed('wrong', false), 500);
+  const clicked = byKey.get(key);
+  if (game.wrong >= MAX_WRONG) {
+    toast(`Aceasta e ${clicked.ro}. Uite unde e ${target.ro}.`, 'bad');
+    reveal();
+  } else {
+    toast(`Aceasta e ${clicked.ro}. Mai încearcă!`, 'bad');
+  }
+}
+
+function reveal() {
+  const target = game.queue[game.index];
+  game.locked = true;
+  game.answers.push({ code: target.code, seconds: null, wrong: game.wrong, points: 0 });
+  const n = nodesFor(target.key).classed('reveal', true);
+  setTimeout(() => {
+    n.classed('reveal', false);
+    nextQuestion();
+  }, 1900);
+}
+
+$('btn-skip').addEventListener('click', () => {
+  if (!game || game.locked || game.finished) return;
+  toast(`Uite unde e ${game.queue[game.index].ro}.`, 'info');
+  reveal();
+});
+
+// Numele apare la hover doar pe țările deja ghicite (altfel jocul ar fi prea ușor)
+root.on('mousemove', (event) => {
+  const el = event.target.closest('.correct');
+  if (!el) return ui.hoverName.classList.remove('show');
+  const wrap = ui.hoverName.parentElement.getBoundingClientRect();
+  ui.hoverName.textContent = byKey.get(el.getAttribute('data-key')).ro;
+  ui.hoverName.style.left = `${event.clientX - wrap.left}px`;
+  ui.hoverName.style.top = `${event.clientY - wrap.top}px`;
+  ui.hoverName.classList.add('show');
+});
+root.on('mouseleave', () => ui.hoverName.classList.remove('show'));
+
+// ---------------------------------------------------------------------------
+// Final de joc + clasament
+// ---------------------------------------------------------------------------
+function finishGame() {
+  game.finished = true;
+  game.locked = true;
+  playableNodes().classed('playable', false);
+
+  const total = game.queue.length;
+  const hits = game.answers.filter((a) => a.seconds !== null);
+  const avg = hits.length ? hits.reduce((s, a) => s + a.seconds, 0) / hits.length : 0;
+  const firstTry = hits.filter((a) => a.wrong === 0).length;
+  const missed = game.queue.filter((c) => !game.correct.has(c.key));
+
+  $('end-score').textContent = fmt(game.score);
+  $('end-correct').textContent = `${hits.length}/${total}`;
+  $('end-accuracy').textContent = `${Math.round((firstTry / total) * 100)}%`;
+  $('end-avg').textContent = `${avg.toFixed(1)}s`;
+  $('end-missed').innerHTML = missed.length
+    ? `<b>De exersat:</b> ${missed.map((c) => escapeHtml(c.ro)).join(', ')}`
+    : '<b>Perfect!</b> Ai găsit toate țările.';
+  $('end-rank').textContent = '';
+  $('save-form').hidden = false;
+  $('btn-save').disabled = false;
+  $('player-name').value = loadName();
+  $('end-board').innerHTML = '';
+  show(ui.end);
+  setTimeout(() => $('player-name').focus(), 50);
+}
+
+$('save-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!game || game.submitted) return;
+  const name = $('player-name').value.trim().slice(0, NAME_MAX_LENGTH);
+  if (!name) return $('player-name').focus();
+  saveName(name);
+  $('btn-save').disabled = true;
+  try {
+    const res = await submitScore({ name, score: game.score, answers: game.answers });
+    game.submitted = true;
+    $('save-form').hidden = true;
+    $('end-rank').textContent = `Ești pe locul ${res.rank} din ${res.total}${res.local ? ' (clasament local)' : ''}.`;
+    renderBoard($('end-board'), res.top, res.id, res.local);
+  } catch (err) {
+    $('btn-save').disabled = false;
+    toast(err.message || 'Scorul nu a putut fi salvat.', 'bad');
+  }
+});
+
+function renderBoard(container, rows, highlightId, local) {
+  const note = local ? '<p class="board-note">Clasament local, salvat doar în acest browser.</p>' : '';
+  if (!rows.length) {
+    container.innerHTML = note + '<p class="empty">Încă nu e niciun scor. Fii primul!</p>';
+    return;
+  }
+  container.innerHTML =
+    note +
+    `<ol class="board">${rows
+      .map(
+        (r, i) => `<li class="${r.id === highlightId ? 'me' : ''}">
+          <span class="pos">${i + 1}</span>
+          <span class="name">${escapeHtml(r.name)}</span>
+          <span class="meta">${r.correct}/${QUESTIONS_PER_GAME} · ${new Date(r.date).toLocaleDateString('ro-RO')}</span>
+          <span class="pts">${fmt(r.score)}</span>
+        </li>`,
+      )
+      .join('')}</ol>`;
+}
+
+async function openBoard() {
+  show(ui.board);
+  const box = $('board-list');
+  box.innerHTML = '<p class="empty">Se încarcă…</p>';
+  try {
+    const res = await fetchLeaderboard();
+    renderBoard(box, res.top, null, res.local);
+  } catch {
+    box.innerHTML = '<p class="empty">Clasamentul nu a putut fi încărcat.</p>';
+  }
+}
+
+function loadName() {
+  try {
+    return localStorage.getItem('country-founder:name') || '';
+  } catch {
+    return '';
+  }
+}
+function saveName(name) {
+  try {
+    localStorage.setItem('country-founder:name', name);
+  } catch {
+    /* stocarea poate fi indisponibilă */
+  }
+}
+
+function toMenu() {
+  if (game) game.finished = true;
+  game = null;
+  playableNodes().classed('correct', false).classed('playable', false);
+  show(ui.start);
+}
+
+$('btn-start').addEventListener('click', startGame);
+$('btn-again').addEventListener('click', startGame);
+$('btn-menu').addEventListener('click', toMenu);
+$('btn-quit').addEventListener('click', toMenu);
+$('btn-board').addEventListener('click', openBoard);
+$('btn-board-back').addEventListener('click', toMenu);
+$('btn-board-play').addEventListener('click', startGame);
+$('questions-count').textContent = QUESTIONS_PER_GAME;
+
+drawMap();
+show(ui.start);
