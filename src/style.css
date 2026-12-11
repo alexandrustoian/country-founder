@@ -26,13 +26,16 @@
   --material-edge: light-dark(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.08));
   --shadow: light-dark(0 8px 30px rgb(0 0 0 / 0.12), 0 8px 30px rgb(0 0 0 / 0.5));
 
-  /* Harta: țările pe roșu deschis, cele ghicite în verde */
+  /* Harta: oceanul albastru deschis */
   --ocean-top: light-dark(#e4f0fa, #0c1724);
   --ocean-bottom: light-dark(#cfe3f3, #08111b);
-  --land: light-dark(#ffd3d0, #5b2b2e);
-  --land-hover: light-dark(#ffaaa4, #7d3a3e);
-  --land-other: light-dark(#f7e9e8, #2e2324);
-  --border: light-dark(#e3928c, #93585c);
+  /* Țările: griurile de sistem Apple (luminos: systemGray5, hover systemGray3,
+     în afara jocului systemGray6, granițe systemGray2; întunecat: echivalentele lor).
+     Țările ghicite devin verzi. */
+  --land: light-dark(#e5e5ea, #3a3a3c);
+  --land-hover: light-dark(#c7c7cc, #545456);
+  --land-other: light-dark(#f2f2f7, #2c2c2e);
+  --border: light-dark(#aeaeb2, #7c7c80);
   --correct: var(--green);
   --correct-border: light-dark(#248a3d, #1f9d43);
 
