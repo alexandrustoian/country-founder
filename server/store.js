@@ -1,51 +1,82 @@
-// Stocarea scorurilor într-un fișier JSON. Suficient pentru un site mic;
-// pentru trafic mare se poate înlocui cu o bază de date (SQLite, Postgres...).
+// Clasamentul se păstrează într-un singur fișier JSON pe server (implicit
+// data/clasament.json), cu câte o listă pentru fiecare continent, ordonată de la
+// cel mai bun scor. Fișierul e scris frumos (indentat), ca să poată fi deschis și
+// citit ușor, sau corectat de mână (de ex. ca să ștergi un nume nepotrivit).
+//
+// Clasamentul se citește din fișier la fiecare afișare, deci o modificare făcută de
+// mână apare imediat, fără repornirea serverului.
+//
+// Exemplu:
+// {
+//   "europe": [
+//     { "name": "Alex", "score": 41500, "correct": 29, "total": 30, "date": "2026-12-11T17:02:00.000Z", "id": "…" }
+//   ],
+//   "asia": []
+// }
 import { readFile, writeFile, rename, mkdir } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 
-const MAX_ENTRIES = 5000;
+const MAX_PER_REGION = 1000; // păstrăm doar cele mai bune scoruri
 
-export async function createScoreStore(file) {
-  let rows = [];
-  try {
-    rows = JSON.parse(await readFile(file, 'utf8'));
-  } catch (err) {
-    if (err.code !== 'ENOENT') throw err;
-  }
-  sort();
+const byScore = (a, b) => b.score - a.score || String(a.date).localeCompare(String(b.date));
 
-  function sort() {
-    rows.sort((a, b) => b.score - a.score || a.date.localeCompare(b.date));
+export async function createScoreStore(file, regions) {
+  await mkdir(path.dirname(file), { recursive: true });
+
+  async function load() {
+    let data;
+    try {
+      data = JSON.parse(await readFile(file, 'utf8'));
+    } catch (err) {
+      if (err.code === 'ENOENT') data = {};
+      else throw new Error(`Fișierul de clasament ${file} nu poate fi citit: ${err.message}`);
+    }
+    // Fiecare continent are o listă, chiar dacă e goală
+    const board = {};
+    for (const r of regions) {
+      const rows = Array.isArray(data?.[r]) ? data[r] : [];
+      board[r] = rows.filter((x) => x && typeof x.name === 'string' && Number.isFinite(x.score)).sort(byScore);
+    }
+    return board;
   }
 
-  // Scrierile se fac una după alta, prin fișier temporar, ca să nu se strice fișierul
-  let writing = Promise.resolve();
-  function persist() {
-    writing = writing.then(async () => {
-      await mkdir(path.dirname(file), { recursive: true });
-      const tmp = `${file}.tmp`;
-      await writeFile(tmp, JSON.stringify(rows));
-      await rename(tmp, file);
-    });
-    return writing;
+  async function save(board) {
+    const tmp = `${file}.tmp`;
+    await writeFile(tmp, `${JSON.stringify(board, null, 2)}\n`);
+    await rename(tmp, file); // înlocuire dintr-o bucată: fișierul nu rămâne niciodată pe jumătate scris
   }
+
+  // Scrierile se fac una după alta, ca două scoruri trimise deodată să nu se piardă
+  let queue = Promise.resolve();
+  const serial = (fn) => {
+    const run = queue.then(fn);
+    queue = run.catch(() => {});
+    return run;
+  };
+
+  // Creăm fișierul de la început, ca să poată fi găsit și deschis
+  await serial(async () => save(await load()));
 
   const publicRow = ({ id, name, score, correct, total, date }) => ({ id, name, score, correct, total, date });
-  // Fiecare continent are clasamentul lui. Scorurile vechi, fără regiune, țin de „Toată lumea”.
-  const inRegion = (region) => rows.filter((r) => (r.region ?? 'world') === region);
 
   return {
-    count: (region) => inRegion(region).length,
-    top: (n, region) => inRegion(region).slice(0, n).map(publicRow),
-    rankOf: (id, region) => inRegion(region).findIndex((r) => r.id === id) + 1,
-    async add(entry) {
-      const row = { id: randomUUID(), date: new Date().toISOString(), ...entry };
-      rows.push(row);
-      sort();
-      if (rows.length > MAX_ENTRIES) rows.length = MAX_ENTRIES; // păstrăm doar cele mai bune scoruri
-      await persist();
-      return row;
+    file,
+    async top(n, region) {
+      const board = await load();
+      return { top: board[region].slice(0, n).map(publicRow), total: board[region].length };
+    },
+    add(entry) {
+      return serial(async () => {
+        const board = await load();
+        const { region, ...rest } = entry;
+        const row = { ...rest, date: new Date().toISOString(), id: randomUUID() };
+        const rows = [...board[region], row].sort(byScore);
+        const rank = rows.indexOf(row) + 1;
+        board[region] = rows.slice(0, MAX_PER_REGION);
+        await save(board);
+        return { row, rank, total: board[region].length, board: board[region] };
+      });
     },
   };
 }

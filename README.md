@@ -1,6 +1,6 @@
 # Country Founder
 
-Quiz de geografie cu harta lumii. Pe hartă se văd doar granițele țărilor. Jucătorul alege un **continent** (Europa, Asia, Africa, America de Nord, America de Sud, Oceania sau toată lumea), iar harta se centrează pe el. Apoi primește pe rând **până la 30 de țări** și trebuie să dea click pe fiecare cât mai repede. Țările găsite se colorează în verde. La final, scorul intră într-un **clasament separat pentru fiecare continent**.
+Quiz de geografie cu harta lumii. Pe hartă se văd doar granițele țărilor. Jucătorul alege un **continent** (Europa, Asia, Africa, America de Nord, America de Sud, Oceania sau toată lumea), iar harta se centrează pe el. Apoi primește pe rând **până la 30 de țări** și trebuie să dea click pe fiecare. Țările găsite se colorează în verde. La final, scorul intră într-un **clasament separat pentru fiecare continent**.
 
 Statele prea mici ca să fie nimerite cu click pe harta continentului nu intră în joc (de exemplu, Vaticanul, Monaco, Singapore sau insulele mici din Caraibe și Pacific). Pragul se calculează separat pentru fiecare hartă: Slovenia intră în jocul pe Europa, dar nu și în „Toată lumea”, unde e prea mică. Pragurile sunt în `src/geo.js`, iar `npm run data` afișează lista țărilor excluse.
 
@@ -8,17 +8,33 @@ Continentele cu mai puțin de 30 de țări în joc au sesiuni mai scurte: Americ
 
 ## Cum se calculează punctajul
 
-Pentru fiecare țară găsită:
+Timpul de răspuns nu contează. Fiecare țară găsită valorează puncte după dificultate:
 
-```
-puncte = puncte_după_timp × multiplicator_dificultate ÷ 2^greșeli
-```
+| Dificultate | Puncte |
+|---|---|
+| ★☆☆ țară cunoscută | 1.000 |
+| ★★☆ mai puțin cunoscută | 1.500 |
+| ★★★ mică sau greu de găsit | 2.000 |
 
-- **Timp:** 1000 de puncte dacă răspunzi în primele 1,5 s, apoi scade liniar până la 100 de puncte la 15 s.
-- **Dificultatea țării:** ★☆☆ cunoscută ×1, ★★☆ mai puțin cunoscută ×1,5, ★★★ mică sau greu de găsit ×2.
-- **Greșeli:** fiecare greșeală înjumătățește punctele. După 3 greșeli, țara e arătată și valorează 0 puncte. „Sari peste” arată și el țara, tot cu 0 puncte.
+Fiecare greșeală înjumătățește punctele țării. După 3 greșeli, țara e arătată și valorează 0 puncte. „Sari peste” arată și el țara, tot cu 0 puncte.
 
 Formula se află în [`src/config.js`](src/config.js) și o folosesc atât jocul, cât și serverul.
+
+## Clasamentul
+
+Clasamentul se salvează pe server, într-un singur fișier: **`data/clasament.json`**. Fișierul are câte o listă pentru fiecare continent, ordonată de la cel mai bun scor:
+
+```json
+{
+  "europe": [
+    { "name": "Alex", "score": 41500, "correct": 29, "total": 30, "date": "2026-12-11T17:02:00.000Z", "id": "…" }
+  ],
+  "asia": [],
+  "africa": []
+}
+```
+
+Când cineva deschide clasamentul în joc, serverul citește direct acest fișier. Dacă modifici fișierul de mână, de exemplu ca să ștergi un nume nepotrivit, schimbarea apare imediat, fără repornirea serverului. Se păstrează cele mai bune 1.000 de scoruri pe continent. Calea fișierului se poate schimba cu variabila de mediu `SCORES_FILE`. Fișierul nu intră în git.
 
 ## Rulare locală
 
@@ -55,7 +71,8 @@ src/style.css           stilurile
 src/data/countries.json cele 196 de țări din joc (generat de scripts/build-data.mjs)
 server/index.js         serverul Express: site + API
 server/validate.js      verificarea scorurilor trimise
-server/store.js         salvarea scorurilor în data/scores.json
+server/store.js         clasamentul, salvat în data/clasament.json
+server/games.js         sesiunile de joc (serverul alege țările)
 ```
 
 ## Securitate
@@ -63,15 +80,12 @@ server/store.js         salvarea scorurilor în data/scores.json
 - **Scorurile nu pot fi inventate.** Fiecare joc începe cu o sesiune creată de server (`POST /api/games`), în care serverul alege țările. La salvare, serverul verifică:
   - că sesiunea există, n-a expirat (2 ore) și n-a mai fost salvată;
   - că țările sunt exact cele alese de el, în aceeași ordine;
-  - că punctajul corespunde răspunsurilor;
-  - că timpii declarați se potrivesc cu timpul real al sesiunii.
+  - că punctajul corespunde răspunsurilor.
 - **Limite pe adresă IP** pentru cereri, ca să nu poată fi umplut clasamentul în masă.
 - **Numele din clasament** nu pot conține HTML sau caractere invizibile. Jocul afișează orice text primit de la server ca text, niciodată ca HTML.
 - **Headere de securitate** în producție: Content-Security-Policy, `nosniff`, interzicerea încadrării paginii în alte site-uri.
 - **Erorile** nu afișează detalii interne.
 - **Fără secrete în cod:** proiectul nu folosește parole sau chei. Fișierele `.env` și `data/` (scorurile) sunt excluse din git.
-
-Limitare cunoscută: timpul de răspuns e măsurat în browser. Un program care joacă automat, în timp real, ar putea obține un scor foarte mare. Asta se poate preveni doar măsurând timpul pe server, la fiecare întrebare.
 
 Dacă serverul rulează în spatele unui proxy (de exemplu Hostinger, Render sau Nginx), setează `TRUST_PROXY=1`, ca limitele pe IP să folosească adresa reală a vizitatorului. Fără proxy, lasă variabila nesetată.
 
@@ -79,9 +93,9 @@ Dacă serverul rulează în spatele unui proxy (de exemplu Hostinger, Render sau
 
 - `GET /api/leaderboard?region=europe&limit=20`: cele mai bune scoruri pentru un continent (`europe`, `asia`, `africa`, `northAmerica`, `southAmerica`, `oceania`, `world`).
 - `POST /api/games`: începe o sesiune, cu `{ region }`. Răspunsul e `{ id, codes }`, adică țările alese de server.
-- `POST /api/scores`: salvează scorul unei sesiuni, cu `{ gameId, name, score, answers: [{ code, seconds, wrong }] }`.
+- `POST /api/scores`: salvează scorul unei sesiuni, cu `{ gameId, name, score, answers: [{ code, found, wrong }] }`.
 
-Scorurile se salvează în `data/scores.json`. Calea se poate schimba cu variabila de mediu `SCORES_FILE`. Fișierul nu intră în git.
+Scorurile se salvează în `data/clasament.json` (vezi mai sus).
 
 Dacă site-ul e servit fără server (de exemplu, doar fișierele statice din `dist/`), clasamentul trece automat pe o variantă locală, salvată în browser.
 

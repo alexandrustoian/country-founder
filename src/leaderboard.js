@@ -76,7 +76,7 @@ function submitLocal({ name, score, answers, region }) {
     id: `local-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
     name,
     score,
-    correct: answers.filter((a) => a.seconds !== null).length,
+    correct: answers.filter((a) => a.found).length,
     total: answers.length,
     region,
     date: new Date().toISOString(),

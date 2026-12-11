@@ -1,7 +1,6 @@
 // Verifică un scor trimis de joc. Scorul trebuie să vină dintr-o sesiune creată de
-// server (vezi games.js): țările și ordinea lor sunt cele alese de server, timpul
-// total declarat nu poate depăși timpul real trecut de la începutul sesiunii, iar
-// punctajul e recalculat cu aceeași formulă ca în joc.
+// server (vezi games.js): țările și ordinea lor sunt cele alese de server, iar
+// punctajul e recalculat cu aceeași formulă ca în joc (dificultate și greșeli).
 import { readFileSync } from 'node:fs';
 import { MAX_WRONG, pointsFor, NAME_MAX_LENGTH, REGIONS, poolFor } from '../src/config.js';
 
@@ -10,10 +9,9 @@ const BY_CODE = new Map(COUNTRIES.map((c) => [c.code, c]));
 export const POOLS = Object.fromEntries(Object.keys(REGIONS).map((r) => [r, poolFor(COUNTRIES, r)]));
 export const isRegion = (r) => typeof r === 'string' && Object.hasOwn(REGIONS, r);
 
-const MIN_SECONDS = 0.25; // un om nu poate răspunde mai repede de atât
-const MAX_SECONDS = 3600;
-const CLOCK_TOLERANCE = 0.9; // ceasul browserului și al serverului pot diferi puțin
-const MIN_SECONDS_PER_QUESTION = 0.7;
+// Un joc nu poate fi terminat mai repede de atât pe țară (animația dintre întrebări
+// durează deja aproape o jumătate de secundă). Oprește trimiterile automate în masă.
+const MIN_SECONDS_PER_QUESTION = 0.5;
 
 const fail = (error, status = 400) => ({ ok: false, error, status });
 
@@ -34,7 +32,7 @@ export function validateName(raw) {
 }
 
 /**
- * @param body  ce a trimis jocul: { gameId, name, score, answers }
+ * @param body  ce a trimis jocul: { gameId, name, score, answers: [{ code, found, wrong }] }
  * @param game  sesiunea de pe server ({ region, codes, startedAt }) sau null
  * @param nowMs momentul primirii scorului
  */
@@ -51,26 +49,20 @@ export function validateSubmission(body, game, nowMs = Date.now()) {
 
   let total = 0;
   let correct = 0;
-  let declaredSeconds = 0;
   for (let i = 0; i < answers.length; i++) {
     const a = answers[i];
     if (!a || typeof a !== 'object' || a.code !== game.codes[i]) return fail('Răspuns invalid.');
+    if (typeof a.found !== 'boolean') return fail('Răspuns invalid.');
     if (!Number.isInteger(a.wrong) || a.wrong < 0 || a.wrong > MAX_WRONG) return fail('Răspuns invalid.');
-    if (a.seconds === null) continue; // țară ratată sau sărită: 0 puncte
-    if (typeof a.seconds !== 'number' || !Number.isFinite(a.seconds)) return fail('Răspuns invalid.');
-    if (a.seconds < MIN_SECONDS || a.seconds > MAX_SECONDS || a.wrong >= MAX_WRONG) return fail('Răspuns invalid.');
-    total += pointsFor(a.seconds, BY_CODE.get(a.code).difficulty, a.wrong);
-    declaredSeconds += a.seconds;
+    if (!a.found) continue; // țară ratată sau sărită: 0 puncte
+    if (a.wrong >= MAX_WRONG) return fail('Răspuns invalid.');
+    total += pointsFor(BY_CODE.get(a.code).difficulty, a.wrong);
     correct++;
   }
   if (total !== score) return fail('Scorul nu corespunde răspunsurilor.');
-
-  // Timpii declarați nu pot însuma mai mult decât a durat de fapt jocul, iar jocul nu
-  // poate fi terminat mai repede decât e posibil pentru un om (minim ~0,7 s pe țară,
-  // cu tot cu animația dintre întrebări).
-  const realSeconds = (nowMs - game.startedAt) / 1000;
-  if (declaredSeconds * CLOCK_TOLERANCE > realSeconds) return fail('Timpii răspunsurilor nu corespund sesiunii.');
-  if (realSeconds < answers.length * MIN_SECONDS_PER_QUESTION) return fail('Jocul a fost terminat prea repede.');
+  if ((nowMs - game.startedAt) / 1000 < answers.length * MIN_SECONDS_PER_QUESTION) {
+    return fail('Jocul a fost terminat prea repede.');
+  }
 
   return { ok: true, entry: { name: n.name, score, correct, total: answers.length, region: game.region } };
 }

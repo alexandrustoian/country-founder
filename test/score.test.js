@@ -7,13 +7,12 @@ import COUNTRIES from '../src/data/countries.json' with { type: 'json' };
 
 const BY_CODE = new Map(COUNTRIES.map((c) => [c.code, c]));
 
-test('punctajul scade cu timpul și crește cu dificultatea', () => {
-  assert.equal(pointsFor(1, 1), 1000);
-  assert.equal(pointsFor(1, 3), 2000);
-  assert.equal(pointsFor(15, 1), 100);
-  assert.equal(pointsFor(60, 2), 150);
-  assert.ok(pointsFor(5, 1) < pointsFor(3, 1));
-  assert.equal(pointsFor(1, 1, 1), 500);
+test('punctajul depinde de dificultate și de greșeli', () => {
+  assert.equal(pointsFor(1), 1000);
+  assert.equal(pointsFor(2), 1500);
+  assert.equal(pointsFor(3), 2000);
+  assert.equal(pointsFor(3, 1), 1000);
+  assert.equal(pointsFor(2, 2), 375);
 });
 
 // Joacă o sesiune creată de server și construiește ce ar trimite jocul
@@ -21,17 +20,9 @@ function play(region = 'africa') {
   const games = createGameStore();
   const pool = POOLS[region];
   const game = games.create(region, pool, questionsFor(pool.length));
-  const answers = game.codes.map((code, i) => ({
-    code,
-    seconds: i % 5 === 0 ? null : 1 + i / 3,
-    wrong: i % 7 === 0 ? 1 : 0,
-  }));
-  const score = answers.reduce(
-    (s, a) => s + (a.seconds === null ? 0 : pointsFor(a.seconds, BY_CODE.get(a.code).difficulty, a.wrong)),
-    0,
-  );
-  const played = answers.reduce((s, a) => s + (a.seconds ?? 2), 0) + answers.length;
-  return { games, game, body: { gameId: game.id, name: 'Test', score, answers }, now: game.startedAt + played * 1000 };
+  const answers = game.codes.map((code, i) => ({ code, found: i % 5 !== 0, wrong: i % 7 === 0 ? 1 : 0 }));
+  const score = answers.reduce((s, a) => s + (a.found ? pointsFor(BY_CODE.get(a.code).difficulty, a.wrong) : 0), 0);
+  return { games, game, body: { gameId: game.id, name: 'Test', score, answers }, now: game.startedAt + answers.length * 3000 };
 }
 
 test('acceptă o sesiune corectă', () => {
@@ -79,6 +70,30 @@ test('respinge un scor umflat', () => {
 test('respinge un joc terminat imposibil de repede', () => {
   const { game, body } = play();
   assert.equal(validateSubmission(body, game, game.startedAt + 5000).ok, false);
+});
+
+test('respinge răspunsuri fără câmpul found', () => {
+  const { game, body, now } = play();
+  delete body.answers[3].found;
+  assert.equal(validateSubmission(body, game, now).ok, false);
+});
+
+test('clasamentul se salvează în fișier, pe continente, ordonat', async () => {
+  const { mkdtemp, readFile } = await import('node:fs/promises');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { createScoreStore } = await import('../server/store.js');
+  const file = join(await mkdtemp(join(tmpdir(), 'cf-')), 'clasament.json');
+  const store = await createScoreStore(file, ['europe', 'asia']);
+  await store.add({ name: 'Ana', score: 5000, correct: 5, total: 30, region: 'europe' });
+  const r = await store.add({ name: 'Ion', score: 9000, correct: 9, total: 30, region: 'europe' });
+  assert.equal(r.rank, 1);
+  const saved = JSON.parse(await readFile(file, 'utf8'));
+  assert.deepEqual(saved.europe.map((x) => x.name), ['Ion', 'Ana']);
+  assert.deepEqual(saved.asia, []);
+  const { top, total } = await store.top(10, 'europe');
+  assert.equal(total, 2);
+  assert.equal(top[0].name, 'Ion');
 });
 
 test('o sesiune se poate salva o singură dată', () => {

@@ -75,7 +75,6 @@ const ui = {
   prompt: $('prompt-name'),
   difficulty: $('prompt-difficulty'),
   progress: $('stat-progress'),
-  time: $('stat-time'),
   value: $('stat-value'),
   score: $('stat-score'),
   toast: $('toast'),
@@ -191,7 +190,7 @@ async function startGame() {
     queue,
     index: -1,
     score: 0,
-    answers: [], // { code, seconds, wrong, points } — trimise serverului pentru verificare
+    answers: [], // { code, found, wrong } — trimise serverului pentru verificare
     correct: new Set(),
     wrong: 0,
     startedAt: 0,
@@ -206,7 +205,6 @@ async function startGame() {
   show(null);
   svg.call(zoomBehavior.transform, homeTransform());
   nextQuestion();
-  requestAnimationFrame(tick);
 }
 
 function nextQuestion() {
@@ -215,27 +213,19 @@ function nextQuestion() {
   const c = game.queue[game.index];
   game.wrong = 0;
   game.locked = false;
-  game.startedAt = performance.now();
   ui.prompt.textContent = c.ro;
   ui.difficulty.textContent = stars(c.difficulty);
-  ui.difficulty.title = `Dificultate: ${DIFFICULTY[c.difficulty].label} (×${DIFFICULTY[c.difficulty].multiplier} puncte)`;
+  ui.difficulty.title = `Dificultate: ${DIFFICULTY[c.difficulty].label} (${fmt(DIFFICULTY[c.difficulty].points)} de puncte)`;
   ui.difficulty.dataset.level = c.difficulty;
   ui.progress.textContent = `${game.index + 1}/${game.queue.length}`;
   ui.progressFill.style.width = `${(game.index / game.queue.length) * 100}%`;
+  updateValue();
 }
 
-// Timpul e rotunjit la sutimi, exact cum îl primește serverul
-const elapsed = () => Math.round((performance.now() - game.startedAt) / 10) / 100;
-
-function tick() {
-  if (!game || game.finished) return;
-  if (!game.locked) {
-    const t = elapsed();
-    const c = game.queue[game.index];
-    ui.time.textContent = `${t.toFixed(1)}s`;
-    ui.value.textContent = `+${fmt(pointsFor(t, c.difficulty, game.wrong))}`;
-  }
-  requestAnimationFrame(tick);
+// Cât valorează țara curentă (scade la fiecare greșeală)
+function updateValue() {
+  const c = game.queue[game.index];
+  ui.value.textContent = `+${fmt(pointsFor(c.difficulty, game.wrong))}`;
 }
 
 root.on('click', (event) => {
@@ -247,11 +237,10 @@ root.on('click', (event) => {
 function answer(key) {
   const target = game.queue[game.index];
   if (key === target.key) {
-    const t = elapsed();
-    const pts = pointsFor(t, target.difficulty, game.wrong);
+    const pts = pointsFor(target.difficulty, game.wrong);
     game.score += pts;
     game.correct.add(key);
-    game.answers.push({ code: target.code, seconds: t, wrong: game.wrong, points: pts });
+    game.answers.push({ code: target.code, found: true, wrong: game.wrong });
     ui.score.textContent = fmt(game.score);
     nodesFor(key).classed('correct', true);
     toast(`Corect! +${fmt(pts)}`, 'good');
@@ -264,6 +253,7 @@ function answer(key) {
   const n = nodesFor(key).classed('wrong', true);
   setTimeout(() => n.classed('wrong', false), 500);
   const clicked = byKey.get(key);
+  updateValue();
   if (game.wrong >= MAX_WRONG) {
     toast(`Aceasta e ${clicked.ro}. Uite unde e ${target.ro}.`, 'bad');
     reveal();
@@ -275,7 +265,7 @@ function answer(key) {
 function reveal() {
   const target = game.queue[game.index];
   game.locked = true;
-  game.answers.push({ code: target.code, seconds: null, wrong: game.wrong, points: 0 });
+  game.answers.push({ code: target.code, found: false, wrong: game.wrong });
   const n = nodesFor(target.key).classed('reveal', true);
   setTimeout(() => {
     n.classed('reveal', false);
@@ -310,8 +300,8 @@ function finishGame() {
   playableNodes().classed('playable', false);
 
   const total = game.queue.length;
-  const hits = game.answers.filter((a) => a.seconds !== null);
-  const avg = hits.length ? hits.reduce((s, a) => s + a.seconds, 0) / hits.length : 0;
+  const hits = game.answers.filter((a) => a.found);
+  const mistakes = game.answers.reduce((s, a) => s + a.wrong, 0);
   const firstTry = hits.filter((a) => a.wrong === 0).length;
   const missed = game.queue.filter((c) => !game.correct.has(c.key));
 
@@ -319,7 +309,7 @@ function finishGame() {
   countUp($('end-score'), game.score);
   $('end-correct').textContent = `${hits.length}/${total}`;
   $('end-accuracy').textContent = `${Math.round((firstTry / total) * 100)}%`;
-  $('end-avg').textContent = `${avg.toFixed(1)}s`;
+  $('end-mistakes').textContent = String(mistakes);
   $('end-missed').innerHTML = missed.length
     ? `<b>De exersat:</b> ${missed.map((c) => escapeHtml(c.ro)).join(', ')}`
     : '<b>Perfect!</b> Ai găsit toate țările.';

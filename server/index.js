@@ -4,7 +4,7 @@
 //
 // Variabile de mediu (toate opționale):
 //   PORT         portul (implicit 3000)
-//   SCORES_FILE  fișierul cu scoruri (implicit data/scores.json)
+//   SCORES_FILE  fișierul cu clasamentul (implicit data/clasament.json)
 //   TRUST_PROXY  pune 1 doar dacă serverul stă în spatele unui proxy (Nginx, Hostinger,
 //                Render...), ca limitele pe IP să folosească adresa reală a vizitatorului
 import express from 'express';
@@ -13,7 +13,7 @@ import path from 'node:path';
 import { createScoreStore } from './store.js';
 import { createGameStore } from './games.js';
 import { validateSubmission, isRegion, POOLS } from './validate.js';
-import { questionsFor } from '../src/config.js';
+import { questionsFor, REGIONS } from '../src/config.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = Number(process.env.PORT) || 3000;
@@ -21,7 +21,10 @@ const PORT = Number(process.env.PORT) || 3000;
 const isDev = process.env.NODE_ENV === 'development';
 const TOP_MAX = 100;
 
-const store = await createScoreStore(process.env.SCORES_FILE || path.join(ROOT, 'data', 'scores.json'));
+const store = await createScoreStore(
+  process.env.SCORES_FILE || path.join(ROOT, 'data', 'clasament.json'),
+  Object.keys(REGIONS),
+);
 const games = createGameStore();
 const app = express();
 app.disable('x-powered-by');
@@ -71,10 +74,10 @@ function rateLimit(max) {
 
 const limitOf = (req) => Math.min(TOP_MAX, Math.max(1, Number.parseInt(req.query.limit, 10) || 20));
 
-app.get('/api/leaderboard', rateLimit(120), (req, res) => {
+app.get('/api/leaderboard', rateLimit(120), async (req, res) => {
   const region = req.query.region ?? 'world';
   if (!isRegion(region)) return res.status(400).json({ error: 'Continent necunoscut.' });
-  res.json({ top: store.top(limitOf(req), region), total: store.count(region) });
+  res.json(await store.top(limitOf(req), region)); // citit din fișierul de clasament
 });
 
 // Începe o sesiune: serverul alege țările
@@ -92,13 +95,12 @@ app.post('/api/scores', rateLimit(10), async (req, res) => {
   const result = validateSubmission(req.body, game);
   if (!result.ok) return res.status(result.status).json({ error: result.error });
   games.finish(game.id);
-  const entry = await store.add(result.entry);
-  const { region } = entry;
+  const { row, rank, total, board } = await store.add(result.entry);
   res.status(201).json({
-    id: entry.id,
-    rank: store.rankOf(entry.id, region),
-    total: store.count(region),
-    top: store.top(limitOf(req), region),
+    id: row.id,
+    rank,
+    total,
+    top: board.slice(0, limitOf(req)).map(({ id, name, score, correct, total: t, date }) => ({ id, name, score, correct, total: t, date })),
   });
 });
 
@@ -123,4 +125,5 @@ if (isDev) {
 
 app.listen(PORT, () => {
   console.log(`Country Founder rulează pe http://localhost:${PORT} (${isDev ? 'dezvoltare' : 'producție'})`);
+  console.log(`Clasamentul se salvează în ${store.file}`);
 });
