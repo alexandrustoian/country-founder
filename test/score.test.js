@@ -1,8 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { pointsFor, questionsFor, poolFor } from '../src/config.js';
-import { validateSubmission } from '../server/validate.js';
+import { pointsFor, questionsFor } from '../src/config.js';
+import { validateSubmission, validateName, POOLS } from '../server/validate.js';
+import { createGameStore } from '../server/games.js';
 import COUNTRIES from '../src/data/countries.json' with { type: 'json' };
+
+const BY_CODE = new Map(COUNTRIES.map((c) => [c.code, c]));
 
 test('punctajul scade cu timpul și crește cu dificultatea', () => {
   assert.equal(pointsFor(1, 1), 1000);
@@ -13,56 +16,90 @@ test('punctajul scade cu timpul și crește cu dificultatea', () => {
   assert.equal(pointsFor(1, 1, 1), 500);
 });
 
-function session(region = 'africa') {
-  const pool = poolFor(COUNTRIES, region);
-  const answers = pool.slice(0, questionsFor(pool.length)).map((c, i) => ({
-    code: c.code,
+// Joacă o sesiune creată de server și construiește ce ar trimite jocul
+function play(region = 'africa') {
+  const games = createGameStore();
+  const pool = POOLS[region];
+  const game = games.create(region, pool, questionsFor(pool.length));
+  const answers = game.codes.map((code, i) => ({
+    code,
     seconds: i % 5 === 0 ? null : 1 + i / 3,
     wrong: i % 7 === 0 ? 1 : 0,
   }));
   const score = answers.reduce(
-    (s, a) => s + (a.seconds === null ? 0 : pointsFor(a.seconds, COUNTRIES.find((c) => c.code === a.code).difficulty, a.wrong)),
+    (s, a) => s + (a.seconds === null ? 0 : pointsFor(a.seconds, BY_CODE.get(a.code).difficulty, a.wrong)),
     0,
   );
-  return { name: 'Test', score, answers, region };
+  const played = answers.reduce((s, a) => s + (a.seconds ?? 2), 0) + answers.length;
+  return { games, game, body: { gameId: game.id, name: 'Test', score, answers }, now: game.startedAt + played * 1000 };
 }
 
 test('acceptă o sesiune corectă', () => {
-  const r = validateSubmission(session());
+  const { game, body, now } = play();
+  const r = validateSubmission(body, game, now);
   assert.equal(r.ok, true);
   assert.equal(r.entry.correct, 24);
+  assert.equal(r.entry.region, 'africa');
+});
+
+test('serverul alege țări diferite, din continentul cerut, fără state prea mici', () => {
+  const { game } = play('europe');
+  assert.equal(game.codes.length, 30);
+  assert.equal(new Set(game.codes).size, 30);
+  for (const code of game.codes) assert.equal(BY_CODE.get(code).region, 'europe');
+  assert.ok(!game.codes.includes('VA'));
 });
 
 test('o regiune cu puține țări are o sesiune mai scurtă', () => {
-  const r = validateSubmission(session('southAmerica'));
-  assert.equal(r.ok, true);
-  assert.equal(r.entry.total, 12);
+  const { game, body, now } = play('southAmerica');
+  assert.equal(game.codes.length, 12);
+  assert.equal(validateSubmission(body, game, now).ok, true);
 });
 
-test('respinge țări din alt continent', () => {
-  const s = session('europe');
-  const other = COUNTRIES.find((c) => c.region === 'asia');
-  s.answers[1] = { code: other.code, seconds: null, wrong: 0 };
-  assert.equal(validateSubmission(s).ok, false);
+test('respinge scorul fără sesiune validă', () => {
+  const { body, now } = play();
+  assert.equal(validateSubmission(body, null, now).ok, false);
 });
 
-test('respinge statele prea mici pentru hartă', () => {
-  const s = session('europe');
-  s.answers[1] = { code: 'VA', seconds: null, wrong: 0 }; // Vatican
-  assert.equal(validateSubmission(s).ok, false);
+test('respinge țări schimbate sau în altă ordine', () => {
+  const a = play();
+  a.body.answers[1].code = a.body.answers[2].code;
+  assert.equal(validateSubmission(a.body, a.game, a.now).ok, false);
+  const b = play();
+  b.body.answers[1].code = 'VA';
+  assert.equal(validateSubmission(b.body, b.game, b.now).ok, false);
 });
 
 test('respinge un scor umflat', () => {
-  const s = session();
-  s.score += 1;
-  assert.equal(validateSubmission(s).ok, false);
+  const { game, body, now } = play();
+  body.score += 1;
+  assert.equal(validateSubmission(body, game, now).ok, false);
 });
 
-test('respinge sesiuni incomplete sau țări repetate', () => {
-  const s = session();
-  s.answers.pop();
-  assert.equal(validateSubmission(s).ok, false);
-  const d = session();
-  d.answers[1].code = d.answers[0].code;
-  assert.equal(validateSubmission(d).ok, false);
+test('respinge un joc terminat imposibil de repede', () => {
+  const { game, body } = play();
+  assert.equal(validateSubmission(body, game, game.startedAt + 5000).ok, false);
+});
+
+test('o sesiune se poate salva o singură dată', () => {
+  const { games, game } = play();
+  assert.ok(games.get(game.id));
+  games.finish(game.id);
+  assert.equal(games.get(game.id), null);
+});
+
+test('sesiunile expiră după 2 ore', () => {
+  let t = 0;
+  const games = createGameStore({ now: () => t });
+  const g = games.create('europe', POOLS.europe, 30);
+  t = 2 * 60 * 60 * 1000 + 1;
+  assert.equal(games.get(g.id), null);
+});
+
+test('numele: fără HTML și fără caractere invizibile', () => {
+  assert.equal(validateName('<script>').ok, false);
+  assert.equal(validateName('  Alex‮  ').name, 'Alex');
+  assert.equal(validateName('​​').ok, false);
+  assert.equal(validateName('a'.repeat(21)).ok, false);
+  assert.equal(validateName('Ștefan Ionescu').ok, true);
 });

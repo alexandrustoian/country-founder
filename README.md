@@ -18,7 +18,7 @@ puncte = puncte_după_timp × multiplicator_dificultate ÷ 2^greșeli
 - **Dificultatea țării:** ★☆☆ cunoscută ×1, ★★☆ mai puțin cunoscută ×1,5, ★★★ mică sau greu de găsit ×2.
 - **Greșeli:** fiecare greșeală înjumătățește punctele. După 3 greșeli, țara e arătată și valorează 0 puncte. „Sari peste” arată și el țara, tot cu 0 puncte.
 
-Formula se află în [`src/config.js`](src/config.js) și o folosesc atât jocul, cât și serverul. Serverul recalculează scorul din răspunsuri și respinge scorurile care nu se potrivesc.
+Formula se află în [`src/config.js`](src/config.js) și o folosesc atât jocul, cât și serverul.
 
 ## Rulare locală
 
@@ -58,10 +58,28 @@ server/validate.js      verificarea scorurilor trimise
 server/store.js         salvarea scorurilor în data/scores.json
 ```
 
+## Securitate
+
+- **Scorurile nu pot fi inventate.** Fiecare joc începe cu o sesiune creată de server (`POST /api/games`), în care serverul alege țările. La salvare, serverul verifică:
+  - că sesiunea există, n-a expirat (2 ore) și n-a mai fost salvată;
+  - că țările sunt exact cele alese de el, în aceeași ordine;
+  - că punctajul corespunde răspunsurilor;
+  - că timpii declarați se potrivesc cu timpul real al sesiunii.
+- **Limite pe adresă IP** pentru cereri, ca să nu poată fi umplut clasamentul în masă.
+- **Numele din clasament** nu pot conține HTML sau caractere invizibile. Jocul afișează orice text primit de la server ca text, niciodată ca HTML.
+- **Headere de securitate** în producție: Content-Security-Policy, `nosniff`, interzicerea încadrării paginii în alte site-uri.
+- **Erorile** nu afișează detalii interne.
+- **Fără secrete în cod:** proiectul nu folosește parole sau chei. Fișierele `.env` și `data/` (scorurile) sunt excluse din git.
+
+Limitare cunoscută: timpul de răspuns e măsurat în browser. Un program care joacă automat, în timp real, ar putea obține un scor foarte mare. Asta se poate preveni doar măsurând timpul pe server, la fiecare întrebare.
+
+Dacă serverul rulează în spatele unui proxy (de exemplu Hostinger, Render sau Nginx), setează `TRUST_PROXY=1`, ca limitele pe IP să folosească adresa reală a vizitatorului. Fără proxy, lasă variabila nesetată.
+
 ## API
 
 - `GET /api/leaderboard?region=europe&limit=20`: cele mai bune scoruri pentru un continent (`europe`, `asia`, `africa`, `northAmerica`, `southAmerica`, `oceania`, `world`).
-- `POST /api/scores`: trimite un scor, în formatul `{ name, region, score, answers: [{ code, seconds, wrong }] }`.
+- `POST /api/games`: începe o sesiune, cu `{ region }`. Răspunsul e `{ id, codes }`, adică țările alese de server.
+- `POST /api/scores`: salvează scorul unei sesiuni, cu `{ gameId, name, score, answers: [{ code, seconds, wrong }] }`.
 
 Scorurile se salvează în `data/scores.json`. Calea se poate schimba cu variabila de mediu `SCORES_FILE`. Fișierul nu intră în git.
 

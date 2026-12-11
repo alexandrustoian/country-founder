@@ -6,7 +6,7 @@ import topo from 'world-atlas/countries-50m.json';
 import COUNTRIES from './data/countries.json';
 import { MAX_WRONG, DIFFICULTY, pointsFor, NAME_MAX_LENGTH, REGIONS, DEFAULT_REGION, questionsFor, poolFor } from './config.js';
 import { WIDTH, HEIGHT, PAD, featureKey, pathFor } from './geo.js';
-import { fetchLeaderboard, submitScore } from './leaderboard.js';
+import { fetchLeaderboard, submitScore, createGame } from './leaderboard.js';
 import './style.css';
 
 // ---------------------------------------------------------------------------
@@ -94,7 +94,7 @@ let region = loadRegion();
 function loadRegion() {
   try {
     const r = localStorage.getItem('country-founder:region');
-    return r && REGIONS[r] ? r : DEFAULT_REGION;
+    return r && Object.hasOwn(REGIONS, r) ? r : DEFAULT_REGION;
   } catch {
     return DEFAULT_REGION;
   }
@@ -157,11 +157,38 @@ function shuffle(a) {
   return a;
 }
 
-function startGame() {
+const BY_CODE = new Map(COUNTRIES.map((c) => [c.code, c]));
+let starting = false;
+
+async function startGame() {
+  if (starting) return; // evităm două jocuri pornite prin dublu click
+  starting = true;
+  const startButtons = ['btn-start', 'btn-again', 'btn-board-play'].map($);
+  startButtons.forEach((b) => (b.disabled = true));
   const pool = pools[region];
+  let id = null;
+  let queue;
+  try {
+    // Cu server: serverul alege țările, ca scorul să poată fi verificat la salvare
+    const session = await createGame(region);
+    if (session) {
+      id = session.id;
+      queue = session.codes.map((code) => BY_CODE.get(code));
+      if (queue.some((c) => !c)) throw new Error('Răspuns neașteptat de la server.');
+    } else {
+      queue = shuffle(pool.slice()).slice(0, questionsFor(pool.length)); // fără server: clasament local
+    }
+  } catch (err) {
+    toast(err.message || 'Jocul nu a putut porni. Încearcă din nou.', 'bad');
+    return;
+  } finally {
+    starting = false;
+    startButtons.forEach((b) => (b.disabled = false));
+  }
   game = {
+    id,
     region,
-    queue: shuffle(pool.slice()).slice(0, questionsFor(pool.length)),
+    queue,
     index: -1,
     score: 0,
     answers: [], // { code, seconds, wrong, points } — trimise serverului pentru verificare
@@ -313,7 +340,7 @@ $('save-form').addEventListener('submit', async (e) => {
   saveName(name);
   $('btn-save').disabled = true;
   try {
-    const res = await submitScore({ name, score: game.score, answers: game.answers, region: game.region });
+    const res = await submitScore({ gameId: game.id, name, score: game.score, answers: game.answers, region: game.region });
     game.submitted = true;
     $('save-form').hidden = true;
     $('end-rank').textContent =
@@ -339,9 +366,9 @@ function renderBoard(container, rows, highlightId, local) {
           <span class="pos">${i + 1}</span>
           <span class="who">
             <span class="name">${escapeHtml(r.name)}</span>
-            <span class="meta">${r.correct}/${r.total ?? r.correct} țări · ${new Date(r.date).toLocaleDateString('ro-RO')}</span>
+            <span class="meta">${Number(r.correct) || 0}/${Number(r.total ?? r.correct) || 0} țări · ${escapeHtml(new Date(r.date).toLocaleDateString('ro-RO'))}</span>
           </span>
-          <span class="pts">${fmt(r.score)}</span>
+          <span class="pts">${fmt(Number(r.score) || 0)}</span>
         </li>`,
       )
       .join('')}</ol>`;

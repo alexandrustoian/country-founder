@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "description": "Quiz de geografie: găsește țările pe harta lumii cât mai repede.",
   "scripts": {
-    "dev": "node server/index.js",
+    "dev": "NODE_ENV=development node server/index.js",
     "build": "vite build",
-    "start": "NODE_ENV=production node server/index.js",
+    "start": "node server/index.js",
     "data": "node scripts/build-data.mjs",
     "test": "node --test"
   },
