@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { pointsFor, QUESTIONS_PER_GAME } from '../src/config.js';
+import { pointsFor, questionsFor } from '../src/config.js';
 import { validateSubmission } from '../server/validate.js';
 import COUNTRIES from '../src/data/countries.json' with { type: 'json' };
 
@@ -13,8 +13,9 @@ test('punctajul scade cu timpul și crește cu dificultatea', () => {
   assert.equal(pointsFor(1, 1, 1), 500);
 });
 
-function session() {
-  const answers = COUNTRIES.slice(0, QUESTIONS_PER_GAME).map((c, i) => ({
+function session(region = 'africa') {
+  const pool = COUNTRIES.filter((c) => region === 'world' || c.region === region);
+  const answers = pool.slice(0, questionsFor(pool.length)).map((c, i) => ({
     code: c.code,
     seconds: i % 5 === 0 ? null : 1 + i / 3,
     wrong: i % 7 === 0 ? 1 : 0,
@@ -23,13 +24,26 @@ function session() {
     (s, a) => s + (a.seconds === null ? 0 : pointsFor(a.seconds, COUNTRIES.find((c) => c.code === a.code).difficulty, a.wrong)),
     0,
   );
-  return { name: 'Test', score, answers };
+  return { name: 'Test', score, answers, region };
 }
 
 test('acceptă o sesiune corectă', () => {
   const r = validateSubmission(session());
   assert.equal(r.ok, true);
   assert.equal(r.entry.correct, 24);
+});
+
+test('o regiune cu puține țări are o sesiune mai scurtă', () => {
+  const r = validateSubmission(session('southAmerica'));
+  assert.equal(r.ok, true);
+  assert.equal(r.entry.total, 12);
+});
+
+test('respinge țări din alt continent', () => {
+  const s = session('europe');
+  const other = COUNTRIES.find((c) => c.region === 'asia');
+  s.answers[1] = { code: other.code, seconds: null, wrong: 0 };
+  assert.equal(validateSubmission(s).ok, false);
 });
 
 test('respinge un scor umflat', () => {

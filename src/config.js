@@ -32,9 +32,20 @@ export const MAX_SCORE = QUESTIONS_PER_GAME * FULL_POINTS * DIFFICULTY[3].multip
 
 export const NAME_MAX_LENGTH = 20;
 
-// Harta: dimensiunea desenului și pragul sub care o țară e prea mică pentru a fi
-// găsită cu click (în px² pe harta neîmărită). Țările sub prag nu intră în joc.
-export const MAP_WIDTH = 1000;
-export const MAP_HEIGHT = 520;
-export const MAP_MARGIN = 8;
-export const MIN_COUNTRY_AREA = 22;
+
+// Continentele (regiunile) din care se poate juca. `center` = centrul hărții
+// [longitudine, latitudine]; `bbox` = zona afișată [vest, sud, est, nord], dacă
+// nu vrem să încadrăm toate țările regiunii (ex. Rusia întreagă în Europa).
+export const REGIONS = {
+  europe: { label: 'Europa', center: [15, 52], bbox: [-24, 34, 45, 71] },
+  asia: { label: 'Asia', center: [88, 28] },
+  africa: { label: 'Africa', center: [17, 2] },
+  northAmerica: { label: 'America de Nord', center: [-98, 42], bbox: [-168, 7, -52, 72] },
+  southAmerica: { label: 'America de Sud', center: [-62, -20] },
+  oceania: { label: 'Oceania', center: [160, -14] },
+  world: { label: 'Toată lumea' },
+};
+export const DEFAULT_REGION = 'europe';
+
+// Numărul de întrebări pentru o regiune: 30 sau toate țările, dacă sunt mai puține.
+export const questionsFor = (poolSize) => Math.min(QUESTIONS_PER_GAME, poolSize);

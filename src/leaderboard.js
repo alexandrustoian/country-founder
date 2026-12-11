@@ -21,35 +21,37 @@ async function api(path, options) {
   return body;
 }
 
-export async function fetchLeaderboard() {
+export async function fetchLeaderboard(region) {
   try {
-    return { ...(await api(`/api/leaderboard?limit=${TOP}`)), local: false };
+    const q = new URLSearchParams({ limit: TOP, region });
+    return { ...(await api(`/api/leaderboard?${q}`)), local: false };
   } catch (err) {
     if (!(err instanceof ApiUnavailable)) throw err;
-    return { top: localTop(readLocal()), local: true };
+    return { top: localTop(readLocal(region)), local: true };
   }
 }
 
-export async function submitScore({ name, score, answers }) {
+export async function submitScore({ name, score, answers, region }) {
   try {
-    const res = await api('/api/scores', { method: 'POST', body: JSON.stringify({ name, score, answers }) });
+    const res = await api('/api/scores', { method: 'POST', body: JSON.stringify({ name, score, answers, region }) });
     return { ...res, local: false };
   } catch (err) {
     if (!(err instanceof ApiUnavailable)) throw err;
-    return submitLocal({ name, score, answers });
+    return submitLocal({ name, score, answers, region });
   }
 }
 
 // ---------------------------------------------------------------------------
 // Varianta locală
 // ---------------------------------------------------------------------------
-function readLocal() {
+function readAllLocal() {
   try {
     return JSON.parse(localStorage.getItem(LOCAL_KEY)) || [];
   } catch {
     return [];
   }
 }
+const readLocal = (region) => readAllLocal().filter((r) => (r.region ?? 'world') === region);
 
 function writeLocal(rows) {
   try {
@@ -62,15 +64,17 @@ function writeLocal(rows) {
 const sortRows = (rows) => rows.sort((a, b) => b.score - a.score || a.date.localeCompare(b.date));
 const localTop = (rows) => sortRows(rows).slice(0, TOP);
 
-function submitLocal({ name, score, answers }) {
+function submitLocal({ name, score, answers, region }) {
   const entry = {
     id: `local-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
     name,
     score,
     correct: answers.filter((a) => a.seconds !== null).length,
+    total: answers.length,
+    region,
     date: new Date().toISOString(),
   };
-  const rows = sortRows([...readLocal(), entry]);
-  writeLocal(rows);
+  writeLocal(sortRows([...readAllLocal(), entry]));
+  const rows = sortRows([...readLocal(region)]);
   return { id: entry.id, rank: rows.indexOf(entry) + 1, total: rows.length, top: rows.slice(0, TOP), local: true };
 }

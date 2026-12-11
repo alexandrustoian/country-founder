@@ -32,12 +32,28 @@
   "difficulty": 1
  },
  {
+  "code": "AD",
+  "key": "020",
+  "region": "europe",
+  "ro": "Andorra",
+  "en": "Andorra",
+  "difficulty": 3
+ },
+ {
   "code": "AO",
   "key": "024",
   "region": "africa",
   "ro": "Angola",
   "en": "Angola",
   "difficulty": 2
+ },
+ {
+  "code": "AG",
+  "key": "028",
+  "region": "northAmerica",
+  "ro": "Antigua și Barbuda",
+  "en": "Antigua and Barbuda",
+  "difficulty": 3
  },
  {
   "code": "SA",
@@ -85,6 +101,22 @@
   "region": "asia",
   "ro": "Azerbaidjan",
   "en": "Azerbaijan",
+  "difficulty": 2
+ },
+ {
+  "code": "BS",
+  "key": "044",
+  "region": "northAmerica",
+  "ro": "Bahamas",
+  "en": "Bahamas",
+  "difficulty": 3
+ },
+ {
+  "code": "BH",
+  "key": "048",
+  "region": "asia",
+  "ro": "Bahrain",
+  "en": "Bahrain",
   "difficulty": 3
  },
  {
@@ -93,6 +125,14 @@
   "region": "asia",
   "ro": "Bangladesh",
   "en": "Bangladesh",
+  "difficulty": 2
+ },
+ {
+  "code": "BB",
+  "key": "052",
+  "region": "northAmerica",
+  "ro": "Barbados",
+  "en": "Barbados",
   "difficulty": 3
  },
  {
@@ -112,12 +152,20 @@
   "difficulty": 1
  },
  {
+  "code": "BZ",
+  "key": "084",
+  "region": "northAmerica",
+  "ro": "Belize",
+  "en": "Belize",
+  "difficulty": 3
+ },
+ {
   "code": "BJ",
   "key": "204",
   "region": "africa",
   "ro": "Benin",
   "en": "Benin",
-  "difficulty": 3
+  "difficulty": 2
  },
  {
   "code": "BT",
@@ -141,7 +189,7 @@
   "region": "europe",
   "ro": "Bosnia și Herțegovina",
   "en": "Bosnia and Herzegovina",
-  "difficulty": 3
+  "difficulty": 2
  },
  {
   "code": "BW",
@@ -158,6 +206,14 @@
   "ro": "Brazilia",
   "en": "Brazil",
   "difficulty": 1
+ },
+ {
+  "code": "BN",
+  "key": "096",
+  "region": "asia",
+  "ro": "Brunei",
+  "en": "Brunei",
+  "difficulty": 3
  },
  {
   "code": "BG",
@@ -189,7 +245,7 @@
   "region": "asia",
   "ro": "Cambodgia",
   "en": "Cambodia",
-  "difficulty": 3
+  "difficulty": 2
  },
  {
   "code": "CM",
@@ -206,6 +262,14 @@
   "ro": "Canada",
   "en": "Canada",
   "difficulty": 1
+ },
+ {
+  "code": "CV",
+  "key": "132",
+  "region": "africa",
+  "ro": "Capul Verde",
+  "en": "Cape Verde",
+  "difficulty": 3
  },
  {
   "code": "CZ",
@@ -240,6 +304,14 @@
   "difficulty": 2
  },
  {
+  "code": "CY",
+  "key": "196",
+  "region": "europe",
+  "ro": "Cipru",
+  "en": "Cyprus",
+  "difficulty": 3
+ },
+ {
   "code": "CI",
   "key": "384",
   "region": "africa",
@@ -254,6 +326,14 @@
   "ro": "Columbia",
   "en": "Colombia",
   "difficulty": 1
+ },
+ {
+  "code": "KM",
+  "key": "174",
+  "region": "africa",
+  "ro": "Comore",
+  "en": "Comoros",
+  "difficulty": 3
  },
  {
   "code": "KP",
@@ -285,7 +365,7 @@
   "region": "europe",
   "ro": "Croația",
   "en": "Croatia",
-  "difficulty": 3
+  "difficulty": 2
  },
  {
   "code": "CU",
@@ -301,6 +381,22 @@
   "region": "europe",
   "ro": "Danemarca",
   "en": "Denmark",
+  "difficulty": 3
+ },
+ {
+  "code": "DJ",
+  "key": "262",
+  "region": "africa",
+  "ro": "Djibouti",
+  "en": "Djibouti",
+  "difficulty": 3
+ },
+ {
+  "code": "DM",
+  "key": "212",
+  "region": "northAmerica",
+  "ro": "Dominica",
+  "en": "Dominica",
   "difficulty": 3
  },
  {
@@ -320,6 +416,14 @@
   "difficulty": 1
  },
  {
+  "code": "SV",
+  "key": "222",
+  "region": "northAmerica",
+  "ro": "El Salvador",
+  "en": "El Salvador",
+  "difficulty": 3
+ },
+ {
   "code": "CH",
   "key": "756",
   "region": "europe",
@@ -333,7 +437,7 @@
   "region": "asia",
   "ro": "Emiratele Arabe Unite",
   "en": "United Arab Emirates",
-  "difficulty": 3
+  "difficulty": 2
  },
  {
   "code": "ER",
@@ -341,7 +445,7 @@
   "region": "africa",
   "ro": "Eritreea",
   "en": "Eritrea",
-  "difficulty": 3
+  "difficulty": 2
  },
  {
   "code": "EE",
@@ -352,12 +456,28 @@
   "difficulty": 3
  },
  {
+  "code": "SZ",
+  "key": "748",
+  "region": "africa",
+  "ro": "Eswatini",
+  "en": "Eswatini",
+  "difficulty": 3
+ },
+ {
   "code": "ET",
   "key": "231",
   "region": "africa",
   "ro": "Etiopia",
   "en": "Ethiopia",
   "difficulty": 1
+ },
+ {
+  "code": "FJ",
+  "key": "242",
+  "region": "oceania",
+  "ro": "Fiji",
+  "en": "Fiji",
+  "difficulty": 3
  },
  {
   "code": "PH",
@@ -392,12 +512,20 @@
   "difficulty": 2
  },
  {
+  "code": "GM",
+  "key": "270",
+  "region": "africa",
+  "ro": "Gambia",
+  "en": "Republic of The Gambia",
+  "difficulty": 3
+ },
+ {
   "code": "GE",
   "key": "268",
   "region": "asia",
   "ro": "Georgia",
   "en": "Georgia",
-  "difficulty": 3
+  "difficulty": 2
  },
  {
   "code": "DE",
@@ -424,12 +552,20 @@
   "difficulty": 1
  },
  {
+  "code": "GD",
+  "key": "308",
+  "region": "northAmerica",
+  "ro": "Grenada",
+  "en": "Grenada",
+  "difficulty": 3
+ },
+ {
   "code": "GT",
   "key": "320",
   "region": "northAmerica",
   "ro": "Guatemala",
   "en": "Guatemala",
-  "difficulty": 3
+  "difficulty": 2
  },
  {
   "code": "GN",
@@ -438,6 +574,14 @@
   "ro": "Guineea",
   "en": "Guinea",
   "difficulty": 2
+ },
+ {
+  "code": "GQ",
+  "key": "226",
+  "region": "africa",
+  "ro": "Guineea Ecuatorială",
+  "en": "Equatorial Guinea",
+  "difficulty": 3
  },
  {
   "code": "GW",
@@ -456,12 +600,20 @@
   "difficulty": 2
  },
  {
+  "code": "HT",
+  "key": "332",
+  "region": "northAmerica",
+  "ro": "Haiti",
+  "en": "Haiti",
+  "difficulty": 3
+ },
+ {
   "code": "HN",
   "key": "340",
   "region": "northAmerica",
   "ro": "Honduras",
   "en": "Honduras",
-  "difficulty": 3
+  "difficulty": 2
  },
  {
   "code": "IN",
@@ -480,12 +632,28 @@
   "difficulty": 1
  },
  {
+  "code": "MH",
+  "key": "584",
+  "region": "oceania",
+  "ro": "Insulele Marshall",
+  "en": "Marshall Islands",
+  "difficulty": 3
+ },
+ {
+  "code": "SB",
+  "key": "090",
+  "region": "oceania",
+  "ro": "Insulele Solomon",
+  "en": "Solomon Islands",
+  "difficulty": 3
+ },
+ {
   "code": "JO",
   "key": "400",
   "region": "asia",
   "ro": "Iordania",
   "en": "Jordan",
-  "difficulty": 3
+  "difficulty": 2
  },
  {
   "code": "IQ",
@@ -520,12 +688,28 @@
   "difficulty": 1
  },
  {
+  "code": "IL",
+  "key": "376",
+  "region": "asia",
+  "ro": "Israel",
+  "en": "Israel",
+  "difficulty": 1
+ },
+ {
   "code": "IT",
   "key": "380",
   "region": "europe",
   "ro": "Italia",
   "en": "Italy",
   "difficulty": 1
+ },
+ {
+  "code": "JM",
+  "key": "388",
+  "region": "northAmerica",
+  "ro": "Jamaica",
+  "en": "Jamaica",
+  "difficulty": 3
  },
  {
   "code": "JP",
@@ -560,6 +744,30 @@
   "difficulty": 1
  },
  {
+  "code": "KI",
+  "key": "296",
+  "region": "oceania",
+  "ro": "Kiribati",
+  "en": "Kiribati",
+  "difficulty": 3
+ },
+ {
+  "code": "XK",
+  "key": "name:Kosovo",
+  "region": "europe",
+  "ro": "Kosovo",
+  "en": "Kosovo",
+  "difficulty": 3
+ },
+ {
+  "code": "KW",
+  "key": "414",
+  "region": "asia",
+  "ro": "Kuweit",
+  "en": "Kuwait",
+  "difficulty": 3
+ },
+ {
   "code": "LA",
   "key": "418",
   "region": "asia",
@@ -581,6 +789,14 @@
   "region": "europe",
   "ro": "Letonia",
   "en": "Latvia",
+  "difficulty": 2
+ },
+ {
+  "code": "LB",
+  "key": "422",
+  "region": "asia",
+  "ro": "Liban",
+  "en": "Lebanon",
   "difficulty": 3
  },
  {
@@ -589,7 +805,7 @@
   "region": "africa",
   "ro": "Liberia",
   "en": "Liberia",
-  "difficulty": 3
+  "difficulty": 2
  },
  {
   "code": "LY",
@@ -600,11 +816,35 @@
   "difficulty": 1
  },
  {
+  "code": "LI",
+  "key": "438",
+  "region": "europe",
+  "ro": "Liechtenstein",
+  "en": "Liechtenstein",
+  "difficulty": 3
+ },
+ {
   "code": "LT",
   "key": "440",
   "region": "europe",
   "ro": "Lituania",
   "en": "Lithuania",
+  "difficulty": 2
+ },
+ {
+  "code": "LU",
+  "key": "442",
+  "region": "europe",
+  "ro": "Luxemburg",
+  "en": "Luxembourg",
+  "difficulty": 3
+ },
+ {
+  "code": "MK",
+  "key": "807",
+  "region": "europe",
+  "ro": "Macedonia de Nord",
+  "en": "The Republic of North Macedonia",
   "difficulty": 3
  },
  {
@@ -621,7 +861,7 @@
   "region": "africa",
   "ro": "Malawi",
   "en": "Malawi",
-  "difficulty": 3
+  "difficulty": 2
  },
  {
   "code": "MY",
@@ -632,12 +872,28 @@
   "difficulty": 2
  },
  {
+  "code": "MV",
+  "key": "462",
+  "region": "asia",
+  "ro": "Maldive",
+  "en": "Maldives",
+  "difficulty": 3
+ },
+ {
   "code": "ML",
   "key": "466",
   "region": "africa",
   "ro": "Mali",
   "en": "Mali",
   "difficulty": 2
+ },
+ {
+  "code": "MT",
+  "key": "470",
+  "region": "europe",
+  "ro": "Malta",
+  "en": "Malta",
+  "difficulty": 3
  },
  {
   "code": "MA",
@@ -656,12 +912,36 @@
   "difficulty": 2
  },
  {
+  "code": "MU",
+  "key": "480",
+  "region": "africa",
+  "ro": "Mauritius",
+  "en": "Mauritius",
+  "difficulty": 3
+ },
+ {
   "code": "MX",
   "key": "484",
   "region": "northAmerica",
   "ro": "Mexic",
   "en": "Mexico",
   "difficulty": 1
+ },
+ {
+  "code": "FM",
+  "key": "583",
+  "region": "oceania",
+  "ro": "Micronezia",
+  "en": "Micronesia",
+  "difficulty": 3
+ },
+ {
+  "code": "MC",
+  "key": "492",
+  "region": "europe",
+  "ro": "Monaco",
+  "en": "Monaco",
+  "difficulty": 3
  },
  {
   "code": "MN",
@@ -680,6 +960,14 @@
   "difficulty": 2
  },
  {
+  "code": "ME",
+  "key": "499",
+  "region": "europe",
+  "ro": "Muntenegru",
+  "en": "Montenegro",
+  "difficulty": 3
+ },
+ {
   "code": "MM",
   "key": "104",
   "region": "asia",
@@ -696,12 +984,20 @@
   "difficulty": 2
  },
  {
+  "code": "NR",
+  "key": "520",
+  "region": "oceania",
+  "ro": "Nauru",
+  "en": "Nauru",
+  "difficulty": 3
+ },
+ {
   "code": "NP",
   "key": "524",
   "region": "asia",
   "ro": "Nepal",
   "en": "Nepal",
-  "difficulty": 3
+  "difficulty": 2
  },
  {
   "code": "NI",
@@ -709,7 +1005,7 @@
   "region": "northAmerica",
   "ro": "Nicaragua",
   "en": "Nicaragua",
-  "difficulty": 3
+  "difficulty": 2
  },
  {
   "code": "NE",
@@ -760,12 +1056,28 @@
   "difficulty": 1
  },
  {
+  "code": "PW",
+  "key": "585",
+  "region": "oceania",
+  "ro": "Palau",
+  "en": "Palau",
+  "difficulty": 3
+ },
+ {
+  "code": "PS",
+  "key": "275",
+  "region": "asia",
+  "ro": "Palestina",
+  "en": "Palestine",
+  "difficulty": 3
+ },
+ {
   "code": "PA",
   "key": "591",
   "region": "northAmerica",
   "ro": "Panama",
   "en": "Panama",
-  "difficulty": 3
+  "difficulty": 2
  },
  {
   "code": "PG",
@@ -806,6 +1118,14 @@
   "ro": "Portugalia",
   "en": "Portugal",
   "difficulty": 1
+ },
+ {
+  "code": "QA",
+  "key": "634",
+  "region": "asia",
+  "ro": "Qatar",
+  "en": "Qatar",
+  "difficulty": 3
  },
  {
   "code": "GB",
@@ -872,6 +1192,54 @@
   "difficulty": 1
  },
  {
+  "code": "RW",
+  "key": "646",
+  "region": "africa",
+  "ro": "Rwanda",
+  "en": "Rwanda",
+  "difficulty": 3
+ },
+ {
+  "code": "KN",
+  "key": "659",
+  "region": "northAmerica",
+  "ro": "Saint Kitts și Nevis",
+  "en": "Saint Kitts and Nevis",
+  "difficulty": 3
+ },
+ {
+  "code": "VC",
+  "key": "670",
+  "region": "northAmerica",
+  "ro": "Saint Vincent și Grenadinele",
+  "en": "Saint Vincent and the Grenadines",
+  "difficulty": 3
+ },
+ {
+  "code": "WS",
+  "key": "882",
+  "region": "oceania",
+  "ro": "Samoa",
+  "en": "Samoa",
+  "difficulty": 3
+ },
+ {
+  "code": "SM",
+  "key": "674",
+  "region": "europe",
+  "ro": "San Marino",
+  "en": "San Marino",
+  "difficulty": 3
+ },
+ {
+  "code": "ST",
+  "key": "678",
+  "region": "africa",
+  "ro": "Sao Tomé și Príncipe",
+  "en": "Sao Tome and Principe",
+  "difficulty": 3
+ },
+ {
   "code": "SN",
   "key": "686",
   "region": "africa",
@@ -885,6 +1253,22 @@
   "region": "europe",
   "ro": "Serbia",
   "en": "Serbia",
+  "difficulty": 2
+ },
+ {
+  "code": "SC",
+  "key": "690",
+  "region": "africa",
+  "ro": "Seychelles",
+  "en": "Seychelles",
+  "difficulty": 3
+ },
+ {
+  "code": "LC",
+  "key": "662",
+  "region": "northAmerica",
+  "ro": "Sfânta Lucia",
+  "en": "Saint Lucia",
   "difficulty": 3
  },
  {
@@ -893,6 +1277,14 @@
   "region": "africa",
   "ro": "Sierra Leone",
   "en": "Sierra Leone",
+  "difficulty": 2
+ },
+ {
+  "code": "SG",
+  "key": "702",
+  "region": "asia",
+  "ro": "Singapore",
+  "en": "Singapore",
   "difficulty": 3
  },
  {
@@ -909,6 +1301,14 @@
   "region": "europe",
   "ro": "Slovacia",
   "en": "Slovakia",
+  "difficulty": 3
+ },
+ {
+  "code": "SI",
+  "key": "705",
+  "region": "europe",
+  "ro": "Slovenia",
+  "en": "Slovenia",
   "difficulty": 3
  },
  {
@@ -933,7 +1333,7 @@
   "region": "asia",
   "ro": "Sri Lanka",
   "en": "Sri Lanka",
-  "difficulty": 3
+  "difficulty": 2
  },
  {
   "code": "US",
@@ -973,7 +1373,7 @@
   "region": "southAmerica",
   "ro": "Suriname",
   "en": "Suriname",
-  "difficulty": 3
+  "difficulty": 2
  },
  {
   "code": "TJ",
@@ -981,7 +1381,7 @@
   "region": "asia",
   "ro": "Tadjikistan",
   "en": "Tajikistan",
-  "difficulty": 3
+  "difficulty": 2
  },
  {
   "code": "TW",
@@ -1008,11 +1408,35 @@
   "difficulty": 1
  },
  {
+  "code": "TL",
+  "key": "626",
+  "region": "asia",
+  "ro": "Timorul de Est",
+  "en": "Timor-Leste",
+  "difficulty": 3
+ },
+ {
   "code": "TG",
   "key": "768",
   "region": "africa",
   "ro": "Togo",
   "en": "Togo",
+  "difficulty": 2
+ },
+ {
+  "code": "TO",
+  "key": "776",
+  "region": "oceania",
+  "ro": "Tonga",
+  "en": "Tonga",
+  "difficulty": 3
+ },
+ {
+  "code": "TT",
+  "key": "780",
+  "region": "northAmerica",
+  "ro": "Trinidad și Tobago",
+  "en": "Trinidad and Tobago",
   "difficulty": 3
  },
  {
@@ -1021,7 +1445,7 @@
   "region": "africa",
   "ro": "Tunisia",
   "en": "Tunisia",
-  "difficulty": 3
+  "difficulty": 2
  },
  {
   "code": "TR",
@@ -1077,7 +1501,7 @@
   "region": "southAmerica",
   "ro": "Uruguay",
   "en": "Uruguay",
-  "difficulty": 3
+  "difficulty": 2
  },
  {
   "code": "UZ",
@@ -1086,6 +1510,22 @@
   "ro": "Uzbekistan",
   "en": "Uzbekistan",
   "difficulty": 2
+ },
+ {
+  "code": "VU",
+  "key": "548",
+  "region": "oceania",
+  "ro": "Vanuatu",
+  "en": "Vanuatu",
+  "difficulty": 3
+ },
+ {
+  "code": "VA",
+  "key": "336",
+  "region": "europe",
+  "ro": "Vatican",
+  "en": "Vatican City",
+  "difficulty": 3
  },
  {
   "code": "VE",

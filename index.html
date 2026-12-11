@@ -35,7 +35,7 @@
         <header class="hud material" id="hud" hidden>
           <div class="hud-top">
             <div class="hud-prompt">
-              <span class="caption">Găsește</span>
+              <span class="caption" id="hud-caption">Găsește</span>
               <div class="prompt-line">
                 <strong id="prompt-name">—</strong>
                 <span class="difficulty" id="prompt-difficulty"></span>
@@ -78,9 +78,14 @@
           <div class="app-icon"><svg class="sym"><use href="#i-globe" /></svg></div>
           <h1>Country Founder</h1>
           <p class="subtitle">
-            Pe hartă se văd doar granițele. Găsește <b><span id="questions-count">30</span> de țări</b>, una câte una,
+            Pe hartă se văd doar granițele. Alege un continent și găsește <b>până la 30 de țări</b>, una câte una,
             cât mai repede.
           </p>
+
+          <div class="field">
+            <span class="caption">Alege continentul</span>
+            <div class="region-grid" id="region-grid"></div>
+          </div>
 
           <ul class="inset-list">
             <li>
@@ -100,7 +105,7 @@
             </li>
             <li>
               <span class="badge bg-green"><svg class="sym"><use href="#i-hand" /></svg></span>
-              <div><b>Mărește harta</b><small>Cu rotița mouse-ului, cu două degete sau cu butoanele +/−. Statele foarte mici nu intră în joc.</small></div>
+              <div><b>Mărește harta</b><small>Cu rotița mouse-ului, cu două degete sau cu butoanele +/−. Statele foarte mici sunt marcate cu un cerc.</small></div>
             </li>
           </ul>
 
@@ -150,7 +155,8 @@
             <button class="link-btn" id="btn-board-back" type="button"><svg class="sym"><use href="#i-back" /></svg>Înapoi</button>
           </div>
           <h1 class="title-left">Clasament</h1>
-          <p class="subtitle left">Cele mai bune scoruri pentru o sesiune de 30 de țări.</p>
+          <p class="subtitle left">Cele mai bune scoruri, separat pentru fiecare continent.</p>
+          <div class="segmented" id="board-regions"></div>
           <div id="board-list"></div>
           <div class="buttons">
             <button class="btn btn-filled" id="btn-board-play" type="button"><svg class="sym"><use href="#i-play" /></svg>Joacă</button>

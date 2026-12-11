@@ -5,7 +5,7 @@ import express from 'express';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { createScoreStore } from './store.js';
-import { validateSubmission } from './validate.js';
+import { validateSubmission, isRegion } from './validate.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = Number(process.env.PORT) || 3000;
@@ -29,17 +29,25 @@ function rateLimit(req, res, next) {
   next();
 }
 
+const limitOf = (req) => Math.min(TOP_MAX, Math.max(1, Number(req.query.limit) || 20));
+
 app.get('/api/leaderboard', (req, res) => {
-  const limit = Math.min(TOP_MAX, Math.max(1, Number(req.query.limit) || 20));
-  res.json({ top: store.top(limit), total: store.count() });
+  const region = req.query.region || 'world';
+  if (!isRegion(region)) return res.status(400).json({ error: 'Continent necunoscut.' });
+  res.json({ top: store.top(limitOf(req), region), total: store.count(region) });
 });
 
 app.post('/api/scores', rateLimit, async (req, res) => {
   const result = validateSubmission(req.body);
   if (!result.ok) return res.status(400).json({ error: result.error });
   const entry = await store.add(result.entry);
-  const limit = Math.min(TOP_MAX, Math.max(1, Number(req.query.limit) || 20));
-  res.status(201).json({ id: entry.id, rank: store.rankOf(entry.id), total: store.count(), top: store.top(limit) });
+  const { region } = entry;
+  res.status(201).json({
+    id: entry.id,
+    rank: store.rankOf(entry.id, region),
+    total: store.count(region),
+    top: store.top(limitOf(req), region),
+  });
 });
 
 app.use('/api', (req, res) => res.status(404).json({ error: 'Rută inexistentă.' }));

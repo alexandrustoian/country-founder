@@ -1,6 +1,8 @@
 # Country Founder
 
-Quiz de geografie cu harta lumii. Pe hartă se văd doar granițele țărilor. Jucătorul primește pe rând **30 de țări** și trebuie să dea click pe fiecare cât mai repede. Țările găsite se colorează în verde. La final, scorul intră într-un **clasament** comun.
+Quiz de geografie cu harta lumii. Pe hartă se văd doar granițele țărilor. Jucătorul alege un **continent** (Europa, Asia, Africa, America de Nord, America de Sud, Oceania sau toată lumea), iar harta se centrează pe el. Apoi primește pe rând **până la 30 de țări** și trebuie să dea click pe fiecare cât mai repede. Țările găsite se colorează în verde. La final, scorul intră într-un **clasament separat pentru fiecare continent**.
+
+Continentele cu mai puțin de 30 de țări au sesiuni mai scurte: America de Nord are 23, Oceania 13 și America de Sud 12. Statele prea mici ca să fie nimerite cu click (Vatican, Monaco, insulele din Caraibe și Pacific) sunt marcate cu un cerc.
 
 ## Cum se calculează punctajul
 
@@ -14,7 +16,7 @@ puncte = puncte_după_timp × multiplicator_dificultate ÷ 2^greșeli
 - **Dificultatea țării:** ★☆☆ cunoscută ×1, ★★☆ mai puțin cunoscută ×1,5, ★★★ mică sau greu de găsit ×2.
 - **Greșeli:** fiecare greșeală înjumătățește punctele. După 3 greșeli, țara e arătată și valorează 0 puncte. „Sari peste” arată și el țara, tot cu 0 puncte.
 
-Scorul maxim posibil este 60.000 de puncte. Formula se află în [`src/config.js`](src/config.js) și o folosesc atât jocul, cât și serverul. Serverul recalculează scorul din răspunsuri și respinge scorurile care nu se potrivesc.
+Formula se află în [`src/config.js`](src/config.js) și o folosesc atât jocul, cât și serverul. Serverul recalculează scorul din răspunsuri și respinge scorurile care nu se potrivesc.
 
 ## Rulare locală
 
@@ -44,10 +46,10 @@ npm run data       # regenerează src/data/countries.json (nume, regiuni, dificu
 ```
 index.html              pagina jocului
 src/main.js             harta (D3), logica jocului, ecranele
-src/config.js           numărul de țări și formula de punctaj
+src/config.js           continentele, numărul de țări și formula de punctaj
 src/leaderboard.js      comunicarea cu API-ul de clasament
 src/style.css           stilurile
-src/data/countries.json cele 141 de țări din joc (generat de scripts/build-data.mjs)
+src/data/countries.json cele 196 de țări din joc (generat de scripts/build-data.mjs)
 server/index.js         serverul Express: site + API
 server/validate.js      verificarea scorurilor trimise
 server/store.js         salvarea scorurilor în data/scores.json
@@ -55,8 +57,8 @@ server/store.js         salvarea scorurilor în data/scores.json
 
 ## API
 
-- `GET /api/leaderboard?limit=20`: cele mai bune scoruri.
-- `POST /api/scores`: trimite un scor, în formatul `{ name, score, answers: [{ code, seconds, wrong }] }`.
+- `GET /api/leaderboard?region=europe&limit=20`: cele mai bune scoruri pentru un continent (`europe`, `asia`, `africa`, `northAmerica`, `southAmerica`, `oceania`, `world`).
+- `POST /api/scores`: trimite un scor, în formatul `{ name, region, score, answers: [{ code, seconds, wrong }] }`.
 
 Scorurile se salvează în `data/scores.json`. Calea se poate schimba cu variabila de mediu `SCORES_FILE`. Fișierul nu intră în git.
 
@@ -66,4 +68,4 @@ Dacă site-ul e servit fără server (de exemplu, doar fișierele statice din `d
 
 - Harta vine din [world-atlas](https://github.com/topojson/world-atlas), pe baza datelor Natural Earth 1:50m.
 - Numele țărilor vin din [i18n-iso-countries](https://github.com/michaelwittig/node-i18n-iso-countries).
-- Jocul are 141 de țări. Statele prea mici ca să fie găsite cu click pe harta neîmărită (sub 22 px², pragul `MIN_COUNTRY_AREA` din `src/config.js`) nu intră în joc, de exemplu Vaticanul, Monaco, Singapore sau insulele din Caraibe și Pacific. Pe hartă rămân desenate, dar nu se poate da click pe ele. Tuvalu lipsește complet din harta la scara 1:50m.
+- Jocul are 196 de țări. Tuvalu lipsește din harta la scara 1:50m.

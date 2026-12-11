@@ -31,17 +31,19 @@ export async function createScoreStore(file) {
     return writing;
   }
 
-  const publicRow = ({ id, name, score, correct, date }) => ({ id, name, score, correct, date });
+  const publicRow = ({ id, name, score, correct, total, date }) => ({ id, name, score, correct, total, date });
+  // Fiecare continent are clasamentul lui. Scorurile vechi, fără regiune, țin de „Toată lumea”.
+  const inRegion = (region) => rows.filter((r) => (r.region ?? 'world') === region);
 
   return {
-    count: () => rows.length,
-    top: (n) => rows.slice(0, n).map(publicRow),
-    rankOf: (id) => rows.findIndex((r) => r.id === id) + 1,
+    count: (region) => inRegion(region).length,
+    top: (n, region) => inRegion(region).slice(0, n).map(publicRow),
+    rankOf: (id, region) => inRegion(region).findIndex((r) => r.id === id) + 1,
     async add(entry) {
       const row = { id: randomUUID(), date: new Date().toISOString(), ...entry };
       rows.push(row);
       sort();
-      if (rows.length > MAX_ENTRIES) rows.length = MAX_ENTRIES;
+      if (rows.length > MAX_ENTRIES) rows.length = MAX_ENTRIES; // păstrăm doar cele mai bune scoruri
       await persist();
       return row;
     },

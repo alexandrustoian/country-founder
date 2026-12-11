@@ -1,41 +1,100 @@
-import { geoEqualEarth, geoPath } from 'd3-geo';
+import { geoEqualEarth, geoAzimuthalEqualArea, geoPath } from 'd3-geo';
 import { select } from 'd3-selection';
 import { zoom as d3zoom, zoomIdentity } from 'd3-zoom';
 import 'd3-transition';
 import { feature } from 'topojson-client';
 import topo from 'world-atlas/countries-50m.json';
 import COUNTRIES from './data/countries.json';
-import {
-  QUESTIONS_PER_GAME, MAX_WRONG, DIFFICULTY, pointsFor, NAME_MAX_LENGTH, MAP_WIDTH as WIDTH, MAP_HEIGHT as HEIGHT, MAP_MARGIN,
-} from './config.js';
+import { MAX_WRONG, DIFFICULTY, pointsFor, NAME_MAX_LENGTH, REGIONS, DEFAULT_REGION, questionsFor } from './config.js';
 import { fetchLeaderboard, submitScore } from './leaderboard.js';
 import './style.css';
 
 // ---------------------------------------------------------------------------
 // Harta
 // ---------------------------------------------------------------------------
+const WIDTH = 1000;
+const HEIGHT = 600;
+// Spațiu lăsat liber în jurul continentului: sus e bara de joc, în dreapta butoanele de zoom
+const PAD = { top: 125, right: 70, bottom: 25, left: 25 };
+const TINY_AREA = 30; // px² pe harta neîmărită: sub acest prag, țara primește un cerc
+
 const featureKey = (f) => (f.id ? f.id : `name:${f.properties.name}`);
 const features = feature(topo, topo.objects.countries).features;
 const byKey = new Map(COUNTRIES.map((c) => [c.key, c]));
+const poolFor = (regionId) => COUNTRIES.filter((c) => regionId === 'world' || c.region === regionId);
 
 const $ = (id) => document.getElementById(id);
 const svg = select('#map').attr('viewBox', `0 0 ${WIDTH} ${HEIGHT}`);
 const root = svg.append('g');
+let path;
+let currentK = 1;
 
-const projection = geoEqualEarth().fitExtent([[MAP_MARGIN, MAP_MARGIN], [WIDTH - MAP_MARGIN, HEIGHT - MAP_MARGIN]], { type: 'Sphere' });
-const path = geoPath(projection);
+// Forma de încadrat pentru un continent: dreptunghiul bbox sau toate țările lui
+function regionShape(regionId) {
+  const { bbox } = REGIONS[regionId];
+  if (bbox) {
+    const [w, s, e, n] = bbox;
+    const pts = [];
+    for (let i = 0; i <= 24; i++) {
+      const lon = w + ((e - w) * i) / 24;
+      const lat = s + ((n - s) * i) / 24;
+      pts.push([lon, s], [lon, n], [w, lat], [e, lat]);
+    }
+    return { type: 'MultiPoint', coordinates: pts };
+  }
+  return { type: 'FeatureCollection', features: features.filter((f) => byKey.get(featureKey(f))?.region === regionId) };
+}
 
-function drawMap() {
+// Lumea: proiecția Equal Earth. Un continent: proiecție azimutală centrată pe el,
+// ca formele țărilor să nu fie deformate.
+function projectionFor(regionId) {
+  const extent = [[PAD.left, PAD.top], [WIDTH - PAD.right, HEIGHT - PAD.bottom]];
+  if (regionId === 'world') return geoEqualEarth().fitExtent(extent, { type: 'Sphere' });
+  const [lon, lat] = REGIONS[regionId].center;
+  return geoAzimuthalEqualArea().rotate([-lon, -lat]).clipAngle(100).fitExtent(extent, regionShape(regionId));
+}
+
+function drawMap(regionId) {
+  path = geoPath(projectionFor(regionId));
+  const inRegion = (f) => {
+    const c = byKey.get(featureKey(f));
+    return !!c && (regionId === 'world' || c.region === regionId);
+  };
+  root.selectAll('*').remove();
   root.append('path').attr('class', 'sphere').attr('d', path({ type: 'Sphere' }));
   root
     .append('g')
     .selectAll('path')
     .data(features)
     .join('path')
-    .attr('class', (f) => (byKey.has(featureKey(f)) ? 'country' : 'country other'))
+    .attr('class', (f) => (inRegion(f) ? 'country' : 'country other'))
     .attr('data-key', featureKey)
     .attr('d', path);
+
+  // Cercuri pentru statele prea mici ca să fie nimerite cu click (Vatican, Monaco, insule...)
+  const tiny = features.filter((f) => inRegion(f) && path.area(f) < TINY_AREA);
+  root
+    .append('g')
+    .selectAll('circle')
+    .data(tiny)
+    .join('circle')
+    .attr('class', 'country marker')
+    .attr('data-key', featureKey)
+    .attr('cx', (f) => path.centroid(f)[0])
+    .attr('cy', (f) => path.centroid(f)[1]);
+  updateMarkers();
+  svg.call(zoomBehavior.transform, homeTransform());
 }
+
+// Cercurile au mereu aceeași mărime pe ecran (ca pinii din Apple Maps), oricât de mult mărești harta.
+// Pe ecrane tactile sunt puțin mai mari, ca să poată fi atinse ușor cu degetul.
+const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
+function updateMarkers() {
+  const { clientWidth: cw, clientHeight: ch } = svg.node();
+  const scale = Math.min(cw / WIDTH, ch / HEIGHT) || 1;
+  root.selectAll('circle.marker').attr('r', (coarsePointer ? 9 : 7) / (scale * currentK));
+}
+window.addEventListener('resize', updateMarkers);
 
 const nodesFor = (key) => root.selectAll(`[data-key="${CSS.escape(String(key))}"]`);
 const playableNodes = () => root.selectAll('.country:not(.other)');
@@ -44,24 +103,30 @@ const playableNodes = () => root.selectAll('.country:not(.other)');
 // Zoom
 // ---------------------------------------------------------------------------
 const zoomBehavior = d3zoom()
-  .scaleExtent([1, 60])
-  .translateExtent([[-40, -160], [WIDTH + 40, HEIGHT + 40]])
+  .scaleExtent([1, 40])
+  .translateExtent([[-150, -150], [WIDTH + 150, HEIGHT + 150]])
   .clickDistance(5)
   .on('zoom', (event) => {
+    currentK = event.transform.k;
     root.attr('transform', event.transform);
+    updateMarkers();
   });
 svg.call(zoomBehavior).on('dblclick.zoom', null);
 $('zoom-in').addEventListener('click', () => svg.transition().duration(250).call(zoomBehavior.scaleBy, 1.8));
 $('zoom-out').addEventListener('click', () => svg.transition().duration(250).call(zoomBehavior.scaleBy, 1 / 1.8));
+$('zoom-reset').addEventListener('click', () => svg.transition().duration(400).call(zoomBehavior.transform, homeTransform()));
+
 // Pe ecrane înguste (telefon în portret) harta pornește mărită, ca să umple mai mult din ecran
 function homeTransform() {
   const { clientWidth: cw, clientHeight: ch } = svg.node();
+  if (!cw || !ch) return zoomIdentity;
   const s = Math.min(cw / WIDTH, ch / HEIGHT);
-  const k = Math.max(1, Math.min(3, (0.62 * ch) / (HEIGHT * s)));
+  const k = Math.max(1, Math.min(2.6, (0.6 * ch) / (HEIGHT * s)));
   if (k === 1) return zoomIdentity;
-  return zoomIdentity.translate(WIDTH / 2, HEIGHT / 2).scale(k).translate(-WIDTH * 0.52, -HEIGHT * 0.48);
+  const cx = (PAD.left + WIDTH - PAD.right) / 2;
+  const cy = (PAD.top + HEIGHT - PAD.bottom) / 2;
+  return zoomIdentity.translate(WIDTH / 2, HEIGHT / 2).scale(k).translate(-cx, -cy);
 }
-$('zoom-reset').addEventListener('click', () => svg.transition().duration(400).call(zoomBehavior.transform, homeTransform()));
 
 // ---------------------------------------------------------------------------
 // Interfață
@@ -82,7 +147,28 @@ const ui = {
   start: $('screen-start'),
   end: $('screen-end'),
   board: $('screen-board'),
+  hudCaption: $('hud-caption'),
 };
+
+// Continentul ales (ținut minte în browser)
+let region = loadRegion();
+function loadRegion() {
+  try {
+    const r = localStorage.getItem('country-founder:region');
+    return r && REGIONS[r] ? r : DEFAULT_REGION;
+  } catch {
+    return DEFAULT_REGION;
+  }
+}
+function setRegion(r) {
+  region = r;
+  try {
+    localStorage.setItem('country-founder:region', r);
+  } catch {
+    /* stocarea poate fi indisponibilă */
+  }
+}
+const countLabel = (n) => (n === 1 ? '1 țară' : n < 20 ? `${n} țări` : `${n} de țări`);
 
 const fmt = (n) => n.toLocaleString('ro-RO');
 const stars = (d) => '★'.repeat(d) + '☆'.repeat(3 - d);
@@ -133,8 +219,10 @@ function shuffle(a) {
 }
 
 function startGame() {
+  const pool = poolFor(region);
   game = {
-    queue: shuffle(COUNTRIES.slice()).slice(0, QUESTIONS_PER_GAME),
+    region,
+    queue: shuffle(pool.slice()).slice(0, questionsFor(pool.length)),
     index: -1,
     score: 0,
     answers: [], // { code, seconds, wrong, points } — trimise serverului pentru verificare
@@ -145,8 +233,10 @@ function startGame() {
     finished: false,
     submitted: false,
   };
-  playableNodes().classed('correct', false).classed('playable', true);
+  drawMap(region);
+  playableNodes().classed('playable', true);
   ui.score.textContent = '0';
+  ui.hudCaption.textContent = `${REGIONS[region].label} · Găsește`;
   show(null);
   svg.call(zoomBehavior.transform, homeTransform());
   nextQuestion();
@@ -284,10 +374,11 @@ $('save-form').addEventListener('submit', async (e) => {
   saveName(name);
   $('btn-save').disabled = true;
   try {
-    const res = await submitScore({ name, score: game.score, answers: game.answers });
+    const res = await submitScore({ name, score: game.score, answers: game.answers, region: game.region });
     game.submitted = true;
     $('save-form').hidden = true;
-    $('end-rank').textContent = `Ești pe locul ${res.rank} din ${res.total}${res.local ? ' (clasament local)' : ''}.`;
+    $('end-rank').textContent =
+      `Ești pe locul ${res.rank} din ${res.total} în ${REGIONS[game.region].label}${res.local ? ' (clasament local)' : ''}.`;
     renderBoard($('end-board'), res.top, res.id, res.local);
   } catch (err) {
     $('btn-save').disabled = false;
@@ -309,7 +400,7 @@ function renderBoard(container, rows, highlightId, local) {
           <span class="pos">${i + 1}</span>
           <span class="who">
             <span class="name">${escapeHtml(r.name)}</span>
-            <span class="meta">${r.correct}/${QUESTIONS_PER_GAME} țări · ${new Date(r.date).toLocaleDateString('ro-RO')}</span>
+            <span class="meta">${r.correct}/${r.total ?? r.correct} țări · ${new Date(r.date).toLocaleDateString('ro-RO')}</span>
           </span>
           <span class="pts">${fmt(r.score)}</span>
         </li>`,
@@ -317,16 +408,47 @@ function renderBoard(container, rows, highlightId, local) {
       .join('')}</ol>`;
 }
 
-async function openBoard() {
+let boardRegion = region;
+async function openBoard(r = region) {
+  boardRegion = r;
   show(ui.board);
+  renderRegionPicker($('board-regions'), boardRegion, (id) => openBoard(id), false);
+  $('board-regions').querySelector('[aria-pressed="true"]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
   const box = $('board-list');
   box.innerHTML = '<p class="empty">Se încarcă…</p>';
   try {
-    const res = await fetchLeaderboard();
+    const res = await fetchLeaderboard(r);
+    if (boardRegion !== r) return; // între timp s-a ales alt continent
     renderBoard(box, res.top, null, res.local);
   } catch {
     box.innerHTML = '<p class="empty">Clasamentul nu a putut fi încărcat.</p>';
   }
+}
+
+// Butoanele de alegere a continentului (meniu și clasament)
+function renderRegionPicker(container, selected, onPick, withCounts) {
+  container.innerHTML = Object.entries(REGIONS)
+    .map(([id, r]) => {
+      const n = poolFor(id).length;
+      const sub = withCounts ? `<small>${countLabel(questionsFor(n))}${n > questionsFor(n) ? ` din ${n}` : ''}</small>` : '';
+      return `<button type="button" class="region-btn" data-region="${id}" aria-pressed="${id === selected}">
+        <span>${escapeHtml(r.label)}</span>${sub}</button>`;
+    })
+    .join('');
+  container.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => onPick(b.dataset.region)));
+}
+
+function renderMenu() {
+  renderRegionPicker(
+    $('region-grid'),
+    region,
+    (id) => {
+      setRegion(id);
+      drawMap(id);
+      renderMenu();
+    },
+    true,
+  );
 }
 
 function loadName() {
@@ -347,7 +469,8 @@ function saveName(name) {
 function toMenu() {
   if (game) game.finished = true;
   game = null;
-  playableNodes().classed('correct', false).classed('playable', false);
+  drawMap(region);
+  renderMenu();
   show(ui.start);
 }
 
@@ -355,10 +478,12 @@ $('btn-start').addEventListener('click', startGame);
 $('btn-again').addEventListener('click', startGame);
 $('btn-menu').addEventListener('click', toMenu);
 $('btn-quit').addEventListener('click', toMenu);
-$('btn-board').addEventListener('click', openBoard);
+$('btn-board').addEventListener('click', () => openBoard(region));
 $('btn-board-back').addEventListener('click', toMenu);
-$('btn-board-play').addEventListener('click', startGame);
-$('questions-count').textContent = QUESTIONS_PER_GAME;
-
-drawMap();
+$('btn-board-play').addEventListener('click', () => {
+  setRegion(boardRegion);
+  startGame();
+});
+drawMap(region);
+renderMenu();
 show(ui.start);
