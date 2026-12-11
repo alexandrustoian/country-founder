@@ -3,7 +3,8 @@
 // Rulează cu: npm run data
 import { writeFileSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { geoArea } from 'd3-geo';
+import { geoArea, geoEqualEarth, geoPath } from 'd3-geo';
+import { MAP_WIDTH, MAP_HEIGHT, MAP_MARGIN, MIN_COUNTRY_AREA } from '../src/config.js';
 import { feature } from 'topojson-client';
 
 const require = createRequire(import.meta.url);
@@ -80,10 +81,19 @@ const mapKeyFor = (a2) => {
 };
 
 const features = feature(topo, topo.objects.countries).features;
-const areaOf = (key) =>
-  geoArea(features.find((f) => (key.startsWith('name:') ? f.properties.name === key.slice(5) : f.id === key)));
+const areaOf = (key) => geoArea(featureFor(key));
+
+// Aceeași proiecție ca în joc: țările care ar fi doar un punct pe hartă nu intră în joc
+const projection = geoEqualEarth().fitExtent(
+  [[MAP_MARGIN, MAP_MARGIN], [MAP_WIDTH - MAP_MARGIN, MAP_HEIGHT - MAP_MARGIN]],
+  { type: 'Sphere' },
+);
+const mapPath = geoPath(projection);
+const featureFor = (key) =>
+  features.find((f) => (key.startsWith('name:') ? f.properties.name === key.slice(5) : f.id === key));
 
 const list = [];
+const tooSmall = [];
 const seen = new Set();
 for (const [region, codes] of Object.entries(REGIONS)) {
   for (const a2 of codes.split(/\s+/)) {
@@ -92,6 +102,10 @@ for (const [region, codes] of Object.entries(REGIONS)) {
     const key = mapKeyFor(a2);
     if (!key) {
       console.warn(`Lipsește de pe hartă (exclus): ${a2}`);
+      continue;
+    }
+    if (mapPath.area(featureFor(key)) < MIN_COUNTRY_AREA) {
+      tooSmall.push(countries.getName(a2, 'ro') ?? a2);
       continue;
     }
     list.push({
@@ -113,5 +127,6 @@ for (const c of list) {
 }
 list.sort((a, b) => a.ro.localeCompare(b.ro, 'ro'));
 writeFileSync(new URL('../src/data/countries.json', import.meta.url), JSON.stringify(list, null, 1) + '\n');
+console.log(`Excluse, prea mici pe hartă (${tooSmall.length}): ${tooSmall.join(', ')}`);
 console.log(`Dificultate: ${[1, 2, 3].map((d) => `${d}=${list.filter((c) => c.difficulty === d).length}`).join(' ')}`);
 console.log(`${list.length} țări scrise în src/data/countries.json (din ${seen.size} state).`);

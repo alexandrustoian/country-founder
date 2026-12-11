@@ -4,7 +4,6 @@
   --land: #f8c9c9;          /* roșu deschis: toate țările */
   --land-hover: #f19a9a;
   --land-other: #f3dada;    /* teritorii care nu sunt în joc */
-  --land-faded: #f1e9e9;    /* țări din afara regiunii alese */
   --border: #9c3a3a;
   --correct: #5cc06a;       /* verde: țară ghicită */
   --correct-border: #2f7d3a;
@@ -45,22 +44,18 @@ html, body { margin: 0; height: 100%; background: var(--ocean); }
 #map:active { cursor: grabbing; }
 .sphere { fill: var(--ocean); stroke: var(--ocean-edge); stroke-width: 1; vector-effect: non-scaling-stroke; }
 
-.country, .marker {
+.country {
   fill: var(--land); stroke: var(--border); stroke-width: 0.6; vector-effect: non-scaling-stroke;
   stroke-linejoin: round; transition: fill 0.15s ease;
 }
-.country.playable, .marker.playable { cursor: pointer; }
-.country.playable:hover, .marker.playable:hover,
-.country.playable.hover, .marker.playable.hover { fill: var(--land-hover); }
+.country.playable { cursor: pointer; }
+.country.playable:hover { fill: var(--land-hover); }
 .country.other { fill: var(--land-other); stroke: #c9a3a3; pointer-events: none; }
-.country.faded, .marker.faded { fill: var(--land-faded); stroke: #d8c3c3; pointer-events: none; }
-.marker { stroke-width: 1; }
-.marker.faded { display: none; }
 
-.country.correct, .marker.correct,
-.country.correct:hover, .marker.correct:hover { fill: var(--correct); stroke: var(--correct-border); }
-.country.wrong, .marker.wrong { fill: var(--wrong) !important; }
-.country.reveal, .marker.reveal { animation: reveal 0.45s ease-in-out 4 alternate; fill: var(--reveal) !important; }
+.country.correct,
+.country.correct:hover { fill: var(--correct); stroke: var(--correct-border); }
+.country.wrong { fill: var(--wrong) !important; }
+.country.reveal { animation: reveal 0.45s ease-in-out 4 alternate; fill: var(--reveal) !important; }
 @keyframes reveal { from { fill: var(--reveal); } to { fill: #ff9f1c; } }
 
 /* ---------- Zoom ---------- */

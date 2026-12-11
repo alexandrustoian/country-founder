@@ -47,7 +47,7 @@ src/main.js             harta (D3), logica jocului, ecranele
 src/config.js           numărul de țări și formula de punctaj
 src/leaderboard.js      comunicarea cu API-ul de clasament
 src/style.css           stilurile
-src/data/countries.json cele 196 de țări din joc (generat de scripts/build-data.mjs)
+src/data/countries.json cele 141 de țări din joc (generat de scripts/build-data.mjs)
 server/index.js         serverul Express: site + API
 server/validate.js      verificarea scorurilor trimise
 server/store.js         salvarea scorurilor în data/scores.json
@@ -66,4 +66,4 @@ Dacă site-ul e servit fără server (de exemplu, doar fișierele statice din `d
 
 - Harta vine din [world-atlas](https://github.com/topojson/world-atlas), pe baza datelor Natural Earth 1:50m.
 - Numele țărilor vin din [i18n-iso-countries](https://github.com/michaelwittig/node-i18n-iso-countries).
-- Tuvalu nu apare în harta la scara 1:50m, așa că jocul are 196 de țări.
+- Jocul are 141 de țări. Statele prea mici ca să fie găsite cu click pe harta neîmărită (sub 22 px², pragul `MIN_COUNTRY_AREA` din `src/config.js`) nu intră în joc, de exemplu Vaticanul, Monaco, Singapore sau insulele din Caraibe și Pacific. Pe hartă rămân desenate, dar nu se poate da click pe ele. Tuvalu lipsește complet din harta la scara 1:50m.

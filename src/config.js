@@ -31,3 +31,10 @@ export function pointsFor(seconds, difficulty = 1, wrong = 0) {
 export const MAX_SCORE = QUESTIONS_PER_GAME * FULL_POINTS * DIFFICULTY[3].multiplier;
 
 export const NAME_MAX_LENGTH = 20;
+
+// Harta: dimensiunea desenului și pragul sub care o țară e prea mică pentru a fi
+// găsită cu click (în px² pe harta neîmărită). Țările sub prag nu intră în joc.
+export const MAP_WIDTH = 1000;
+export const MAP_HEIGHT = 520;
+export const MAP_MARGIN = 8;
+export const MIN_COUNTRY_AREA = 22;

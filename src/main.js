@@ -5,17 +5,15 @@ import 'd3-transition';
 import { feature } from 'topojson-client';
 import topo from 'world-atlas/countries-50m.json';
 import COUNTRIES from './data/countries.json';
-import { QUESTIONS_PER_GAME, MAX_WRONG, DIFFICULTY, pointsFor, NAME_MAX_LENGTH } from './config.js';
+import {
+  QUESTIONS_PER_GAME, MAX_WRONG, DIFFICULTY, pointsFor, NAME_MAX_LENGTH, MAP_WIDTH as WIDTH, MAP_HEIGHT as HEIGHT, MAP_MARGIN,
+} from './config.js';
 import { fetchLeaderboard, submitScore } from './leaderboard.js';
 import './style.css';
 
 // ---------------------------------------------------------------------------
 // Harta
 // ---------------------------------------------------------------------------
-const WIDTH = 1000;
-const HEIGHT = 520;
-const SMALL_AREA = 22; // px² în viewBox: sub acest prag, țara primește un cerc marker
-
 const featureKey = (f) => (f.id ? f.id : `name:${f.properties.name}`);
 const features = feature(topo, topo.objects.countries).features;
 const byKey = new Map(COUNTRIES.map((c) => [c.key, c]));
@@ -24,9 +22,8 @@ const $ = (id) => document.getElementById(id);
 const svg = select('#map').attr('viewBox', `0 0 ${WIDTH} ${HEIGHT}`);
 const root = svg.append('g');
 
-const projection = geoEqualEarth().fitExtent([[8, 8], [WIDTH - 8, HEIGHT - 8]], { type: 'Sphere' });
+const projection = geoEqualEarth().fitExtent([[MAP_MARGIN, MAP_MARGIN], [WIDTH - MAP_MARGIN, HEIGHT - MAP_MARGIN]], { type: 'Sphere' });
 const path = geoPath(projection);
-let currentK = 1;
 
 function drawMap() {
   root.append('path').attr('class', 'sphere').attr('d', path({ type: 'Sphere' }));
@@ -38,27 +35,10 @@ function drawMap() {
     .attr('class', (f) => (byKey.has(featureKey(f)) ? 'country' : 'country other'))
     .attr('data-key', featureKey)
     .attr('d', path);
-
-  // Cercuri pentru statele foarte mici (Vatican, Monaco, insule...)
-  const small = features.filter((f) => byKey.has(featureKey(f)) && path.area(f) < SMALL_AREA);
-  root
-    .append('g')
-    .selectAll('circle')
-    .data(small)
-    .join('circle')
-    .attr('class', 'marker')
-    .attr('data-key', featureKey)
-    .attr('cx', (f) => path.centroid(f)[0])
-    .attr('cy', (f) => path.centroid(f)[1]);
-  updateMarkerSize();
-}
-
-function updateMarkerSize() {
-  root.selectAll('circle.marker').attr('r', 4.2 / Math.sqrt(currentK) + 1.2 / currentK);
 }
 
 const nodesFor = (key) => root.selectAll(`[data-key="${CSS.escape(String(key))}"]`);
-const playableNodes = () => root.selectAll('.country:not(.other), .marker');
+const playableNodes = () => root.selectAll('.country:not(.other)');
 
 // ---------------------------------------------------------------------------
 // Zoom
@@ -68,9 +48,7 @@ const zoomBehavior = d3zoom()
   .translateExtent([[0, 0], [WIDTH, HEIGHT]])
   .clickDistance(5)
   .on('zoom', (event) => {
-    currentK = event.transform.k;
     root.attr('transform', event.transform);
-    updateMarkerSize();
   });
 svg.call(zoomBehavior).on('dblclick.zoom', null);
 $('zoom-in').addEventListener('click', () => svg.transition().duration(250).call(zoomBehavior.scaleBy, 1.8));
