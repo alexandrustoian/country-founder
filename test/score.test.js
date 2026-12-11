@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { pointsFor, questionsFor } from '../src/config.js';
+import { pointsFor, questionsFor, poolFor } from '../src/config.js';
 import { validateSubmission } from '../server/validate.js';
 import COUNTRIES from '../src/data/countries.json' with { type: 'json' };
 
@@ -14,7 +14,7 @@ test('punctajul scade cu timpul și crește cu dificultatea', () => {
 });
 
 function session(region = 'africa') {
-  const pool = COUNTRIES.filter((c) => region === 'world' || c.region === region);
+  const pool = poolFor(COUNTRIES, region);
   const answers = pool.slice(0, questionsFor(pool.length)).map((c, i) => ({
     code: c.code,
     seconds: i % 5 === 0 ? null : 1 + i / 3,
@@ -43,6 +43,12 @@ test('respinge țări din alt continent', () => {
   const s = session('europe');
   const other = COUNTRIES.find((c) => c.region === 'asia');
   s.answers[1] = { code: other.code, seconds: null, wrong: 0 };
+  assert.equal(validateSubmission(s).ok, false);
+});
+
+test('respinge statele prea mici pentru hartă', () => {
+  const s = session('europe');
+  s.answers[1] = { code: 'VA', seconds: null, wrong: 0 }; // Vatican
   assert.equal(validateSubmission(s).ok, false);
 });
 

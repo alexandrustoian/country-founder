@@ -47,5 +47,11 @@ export const REGIONS = {
 };
 export const DEFAULT_REGION = 'europe';
 
+// Țările care se joacă într-o regiune: cele din regiune care nu sunt prea mici pe harta ei
+export const poolFor = (countries, regionId) =>
+  countries.filter((c) =>
+    regionId === 'world' ? !c.tinyOnWorld : c.region === regionId && !c.tinyOnContinent,
+  );
+
 // Numărul de întrebări pentru o regiune: 30 sau toate țările, dacă sunt mai puține.
 export const questionsFor = (poolSize) => Math.min(QUESTIONS_PER_GAME, poolSize);

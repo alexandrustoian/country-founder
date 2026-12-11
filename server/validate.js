@@ -1,11 +1,12 @@
 // Verifică un scor trimis de joc: serverul recalculează punctajul din răspunsuri,
 // cu aceeași formulă ca jocul, și îl respinge dacă nu se potrivește.
 import { readFileSync } from 'node:fs';
-import { MAX_WRONG, pointsFor, NAME_MAX_LENGTH, REGIONS, questionsFor } from '../src/config.js';
+import { MAX_WRONG, pointsFor, NAME_MAX_LENGTH, REGIONS, questionsFor, poolFor } from '../src/config.js';
 
 const COUNTRIES = JSON.parse(readFileSync(new URL('../src/data/countries.json', import.meta.url), 'utf8'));
-const BY_CODE = new Map(COUNTRIES.map((c) => [c.code, c]));
-const poolSize = (region) => COUNTRIES.filter((c) => region === 'world' || c.region === region).length;
+const POOLS = Object.fromEntries(
+  Object.keys(REGIONS).map((r) => [r, new Map(poolFor(COUNTRIES, r).map((c) => [c.code, c]))]),
+);
 export const isRegion = (r) => typeof r === 'string' && Object.hasOwn(REGIONS, r);
 const MIN_SECONDS = 0.25; // un om nu poate răspunde mai repede de atât
 const MAX_SECONDS = 3600;
@@ -21,7 +22,8 @@ export function validateSubmission(body) {
 
   const { answers, score, region } = body;
   if (!isRegion(region)) return fail('Continent necunoscut.');
-  if (!Array.isArray(answers) || answers.length !== questionsFor(poolSize(region))) {
+  const pool = POOLS[region];
+  if (!Array.isArray(answers) || answers.length !== questionsFor(pool.size)) {
     return fail('Sesiunea de joc nu este completă.');
   }
   if (!Number.isInteger(score) || score < 0) return fail('Scor invalid.');
@@ -31,9 +33,8 @@ export function validateSubmission(body) {
   let correct = 0;
   for (const a of answers) {
     if (!a || typeof a !== 'object') return fail('Răspuns invalid.');
-    const country = BY_CODE.get(a.code);
+    const country = pool.get(a.code); // doar țări care se joacă pe acest continent
     if (!country || seen.has(a.code)) return fail('Răspuns invalid.');
-    if (region !== 'world' && country.region !== region) return fail('Răspuns invalid.');
     const { difficulty } = country;
     seen.add(a.code);
     if (!Number.isInteger(a.wrong) || a.wrong < 0 || a.wrong > MAX_WRONG) return fail('Răspuns invalid.');

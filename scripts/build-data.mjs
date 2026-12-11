@@ -4,6 +4,7 @@
 import { writeFileSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { geoArea } from 'd3-geo';
+import { pathFor, featureKey, TINY_AREA } from '../src/geo.js';
 import { feature } from 'topojson-client';
 
 const require = createRequire(import.meta.url);
@@ -106,6 +107,18 @@ for (const [region, codes] of Object.entries(REGIONS)) {
     });
   }
 }
+// Țări prea mici ca să fie nimerite cu click: pe harta continentului lor și pe harta lumii.
+// Ele nu intră în joc în modul respectiv.
+const regionByKey = new Map(list.map((c) => [c.key, c.region]));
+const regionOf = (f) => regionByKey.get(featureKey(f));
+const paths = { world: pathFor('world', features, regionOf) };
+for (const r of new Set(list.map((c) => c.region))) paths[r] = pathFor(r, features, regionOf);
+for (const c of list) {
+  const f = featureFor(c.key);
+  c.tinyOnContinent = paths[c.region].area(f) < TINY_AREA.continent;
+  c.tinyOnWorld = paths.world.area(f) < TINY_AREA.world;
+}
+
 // Dificultate: 1 = cunoscută, 2 = mare/medie, 3 = mică (greu de găsit)
 const others = list.filter((c) => !EASY.has(c.code)).map((c) => c.area).sort((a, b) => a - b);
 const median = others[Math.floor(others.length / 2)];
@@ -115,5 +128,9 @@ for (const c of list) {
 }
 list.sort((a, b) => a.ro.localeCompare(b.ro, 'ro'));
 writeFileSync(new URL('../src/data/countries.json', import.meta.url), JSON.stringify(list, null, 1) + '\n');
+for (const r of [...Object.keys(paths)]) {
+  const out = list.filter((c) => (r === 'world' ? c.tinyOnWorld : c.region === r && c.tinyOnContinent));
+  console.log(`Prea mici pentru ${r} (${out.length}): ${out.map((c) => c.ro).join(', ') || '—'}`);
+}
 console.log(`Dificultate: ${[1, 2, 3].map((d) => `${d}=${list.filter((c) => c.difficulty === d).length}`).join(' ')}`);
 console.log(`${list.length} țări scrise în src/data/countries.json (din ${seen.size} state).`);

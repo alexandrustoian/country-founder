@@ -5,6 +5,8 @@
   "region": "asia",
   "ro": "Afganistan",
   "en": "Afghanistan",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -13,6 +15,8 @@
   "region": "africa",
   "ro": "Africa de Sud",
   "en": "South Africa",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -21,6 +25,8 @@
   "region": "europe",
   "ro": "Albania",
   "en": "Albania",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 3
  },
  {
@@ -29,6 +35,8 @@
   "region": "africa",
   "ro": "Algeria",
   "en": "Algeria",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -37,6 +45,8 @@
   "region": "europe",
   "ro": "Andorra",
   "en": "Andorra",
+  "tinyOnContinent": true,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -45,6 +55,8 @@
   "region": "africa",
   "ro": "Angola",
   "en": "Angola",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -53,6 +65,8 @@
   "region": "northAmerica",
   "ro": "Antigua și Barbuda",
   "en": "Antigua and Barbuda",
+  "tinyOnContinent": true,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -61,6 +75,8 @@
   "region": "asia",
   "ro": "Arabia Saudită",
   "en": "Saudi Arabia",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -69,6 +85,8 @@
   "region": "southAmerica",
   "ro": "Argentina",
   "en": "Argentina",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -77,6 +95,8 @@
   "region": "asia",
   "ro": "Armenia",
   "en": "Armenia",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 3
  },
  {
@@ -85,6 +105,8 @@
   "region": "oceania",
   "ro": "Australia",
   "en": "Australia",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -93,6 +115,8 @@
   "region": "europe",
   "ro": "Austria",
   "en": "Austria",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -101,6 +125,8 @@
   "region": "asia",
   "ro": "Azerbaidjan",
   "en": "Azerbaijan",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -109,6 +135,8 @@
   "region": "northAmerica",
   "ro": "Bahamas",
   "en": "Bahamas",
+  "tinyOnContinent": false,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -117,6 +145,8 @@
   "region": "asia",
   "ro": "Bahrain",
   "en": "Bahrain",
+  "tinyOnContinent": true,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -125,6 +155,8 @@
   "region": "asia",
   "ro": "Bangladesh",
   "en": "Bangladesh",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -133,6 +165,8 @@
   "region": "northAmerica",
   "ro": "Barbados",
   "en": "Barbados",
+  "tinyOnContinent": true,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -141,6 +175,8 @@
   "region": "europe",
   "ro": "Belarus",
   "en": "Belarus",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -149,6 +185,8 @@
   "region": "europe",
   "ro": "Belgia",
   "en": "Belgium",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -157,6 +195,8 @@
   "region": "northAmerica",
   "ro": "Belize",
   "en": "Belize",
+  "tinyOnContinent": false,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -165,6 +205,8 @@
   "region": "africa",
   "ro": "Benin",
   "en": "Benin",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -173,6 +215,8 @@
   "region": "asia",
   "ro": "Bhutan",
   "en": "Bhutan",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 3
  },
  {
@@ -181,6 +225,8 @@
   "region": "southAmerica",
   "ro": "Bolivia",
   "en": "Bolivia",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -189,6 +235,8 @@
   "region": "europe",
   "ro": "Bosnia și Herțegovina",
   "en": "Bosnia and Herzegovina",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -197,6 +245,8 @@
   "region": "africa",
   "ro": "Botswana",
   "en": "Botswana",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -205,6 +255,8 @@
   "region": "southAmerica",
   "ro": "Brazilia",
   "en": "Brazil",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -213,6 +265,8 @@
   "region": "asia",
   "ro": "Brunei",
   "en": "Brunei",
+  "tinyOnContinent": true,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -221,6 +275,8 @@
   "region": "europe",
   "ro": "Bulgaria",
   "en": "Bulgaria",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -229,6 +285,8 @@
   "region": "africa",
   "ro": "Burkina Faso",
   "en": "Burkina Faso",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -237,6 +295,8 @@
   "region": "africa",
   "ro": "Burundi",
   "en": "Burundi",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 3
  },
  {
@@ -245,6 +305,8 @@
   "region": "asia",
   "ro": "Cambodgia",
   "en": "Cambodia",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -253,6 +315,8 @@
   "region": "africa",
   "ro": "Camerun",
   "en": "Cameroon",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -261,6 +325,8 @@
   "region": "northAmerica",
   "ro": "Canada",
   "en": "Canada",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -269,6 +335,8 @@
   "region": "africa",
   "ro": "Capul Verde",
   "en": "Cape Verde",
+  "tinyOnContinent": true,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -277,6 +345,8 @@
   "region": "europe",
   "ro": "Cehia",
   "en": "Czechia",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -285,6 +355,8 @@
   "region": "southAmerica",
   "ro": "Chile",
   "en": "Chile",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -293,6 +365,8 @@
   "region": "asia",
   "ro": "China",
   "en": "People's Republic of China",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -301,6 +375,8 @@
   "region": "africa",
   "ro": "Ciad",
   "en": "Chad",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -309,6 +385,8 @@
   "region": "europe",
   "ro": "Cipru",
   "en": "Cyprus",
+  "tinyOnContinent": false,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -317,6 +395,8 @@
   "region": "africa",
   "ro": "Coasta de Fildeș",
   "en": "Cote d'Ivoire",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -325,6 +405,8 @@
   "region": "southAmerica",
   "ro": "Columbia",
   "en": "Colombia",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -333,6 +415,8 @@
   "region": "africa",
   "ro": "Comore",
   "en": "Comoros",
+  "tinyOnContinent": true,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -341,6 +425,8 @@
   "region": "asia",
   "ro": "Coreea de Nord",
   "en": "North Korea",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -349,6 +435,8 @@
   "region": "asia",
   "ro": "Coreea de Sud",
   "en": "South Korea",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -357,6 +445,8 @@
   "region": "northAmerica",
   "ro": "Costa Rica",
   "en": "Costa Rica",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 3
  },
  {
@@ -365,6 +455,8 @@
   "region": "europe",
   "ro": "Croația",
   "en": "Croatia",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -373,6 +465,8 @@
   "region": "northAmerica",
   "ro": "Cuba",
   "en": "Cuba",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -381,6 +475,8 @@
   "region": "europe",
   "ro": "Danemarca",
   "en": "Denmark",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 3
  },
  {
@@ -389,6 +485,8 @@
   "region": "africa",
   "ro": "Djibouti",
   "en": "Djibouti",
+  "tinyOnContinent": false,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -397,6 +495,8 @@
   "region": "northAmerica",
   "ro": "Dominica",
   "en": "Dominica",
+  "tinyOnContinent": true,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -405,6 +505,8 @@
   "region": "southAmerica",
   "ro": "Ecuador",
   "en": "Ecuador",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -413,6 +515,8 @@
   "region": "africa",
   "ro": "Egipt",
   "en": "Egypt",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -421,6 +525,8 @@
   "region": "northAmerica",
   "ro": "El Salvador",
   "en": "El Salvador",
+  "tinyOnContinent": false,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -429,6 +535,8 @@
   "region": "europe",
   "ro": "Elveția",
   "en": "Switzerland",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -437,6 +545,8 @@
   "region": "asia",
   "ro": "Emiratele Arabe Unite",
   "en": "United Arab Emirates",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -445,6 +555,8 @@
   "region": "africa",
   "ro": "Eritreea",
   "en": "Eritrea",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -453,6 +565,8 @@
   "region": "europe",
   "ro": "Estonia",
   "en": "Estonia",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 3
  },
  {
@@ -461,6 +575,8 @@
   "region": "africa",
   "ro": "Eswatini",
   "en": "Eswatini",
+  "tinyOnContinent": false,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -469,6 +585,8 @@
   "region": "africa",
   "ro": "Etiopia",
   "en": "Ethiopia",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -477,6 +595,8 @@
   "region": "oceania",
   "ro": "Fiji",
   "en": "Fiji",
+  "tinyOnContinent": false,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -485,6 +605,8 @@
   "region": "asia",
   "ro": "Filipine",
   "en": "Philippines",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -493,6 +615,8 @@
   "region": "europe",
   "ro": "Finlanda",
   "en": "Finland",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -501,6 +625,8 @@
   "region": "europe",
   "ro": "Franța",
   "en": "France",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -509,6 +635,8 @@
   "region": "africa",
   "ro": "Gabon",
   "en": "Gabon",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -517,6 +645,8 @@
   "region": "africa",
   "ro": "Gambia",
   "en": "Republic of The Gambia",
+  "tinyOnContinent": true,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -525,6 +655,8 @@
   "region": "asia",
   "ro": "Georgia",
   "en": "Georgia",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -533,6 +665,8 @@
   "region": "europe",
   "ro": "Germania",
   "en": "Germany",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -541,6 +675,8 @@
   "region": "africa",
   "ro": "Ghana",
   "en": "Ghana",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -549,6 +685,8 @@
   "region": "europe",
   "ro": "Grecia",
   "en": "Greece",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -557,6 +695,8 @@
   "region": "northAmerica",
   "ro": "Grenada",
   "en": "Grenada",
+  "tinyOnContinent": true,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -565,6 +705,8 @@
   "region": "northAmerica",
   "ro": "Guatemala",
   "en": "Guatemala",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -573,6 +715,8 @@
   "region": "africa",
   "ro": "Guineea",
   "en": "Guinea",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -581,6 +725,8 @@
   "region": "africa",
   "ro": "Guineea Ecuatorială",
   "en": "Equatorial Guinea",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 3
  },
  {
@@ -589,6 +735,8 @@
   "region": "africa",
   "ro": "Guineea-Bissau",
   "en": "Guinea-Bissau",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 3
  },
  {
@@ -597,6 +745,8 @@
   "region": "southAmerica",
   "ro": "Guyana",
   "en": "Guyana",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -605,6 +755,8 @@
   "region": "northAmerica",
   "ro": "Haiti",
   "en": "Haiti",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 3
  },
  {
@@ -613,6 +765,8 @@
   "region": "northAmerica",
   "ro": "Honduras",
   "en": "Honduras",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -621,6 +775,8 @@
   "region": "asia",
   "ro": "India",
   "en": "India",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -629,6 +785,8 @@
   "region": "asia",
   "ro": "Indonezia",
   "en": "Indonesia",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -637,6 +795,8 @@
   "region": "oceania",
   "ro": "Insulele Marshall",
   "en": "Marshall Islands",
+  "tinyOnContinent": true,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -645,6 +805,8 @@
   "region": "oceania",
   "ro": "Insulele Solomon",
   "en": "Solomon Islands",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 3
  },
  {
@@ -653,6 +815,8 @@
   "region": "asia",
   "ro": "Iordania",
   "en": "Jordan",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -661,6 +825,8 @@
   "region": "asia",
   "ro": "Irak",
   "en": "Iraq",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -669,6 +835,8 @@
   "region": "asia",
   "ro": "Iran",
   "en": "Iran",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -677,6 +845,8 @@
   "region": "europe",
   "ro": "Irlanda",
   "en": "Ireland",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -685,6 +855,8 @@
   "region": "europe",
   "ro": "Islanda",
   "en": "Iceland",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -693,6 +865,8 @@
   "region": "asia",
   "ro": "Israel",
   "en": "Israel",
+  "tinyOnContinent": false,
+  "tinyOnWorld": true,
   "difficulty": 1
  },
  {
@@ -701,6 +875,8 @@
   "region": "europe",
   "ro": "Italia",
   "en": "Italy",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -709,6 +885,8 @@
   "region": "northAmerica",
   "ro": "Jamaica",
   "en": "Jamaica",
+  "tinyOnContinent": false,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -717,6 +895,8 @@
   "region": "asia",
   "ro": "Japonia",
   "en": "Japan",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -725,6 +905,8 @@
   "region": "asia",
   "ro": "Kazahstan",
   "en": "Kazakhstan",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -733,6 +915,8 @@
   "region": "asia",
   "ro": "Kârgâzstan",
   "en": "Kyrgyzstan",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -741,6 +925,8 @@
   "region": "africa",
   "ro": "Kenya",
   "en": "Kenya",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -749,6 +935,8 @@
   "region": "oceania",
   "ro": "Kiribati",
   "en": "Kiribati",
+  "tinyOnContinent": true,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -757,6 +945,8 @@
   "region": "europe",
   "ro": "Kosovo",
   "en": "Kosovo",
+  "tinyOnContinent": false,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -765,6 +955,8 @@
   "region": "asia",
   "ro": "Kuweit",
   "en": "Kuwait",
+  "tinyOnContinent": false,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -773,6 +965,8 @@
   "region": "asia",
   "ro": "Laos",
   "en": "Laos",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -781,6 +975,8 @@
   "region": "africa",
   "ro": "Lesotho",
   "en": "Lesotho",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 3
  },
  {
@@ -789,6 +985,8 @@
   "region": "europe",
   "ro": "Letonia",
   "en": "Latvia",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -797,6 +995,8 @@
   "region": "asia",
   "ro": "Liban",
   "en": "Lebanon",
+  "tinyOnContinent": false,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -805,6 +1005,8 @@
   "region": "africa",
   "ro": "Liberia",
   "en": "Liberia",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -813,6 +1015,8 @@
   "region": "africa",
   "ro": "Libia",
   "en": "Libya",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -821,6 +1025,8 @@
   "region": "europe",
   "ro": "Liechtenstein",
   "en": "Liechtenstein",
+  "tinyOnContinent": true,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -829,6 +1035,8 @@
   "region": "europe",
   "ro": "Lituania",
   "en": "Lithuania",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -837,6 +1045,8 @@
   "region": "europe",
   "ro": "Luxemburg",
   "en": "Luxembourg",
+  "tinyOnContinent": true,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -845,6 +1055,8 @@
   "region": "europe",
   "ro": "Macedonia de Nord",
   "en": "The Republic of North Macedonia",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 3
  },
  {
@@ -853,6 +1065,8 @@
   "region": "africa",
   "ro": "Madagascar",
   "en": "Madagascar",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -861,6 +1075,8 @@
   "region": "africa",
   "ro": "Malawi",
   "en": "Malawi",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -869,6 +1085,8 @@
   "region": "asia",
   "ro": "Malaysia",
   "en": "Malaysia",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -877,6 +1095,8 @@
   "region": "asia",
   "ro": "Maldive",
   "en": "Maldives",
+  "tinyOnContinent": true,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -885,6 +1105,8 @@
   "region": "africa",
   "ro": "Mali",
   "en": "Mali",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -893,6 +1115,8 @@
   "region": "europe",
   "ro": "Malta",
   "en": "Malta",
+  "tinyOnContinent": true,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -901,6 +1125,8 @@
   "region": "africa",
   "ro": "Maroc",
   "en": "Morocco",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -909,6 +1135,8 @@
   "region": "africa",
   "ro": "Mauritania",
   "en": "Mauritania",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -917,6 +1145,8 @@
   "region": "africa",
   "ro": "Mauritius",
   "en": "Mauritius",
+  "tinyOnContinent": true,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -925,6 +1155,8 @@
   "region": "northAmerica",
   "ro": "Mexic",
   "en": "Mexico",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -933,6 +1165,8 @@
   "region": "oceania",
   "ro": "Micronezia",
   "en": "Micronesia",
+  "tinyOnContinent": true,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -941,6 +1175,8 @@
   "region": "europe",
   "ro": "Monaco",
   "en": "Monaco",
+  "tinyOnContinent": true,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -949,6 +1185,8 @@
   "region": "asia",
   "ro": "Mongolia",
   "en": "Mongolia",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -957,6 +1195,8 @@
   "region": "africa",
   "ro": "Mozambic",
   "en": "Mozambique",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -965,6 +1205,8 @@
   "region": "europe",
   "ro": "Muntenegru",
   "en": "Montenegro",
+  "tinyOnContinent": false,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -973,6 +1215,8 @@
   "region": "asia",
   "ro": "Myanmar",
   "en": "Myanmar",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -981,6 +1225,8 @@
   "region": "africa",
   "ro": "Namibia",
   "en": "Namibia",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -989,6 +1235,8 @@
   "region": "oceania",
   "ro": "Nauru",
   "en": "Nauru",
+  "tinyOnContinent": true,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -997,6 +1245,8 @@
   "region": "asia",
   "ro": "Nepal",
   "en": "Nepal",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -1005,6 +1255,8 @@
   "region": "northAmerica",
   "ro": "Nicaragua",
   "en": "Nicaragua",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -1013,6 +1265,8 @@
   "region": "africa",
   "ro": "Niger",
   "en": "Niger",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -1021,6 +1275,8 @@
   "region": "africa",
   "ro": "Nigeria",
   "en": "Nigeria",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -1029,6 +1285,8 @@
   "region": "europe",
   "ro": "Norvegia",
   "en": "Norway",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -1037,6 +1295,8 @@
   "region": "oceania",
   "ro": "Noua Zeelandă",
   "en": "New Zealand",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -1045,6 +1305,8 @@
   "region": "asia",
   "ro": "Oman",
   "en": "Oman",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -1053,6 +1315,8 @@
   "region": "asia",
   "ro": "Pakistan",
   "en": "Pakistan",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -1061,6 +1325,8 @@
   "region": "oceania",
   "ro": "Palau",
   "en": "Palau",
+  "tinyOnContinent": true,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -1069,6 +1335,8 @@
   "region": "asia",
   "ro": "Palestina",
   "en": "Palestine",
+  "tinyOnContinent": true,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -1077,6 +1345,8 @@
   "region": "northAmerica",
   "ro": "Panama",
   "en": "Panama",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -1085,6 +1355,8 @@
   "region": "oceania",
   "ro": "Papua-Noua Guinee",
   "en": "Papua New Guinea",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -1093,6 +1365,8 @@
   "region": "southAmerica",
   "ro": "Paraguay",
   "en": "Paraguay",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -1101,6 +1375,8 @@
   "region": "southAmerica",
   "ro": "Peru",
   "en": "Peru",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -1109,6 +1385,8 @@
   "region": "europe",
   "ro": "Polonia",
   "en": "Poland",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -1117,6 +1395,8 @@
   "region": "europe",
   "ro": "Portugalia",
   "en": "Portugal",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -1125,6 +1405,8 @@
   "region": "asia",
   "ro": "Qatar",
   "en": "Qatar",
+  "tinyOnContinent": false,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -1133,6 +1415,8 @@
   "region": "europe",
   "ro": "Regatul Unit",
   "en": "United Kingdom",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -1141,6 +1425,8 @@
   "region": "africa",
   "ro": "Republica Centrafricană",
   "en": "Central African Republic",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -1149,6 +1435,8 @@
   "region": "africa",
   "ro": "Republica Congo",
   "en": "Republic of the Congo",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -1157,6 +1445,8 @@
   "region": "africa",
   "ro": "Republica Democrată Congo",
   "en": "DR Congo",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -1165,6 +1455,8 @@
   "region": "northAmerica",
   "ro": "Republica Dominicană",
   "en": "Dominican Republic",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 3
  },
  {
@@ -1173,6 +1465,8 @@
   "region": "europe",
   "ro": "Republica Moldova",
   "en": "Moldova",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -1181,6 +1475,8 @@
   "region": "europe",
   "ro": "România",
   "en": "Romania",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -1189,6 +1485,8 @@
   "region": "europe",
   "ro": "Rusia",
   "en": "Russia",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -1197,6 +1495,8 @@
   "region": "africa",
   "ro": "Rwanda",
   "en": "Rwanda",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 3
  },
  {
@@ -1205,6 +1505,8 @@
   "region": "northAmerica",
   "ro": "Saint Kitts și Nevis",
   "en": "Saint Kitts and Nevis",
+  "tinyOnContinent": true,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -1213,6 +1515,8 @@
   "region": "northAmerica",
   "ro": "Saint Vincent și Grenadinele",
   "en": "Saint Vincent and the Grenadines",
+  "tinyOnContinent": true,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -1221,6 +1525,8 @@
   "region": "oceania",
   "ro": "Samoa",
   "en": "Samoa",
+  "tinyOnContinent": true,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -1229,6 +1535,8 @@
   "region": "europe",
   "ro": "San Marino",
   "en": "San Marino",
+  "tinyOnContinent": true,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -1237,6 +1545,8 @@
   "region": "africa",
   "ro": "Sao Tomé și Príncipe",
   "en": "Sao Tome and Principe",
+  "tinyOnContinent": true,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -1245,6 +1555,8 @@
   "region": "africa",
   "ro": "Senegal",
   "en": "Senegal",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -1253,6 +1565,8 @@
   "region": "europe",
   "ro": "Serbia",
   "en": "Serbia",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -1261,6 +1575,8 @@
   "region": "africa",
   "ro": "Seychelles",
   "en": "Seychelles",
+  "tinyOnContinent": true,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -1269,6 +1585,8 @@
   "region": "northAmerica",
   "ro": "Sfânta Lucia",
   "en": "Saint Lucia",
+  "tinyOnContinent": true,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -1277,6 +1595,8 @@
   "region": "africa",
   "ro": "Sierra Leone",
   "en": "Sierra Leone",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -1285,6 +1605,8 @@
   "region": "asia",
   "ro": "Singapore",
   "en": "Singapore",
+  "tinyOnContinent": true,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -1293,6 +1615,8 @@
   "region": "asia",
   "ro": "Siria",
   "en": "Syria",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -1301,6 +1625,8 @@
   "region": "europe",
   "ro": "Slovacia",
   "en": "Slovakia",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 3
  },
  {
@@ -1309,6 +1635,8 @@
   "region": "europe",
   "ro": "Slovenia",
   "en": "Slovenia",
+  "tinyOnContinent": false,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -1317,6 +1645,8 @@
   "region": "africa",
   "ro": "Somalia",
   "en": "Somalia",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -1325,6 +1655,8 @@
   "region": "europe",
   "ro": "Spania",
   "en": "Spain",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -1333,6 +1665,8 @@
   "region": "asia",
   "ro": "Sri Lanka",
   "en": "Sri Lanka",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -1341,6 +1675,8 @@
   "region": "northAmerica",
   "ro": "Statele Unite ale Americii",
   "en": "United States",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -1349,6 +1685,8 @@
   "region": "africa",
   "ro": "Sudan",
   "en": "Sudan",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -1357,6 +1695,8 @@
   "region": "africa",
   "ro": "Sudanul de Sud",
   "en": "South Sudan",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -1365,6 +1705,8 @@
   "region": "europe",
   "ro": "Suedia",
   "en": "Sweden",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -1373,6 +1715,8 @@
   "region": "southAmerica",
   "ro": "Suriname",
   "en": "Suriname",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -1381,6 +1725,8 @@
   "region": "asia",
   "ro": "Tadjikistan",
   "en": "Tajikistan",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -1389,6 +1735,8 @@
   "region": "asia",
   "ro": "Taiwan",
   "en": "Taiwan",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 3
  },
  {
@@ -1397,6 +1745,8 @@
   "region": "africa",
   "ro": "Tanzania",
   "en": "Tanzania",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -1405,6 +1755,8 @@
   "region": "asia",
   "ro": "Thailanda",
   "en": "Thailand",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -1413,6 +1765,8 @@
   "region": "asia",
   "ro": "Timorul de Est",
   "en": "Timor-Leste",
+  "tinyOnContinent": false,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -1421,6 +1775,8 @@
   "region": "africa",
   "ro": "Togo",
   "en": "Togo",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -1429,6 +1785,8 @@
   "region": "oceania",
   "ro": "Tonga",
   "en": "Tonga",
+  "tinyOnContinent": true,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -1437,6 +1795,8 @@
   "region": "northAmerica",
   "ro": "Trinidad și Tobago",
   "en": "Trinidad and Tobago",
+  "tinyOnContinent": true,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -1445,6 +1805,8 @@
   "region": "africa",
   "ro": "Tunisia",
   "en": "Tunisia",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -1453,6 +1815,8 @@
   "region": "asia",
   "ro": "Turcia",
   "en": "Türkiye",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -1461,6 +1825,8 @@
   "region": "asia",
   "ro": "Turkmenistan",
   "en": "Turkmenistan",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -1469,6 +1835,8 @@
   "region": "europe",
   "ro": "Țările de Jos (Olanda)",
   "en": "Netherlands",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -1477,6 +1845,8 @@
   "region": "europe",
   "ro": "Ucraina",
   "en": "Ukraine",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -1485,6 +1855,8 @@
   "region": "africa",
   "ro": "Uganda",
   "en": "Uganda",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -1493,6 +1865,8 @@
   "region": "europe",
   "ro": "Ungaria",
   "en": "Hungary",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -1501,6 +1875,8 @@
   "region": "southAmerica",
   "ro": "Uruguay",
   "en": "Uruguay",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -1509,6 +1885,8 @@
   "region": "asia",
   "ro": "Uzbekistan",
   "en": "Uzbekistan",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -1517,6 +1895,8 @@
   "region": "oceania",
   "ro": "Vanuatu",
   "en": "Vanuatu",
+  "tinyOnContinent": false,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -1525,6 +1905,8 @@
   "region": "europe",
   "ro": "Vatican",
   "en": "Vatican City",
+  "tinyOnContinent": true,
+  "tinyOnWorld": true,
   "difficulty": 3
  },
  {
@@ -1533,6 +1915,8 @@
   "region": "southAmerica",
   "ro": "Venezuela",
   "en": "Venezuela",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -1541,6 +1925,8 @@
   "region": "asia",
   "ro": "Vietnam",
   "en": "Vietnam",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 1
  },
  {
@@ -1549,6 +1935,8 @@
   "region": "asia",
   "ro": "Yemen",
   "en": "Yemen",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -1557,6 +1945,8 @@
   "region": "africa",
   "ro": "Zambia",
   "en": "Zambia",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  },
  {
@@ -1565,6 +1955,8 @@
   "region": "africa",
   "ro": "Zimbabwe",
   "en": "Zimbabwe",
+  "tinyOnContinent": false,
+  "tinyOnWorld": false,
   "difficulty": 2
  }
 ]

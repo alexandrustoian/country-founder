@@ -1,65 +1,31 @@
-import { geoEqualEarth, geoAzimuthalEqualArea, geoPath } from 'd3-geo';
 import { select } from 'd3-selection';
 import { zoom as d3zoom, zoomIdentity } from 'd3-zoom';
 import 'd3-transition';
 import { feature } from 'topojson-client';
 import topo from 'world-atlas/countries-50m.json';
 import COUNTRIES from './data/countries.json';
-import { MAX_WRONG, DIFFICULTY, pointsFor, NAME_MAX_LENGTH, REGIONS, DEFAULT_REGION, questionsFor } from './config.js';
+import { MAX_WRONG, DIFFICULTY, pointsFor, NAME_MAX_LENGTH, REGIONS, DEFAULT_REGION, questionsFor, poolFor } from './config.js';
+import { WIDTH, HEIGHT, PAD, featureKey, pathFor } from './geo.js';
 import { fetchLeaderboard, submitScore } from './leaderboard.js';
 import './style.css';
 
 // ---------------------------------------------------------------------------
 // Harta
 // ---------------------------------------------------------------------------
-const WIDTH = 1000;
-const HEIGHT = 600;
-// Spațiu lăsat liber în jurul continentului: sus e bara de joc, în dreapta butoanele de zoom
-const PAD = { top: 125, right: 70, bottom: 25, left: 25 };
-const TINY_AREA = 30; // px² pe harta neîmărită: sub acest prag, țara primește un cerc
-
-const featureKey = (f) => (f.id ? f.id : `name:${f.properties.name}`);
 const features = feature(topo, topo.objects.countries).features;
 const byKey = new Map(COUNTRIES.map((c) => [c.key, c]));
-const poolFor = (regionId) => COUNTRIES.filter((c) => regionId === 'world' || c.region === regionId);
+const regionOf = (f) => byKey.get(featureKey(f))?.region;
+const pools = Object.fromEntries(Object.keys(REGIONS).map((r) => [r, poolFor(COUNTRIES, r)]));
 
 const $ = (id) => document.getElementById(id);
 const svg = select('#map').attr('viewBox', `0 0 ${WIDTH} ${HEIGHT}`);
 const root = svg.append('g');
-let path;
-let currentK = 1;
 
-// Forma de încadrat pentru un continent: dreptunghiul bbox sau toate țările lui
-function regionShape(regionId) {
-  const { bbox } = REGIONS[regionId];
-  if (bbox) {
-    const [w, s, e, n] = bbox;
-    const pts = [];
-    for (let i = 0; i <= 24; i++) {
-      const lon = w + ((e - w) * i) / 24;
-      const lat = s + ((n - s) * i) / 24;
-      pts.push([lon, s], [lon, n], [w, lat], [e, lat]);
-    }
-    return { type: 'MultiPoint', coordinates: pts };
-  }
-  return { type: 'FeatureCollection', features: features.filter((f) => byKey.get(featureKey(f))?.region === regionId) };
-}
-
-// Lumea: proiecția Equal Earth. Un continent: proiecție azimutală centrată pe el,
-// ca formele țărilor să nu fie deformate.
-function projectionFor(regionId) {
-  const extent = [[PAD.left, PAD.top], [WIDTH - PAD.right, HEIGHT - PAD.bottom]];
-  if (regionId === 'world') return geoEqualEarth().fitExtent(extent, { type: 'Sphere' });
-  const [lon, lat] = REGIONS[regionId].center;
-  return geoAzimuthalEqualArea().rotate([-lon, -lat]).clipAngle(100).fitExtent(extent, regionShape(regionId));
-}
-
+// Desenează harta pentru un continent. Se poate da click doar pe țările din joc:
+// cele din afara continentului și cele prea mici rămân estompate.
 function drawMap(regionId) {
-  path = geoPath(projectionFor(regionId));
-  const inRegion = (f) => {
-    const c = byKey.get(featureKey(f));
-    return !!c && (regionId === 'world' || c.region === regionId);
-  };
+  const path = pathFor(regionId, features, regionOf);
+  const playable = new Set(pools[regionId].map((c) => c.key));
   root.selectAll('*').remove();
   root.append('path').attr('class', 'sphere').attr('d', path({ type: 'Sphere' }));
   root
@@ -67,34 +33,11 @@ function drawMap(regionId) {
     .selectAll('path')
     .data(features)
     .join('path')
-    .attr('class', (f) => (inRegion(f) ? 'country' : 'country other'))
+    .attr('class', (f) => (playable.has(featureKey(f)) ? 'country' : 'country other'))
     .attr('data-key', featureKey)
     .attr('d', path);
-
-  // Cercuri pentru statele prea mici ca să fie nimerite cu click (Vatican, Monaco, insule...)
-  const tiny = features.filter((f) => inRegion(f) && path.area(f) < TINY_AREA);
-  root
-    .append('g')
-    .selectAll('circle')
-    .data(tiny)
-    .join('circle')
-    .attr('class', 'country marker')
-    .attr('data-key', featureKey)
-    .attr('cx', (f) => path.centroid(f)[0])
-    .attr('cy', (f) => path.centroid(f)[1]);
-  updateMarkers();
   svg.call(zoomBehavior.transform, homeTransform());
 }
-
-// Cercurile au mereu aceeași mărime pe ecran (ca pinii din Apple Maps), oricât de mult mărești harta.
-// Pe ecrane tactile sunt puțin mai mari, ca să poată fi atinse ușor cu degetul.
-const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
-function updateMarkers() {
-  const { clientWidth: cw, clientHeight: ch } = svg.node();
-  const scale = Math.min(cw / WIDTH, ch / HEIGHT) || 1;
-  root.selectAll('circle.marker').attr('r', (coarsePointer ? 9 : 7) / (scale * currentK));
-}
-window.addEventListener('resize', updateMarkers);
 
 const nodesFor = (key) => root.selectAll(`[data-key="${CSS.escape(String(key))}"]`);
 const playableNodes = () => root.selectAll('.country:not(.other)');
@@ -106,11 +49,7 @@ const zoomBehavior = d3zoom()
   .scaleExtent([1, 40])
   .translateExtent([[-150, -150], [WIDTH + 150, HEIGHT + 150]])
   .clickDistance(5)
-  .on('zoom', (event) => {
-    currentK = event.transform.k;
-    root.attr('transform', event.transform);
-    updateMarkers();
-  });
+  .on('zoom', (event) => root.attr('transform', event.transform));
 svg.call(zoomBehavior).on('dblclick.zoom', null);
 $('zoom-in').addEventListener('click', () => svg.transition().duration(250).call(zoomBehavior.scaleBy, 1.8));
 $('zoom-out').addEventListener('click', () => svg.transition().duration(250).call(zoomBehavior.scaleBy, 1 / 1.8));
@@ -219,7 +158,7 @@ function shuffle(a) {
 }
 
 function startGame() {
-  const pool = poolFor(region);
+  const pool = pools[region];
   game = {
     region,
     queue: shuffle(pool.slice()).slice(0, questionsFor(pool.length)),
@@ -429,7 +368,7 @@ async function openBoard(r = region) {
 function renderRegionPicker(container, selected, onPick, withCounts) {
   container.innerHTML = Object.entries(REGIONS)
     .map(([id, r]) => {
-      const n = poolFor(id).length;
+      const n = pools[id].length;
       const sub = withCounts ? `<small>${countLabel(questionsFor(n))}${n > questionsFor(n) ? ` din ${n}` : ''}</small>` : '';
       return `<button type="button" class="region-btn" data-region="${id}" aria-pressed="${id === selected}">
         <span>${escapeHtml(r.label)}</span>${sub}</button>`;

@@ -2,7 +2,9 @@
 
 Quiz de geografie cu harta lumii. Pe hartă se văd doar granițele țărilor. Jucătorul alege un **continent** (Europa, Asia, Africa, America de Nord, America de Sud, Oceania sau toată lumea), iar harta se centrează pe el. Apoi primește pe rând **până la 30 de țări** și trebuie să dea click pe fiecare cât mai repede. Țările găsite se colorează în verde. La final, scorul intră într-un **clasament separat pentru fiecare continent**.
 
-Continentele cu mai puțin de 30 de țări au sesiuni mai scurte: America de Nord are 23, Oceania 13 și America de Sud 12. Statele prea mici ca să fie nimerite cu click (Vatican, Monaco, insulele din Caraibe și Pacific) sunt marcate cu un cerc.
+Statele prea mici ca să fie nimerite cu click pe harta continentului nu intră în joc (de exemplu, Vaticanul, Monaco, Singapore sau insulele mici din Caraibe și Pacific). Pragul se calculează separat pentru fiecare hartă: Slovenia intră în jocul pe Europa, dar nu și în „Toată lumea”, unde e prea mică. Pragurile sunt în `src/geo.js`, iar `npm run data` afișează lista țărilor excluse.
+
+Continentele cu mai puțin de 30 de țări în joc au sesiuni mai scurte: America de Nord 15, America de Sud 12, Oceania 6.
 
 ## Cum se calculează punctajul
 
@@ -47,6 +49,7 @@ npm run data       # regenerează src/data/countries.json (nume, regiuni, dificu
 index.html              pagina jocului
 src/main.js             harta (D3), logica jocului, ecranele
 src/config.js           continentele, numărul de țări și formula de punctaj
+src/geo.js              proiecțiile hărții și pragul pentru țări prea mici
 src/leaderboard.js      comunicarea cu API-ul de clasament
 src/style.css           stilurile
 src/data/countries.json cele 196 de țări din joc (generat de scripts/build-data.mjs)
@@ -68,4 +71,4 @@ Dacă site-ul e servit fără server (de exemplu, doar fișierele statice din `d
 
 - Harta vine din [world-atlas](https://github.com/topojson/world-atlas), pe baza datelor Natural Earth 1:50m.
 - Numele țărilor vin din [i18n-iso-countries](https://github.com/michaelwittig/node-i18n-iso-countries).
-- Jocul are 196 de țări. Tuvalu lipsește din harta la scara 1:50m.
+- Lista are 196 de țări; Tuvalu lipsește din harta la scara 1:50m.

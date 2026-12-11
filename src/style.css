@@ -86,7 +86,6 @@ button { font: inherit; color: inherit; }
 .country.playable { cursor: pointer; }
 .country.playable:hover { fill: var(--land-hover); }
 .country.other { fill: var(--land-other); stroke: color-mix(in srgb, var(--border) 45%, transparent); pointer-events: none; }
-.marker { stroke-width: 1.2; }
 .country.correct, .country.correct:hover { fill: var(--correct); stroke: var(--correct-border); }
 .country.wrong { fill: var(--red) !important; transition: none; }
 .country.reveal { animation: reveal 0.45s ease-in-out 4 alternate; fill: var(--yellow) !important; }
