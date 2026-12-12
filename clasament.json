@@ -51,7 +51,16 @@
   ],
   "asia": [],
   "africa": [],
-  "northAmerica": [],
+  "northAmerica": [
+    {
+      "name": "Alex Stoian",
+      "score": 7635,
+      "correct": 11,
+      "total": 15,
+      "date": "2026-12-12T14:06:03.459Z",
+      "id": "91979f18-470c-47ef-8993-ea9829b1267b"
+    }
+  ],
   "southAmerica": [],
   "oceania": [],
   "world": []
