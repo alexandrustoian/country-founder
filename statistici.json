@@ -1,14 +1,14 @@
 {
-  "actualizat": "2026-12-12T15:38:59.429Z",
+  "actualizat": "2026-12-12T15:39:48.334Z",
   "total": {
     "începute": 48,
-    "terminate": 18,
+    "terminate": 19,
     "salvate": 13
   },
   "pe continente": {
     "Europa": {
       "începute": 40,
-      "terminate": 12,
+      "terminate": 13,
       "salvate": 8
     },
     "Asia": {
@@ -61,7 +61,8 @@
       "5307b93d-c480-4f17-85a0-b6f017391205",
       "d2118a0a-b1a3-4724-accb-f3189606db8c",
       "bfb49661-fa8e-4103-8d42-778433606f3f",
-      "74c88c32-040a-46c8-9a6f-da7b8810c339"
+      "74c88c32-040a-46c8-9a6f-da7b8810c339",
+      "6b7daa25-2544-4318-9752-6a3b1b50098c"
     ]
   }
 }
