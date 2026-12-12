@@ -1,17 +1,10 @@
 // Fișier generat din worker/src/index.js cu: npm run build:worker. Acesta e codul de lipit în Cloudflare.
 
 // src/config.js
-var DIFFICULTY = {
-  1: { points: 1e3, label: "U\u0219or" },
-  2: { points: 1500, label: "Mediu" },
-  3: { points: 2e3, label: "Greu" }
-}, SPEED_BONUS = 500, SPEED_SECONDS = 15;
-function speedBonus(seconds) {
-  return Number.isFinite(seconds) ? Math.round(SPEED_BONUS * Math.max(0, 1 - seconds / SPEED_SECONDS)) : 0;
-}
-function pointsFor(difficulty, wrong = 0, seconds = 1 / 0) {
-  let base = DIFFICULTY[difficulty]?.points ?? DIFFICULTY[1].points;
-  return Math.round((base + speedBonus(seconds)) / 2 ** wrong);
+function pointsFor(seconds, wrong = 0) {
+  if (wrong >= 3) return 0;
+  let t = Number.isFinite(seconds) ? Math.max(0, seconds) : 15, byTime = 100 + 900 * Math.max(0, 1 - t / 15);
+  return Math.round(byTime * (1 - wrong / 3));
 }
 var NAME_MAX_LENGTH = 20, REGIONS = {
   europe: { label: "Europa", center: [15, 52], bbox: [-24, 34, 45, 71] },
@@ -1991,7 +1984,7 @@ var countries_default = [
 ];
 
 // src/validation.js
-var BY_CODE = new Map(countries_default.map((c) => [c.code, c])), POOLS = Object.fromEntries(Object.keys(REGIONS).map((r) => [r, poolFor(countries_default, r)])), isRegion = (r) => typeof r == "string" && Object.hasOwn(REGIONS, r), MIN_SECONDS_PER_QUESTION = 0.5, MIN_ANSWER_SECONDS = 0.25, MAX_ANSWER_SECONDS = 3600, CLOCK_TOLERANCE = 0.9, fail = (error, status = 400) => ({ ok: !1, error, status }), INVISIBLE = /[\u0000-\u001f\u007f-\u009f­​-‏‪-‮⁠-⁩﻿]/g;
+var POOLS = Object.fromEntries(Object.keys(REGIONS).map((r) => [r, poolFor(countries_default, r)])), isRegion = (r) => typeof r == "string" && Object.hasOwn(REGIONS, r), MIN_SECONDS_PER_QUESTION = 0.5, MIN_ANSWER_SECONDS = 0.25, MAX_ANSWER_SECONDS = 3600, CLOCK_TOLERANCE = 0.9, fail = (error, status = 400) => ({ ok: !1, error, status }), INVISIBLE = /[\u0000-\u001f\u007f-\u009f­​-‏‪-‮⁠-⁩﻿]/g;
 function cleanName(raw) {
   return typeof raw != "string" ? "" : raw.normalize("NFC").replace(INVISIBLE, "").replace(/\s+/g, " ").trim();
 }
@@ -2016,7 +2009,7 @@ function validateSubmission(body, game, nowMs = Date.now()) {
     let t = a.seconds;
     if (typeof t != "number" || !Number.isFinite(t) || t < MIN_ANSWER_SECONDS || t > MAX_ANSWER_SECONDS)
       return fail("R\u0103spuns invalid.");
-    total += pointsFor(BY_CODE.get(a.code).difficulty, a.wrong, t), declaredSeconds += t, correct++;
+    total += pointsFor(t, a.wrong), declaredSeconds += t, correct++;
   }
   if (total !== score) return fail("Scorul nu corespunde r\u0103spunsurilor.");
   let realSeconds = (nowMs - game.startedAt) / 1e3;

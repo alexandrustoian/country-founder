@@ -59,7 +59,7 @@ async function playAndSubmit(region, name, { wait = true } = {}) {
   const g = await (await call('POST', '/api/games', { region })).json();
   const answers = g.codes.map((code, i) => ({ code, found: i % 3 !== 0, wrong: i % 4 === 0 ? 1 : 0, seconds: 1.5 + i * 0.37 }));
   const score = answers.reduce(
-    (s, a) => s + (a.found ? pointsFor(BY_CODE.get(a.code).difficulty, a.wrong, a.seconds) : 0),
+    (s, a) => s + (a.found ? pointsFor(a.seconds, a.wrong) : 0),
     0,
   );
   if (wait) {
@@ -118,7 +118,7 @@ test('respinge sesiuni falsificate, scoruri umflate și jocuri prea rapide', asy
   assert.equal(forged.status, 410);
   const g = await (await call('POST', '/api/games', { region: 'europe' })).json();
   const answers = g.codes.map((code) => ({ code, found: true, wrong: 0, seconds: 1 }));
-  const score = answers.reduce((s, a) => s + pointsFor(BY_CODE.get(a.code).difficulty, 0, 1), 0);
+  const score = answers.reduce((s, a) => s + pointsFor(1, 0), 0);
   const tooFast = await call('POST', '/api/scores', { gameId: g.id, name: 'Bot', score, answers });
   assert.equal(tooFast.status, 400);
   const p = await _internal.verifySession(env, g.id);

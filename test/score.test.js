@@ -7,14 +7,15 @@ import COUNTRIES from '../src/data/countries.json' with { type: 'json' };
 
 const BY_CODE = new Map(COUNTRIES.map((c) => [c.code, c]));
 
-test('punctajul: dificultate + bonus de viteză, înjumătățit la greșeli', () => {
-  assert.equal(pointsFor(1), 1000); // fără timp: fără bonus
-  assert.equal(pointsFor(1, 0, 0), 1500);
-  assert.equal(pointsFor(3, 0, 7.5), 2250);
-  assert.equal(pointsFor(2, 0, 15), 1500);
-  assert.equal(pointsFor(2, 0, 60), 1500);
-  assert.equal(pointsFor(3, 1, 0), 1250);
-  assert.ok(pointsFor(1, 0, 2.31) !== pointsFor(1, 0, 2.45)); // sutimile contează
+test('punctajul: aceeași valoare pentru toate țările, scade cu timpul și cu greșelile', () => {
+  assert.equal(pointsFor(0), 1000);
+  assert.equal(pointsFor(7.5), 550);
+  assert.equal(pointsFor(15), 100);
+  assert.equal(pointsFor(60), 100); // minimum pentru un răspuns corect
+  assert.equal(pointsFor(0, 1), 667); // o greșeală: 2/3
+  assert.equal(pointsFor(0, 2), 333); // două greșeli: 1/3
+  assert.equal(pointsFor(0, 3), 0);
+  assert.ok(pointsFor(2.31) > pointsFor(2.45)); // mai repede = mai mult; sutimile contează
 });
 
 // Joacă o sesiune creată de server și construiește ce ar trimite jocul
@@ -24,7 +25,7 @@ function play(region = 'africa') {
   const game = games.create(region, pool, questionsFor(region, pool.length));
   const answers = game.codes.map((code, i) => ({ code, found: i % 5 !== 0, wrong: i % 7 === 0 ? 1 : 0, seconds: 1.17 + i * 0.31 }));
   const score = answers.reduce(
-    (s, a) => s + (a.found ? pointsFor(BY_CODE.get(a.code).difficulty, a.wrong, a.seconds) : 0),
+    (s, a) => s + (a.found ? pointsFor(a.seconds, a.wrong) : 0),
     0,
   );
   return { games, game, body: { gameId: game.id, name: 'Test', score, answers }, now: game.startedAt + answers.length * 8000 };
@@ -92,7 +93,7 @@ test('respinge timpi lipsă, prea mici sau mai lungi decât jocul real', () => {
   const c = play();
   // timpi declarați de 100 s fiecare, dar jocul a durat doar ~160 s
   c.body.answers.forEach((x) => (x.seconds = 100));
-  c.body.score = c.body.answers.reduce((s, x) => s + (x.found ? pointsFor(BY_CODE.get(x.code).difficulty, x.wrong, x.seconds) : 0), 0);
+  c.body.score = c.body.answers.reduce((s, x) => s + (x.found ? pointsFor(x.seconds, x.wrong) : 0), 0);
   assert.equal(validateSubmission(c.body, c.game, c.now).ok, false);
 });
 

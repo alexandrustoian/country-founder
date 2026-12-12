@@ -1,12 +1,11 @@
 // Verificarea unui scor trimis de joc, comună pentru serverul Node.js (server/) și
 // pentru Worker-ul Cloudflare (worker/). Scorul trebuie să vină dintr-o sesiune
 // creată de server: țările și ordinea lor sunt cele alese de server, iar punctajul
-// e recalculat cu aceeași formulă ca în joc (dificultate, greșeli, timp). Timpii
+// e recalculat cu aceeași formulă ca în joc (timp și greșeli). Timpii
 // declarați nu pot însuma mai mult decât a durat de fapt sesiunea pe server.
 import COUNTRIES from './data/countries.json' with { type: 'json' };
 import { MAX_WRONG, pointsFor, NAME_MAX_LENGTH, REGIONS, poolFor } from './config.js';
 
-const BY_CODE = new Map(COUNTRIES.map((c) => [c.code, c]));
 export const POOLS = Object.fromEntries(Object.keys(REGIONS).map((r) => [r, poolFor(COUNTRIES, r)]));
 export const isRegion = (r) => typeof r === 'string' && Object.hasOwn(REGIONS, r);
 
@@ -65,7 +64,7 @@ export function validateSubmission(body, game, nowMs = Date.now()) {
     if (typeof t !== 'number' || !Number.isFinite(t) || t < MIN_ANSWER_SECONDS || t > MAX_ANSWER_SECONDS) {
       return fail('Răspuns invalid.');
     }
-    total += pointsFor(BY_CODE.get(a.code).difficulty, a.wrong, t);
+    total += pointsFor(t, a.wrong);
     declaredSeconds += t;
     correct++;
   }

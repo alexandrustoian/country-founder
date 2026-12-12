@@ -5,29 +5,20 @@
 export const QUESTIONS_PER_GAME = 20;
 export const MAX_WRONG = 3;
 
-// Fiecare țară valorează puncte după dificultate:
-// 1 = foarte cunoscută, 2 = mai puțin cunoscută, 3 = mică / greu de găsit.
-export const DIFFICULTY = {
-  1: { points: 1000, label: 'Ușor' },
-  2: { points: 1500, label: 'Mediu' },
-  3: { points: 2000, label: 'Greu' },
-};
+// Punctajul: toate țările valorează la fel. Contează doar timpul și greșelile.
+//  - maximum 1.000 de puncte pe țară, care scad liniar (la fiecare sutime de secundă)
+//    până la 100 de puncte la 15 secunde; după aceea rămân 100;
+//  - fiecare greșeală scade 1/3 din puncte: după 1 greșeală rămân 2/3, după 2 rămâne 1/3,
+//    iar după 3 greșeli țara e arătată și valorează 0.
+export const MAX_POINTS = 1000;
+export const MIN_POINTS = 100;
+export const SLOW_SECONDS = 15;
 
-// Bonus de viteză: până la 500 de puncte, care scad continuu (la fiecare sutime de
-// secundă) până la 0 la 15 secunde. Așa, două scoruri ies foarte rar egale.
-export const SPEED_BONUS = 500;
-export const SPEED_SECONDS = 15;
-
-export function speedBonus(seconds) {
-  if (!Number.isFinite(seconds)) return 0;
-  return Math.round(SPEED_BONUS * Math.max(0, 1 - seconds / SPEED_SECONDS));
-}
-
-// Punctajul unei țări găsite: valoarea ei + bonusul de viteză, totul înjumătățit
-// la fiecare greșeală. `seconds` e timpul până la răspunsul corect, la sutimi.
-export function pointsFor(difficulty, wrong = 0, seconds = Infinity) {
-  const base = DIFFICULTY[difficulty]?.points ?? DIFFICULTY[1].points;
-  return Math.round((base + speedBonus(seconds)) / 2 ** wrong);
+export function pointsFor(seconds, wrong = 0) {
+  if (wrong >= MAX_WRONG) return 0;
+  const t = Number.isFinite(seconds) ? Math.max(0, seconds) : SLOW_SECONDS;
+  const byTime = MIN_POINTS + (MAX_POINTS - MIN_POINTS) * Math.max(0, 1 - t / SLOW_SECONDS);
+  return Math.round(byTime * (1 - wrong / MAX_WRONG));
 }
 
 export const NAME_MAX_LENGTH = 20;

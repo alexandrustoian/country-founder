@@ -4,7 +4,7 @@ import 'd3-transition';
 import { feature } from 'topojson-client';
 import topo from 'world-atlas/countries-50m.json';
 import COUNTRIES from './data/countries.json';
-import { MAX_WRONG, DIFFICULTY, pointsFor, NAME_MAX_LENGTH, REGIONS, DEFAULT_REGION, questionsFor, poolFor } from './config.js';
+import { MAX_WRONG, pointsFor, NAME_MAX_LENGTH, REGIONS, DEFAULT_REGION, questionsFor, poolFor } from './config.js';
 import { WIDTH, HEIGHT, PAD, featureKey, pathFor } from './geo.js';
 import { fetchLeaderboard, submitScore, createGame, reportFinished } from './leaderboard.js';
 import './style.css';
@@ -75,7 +75,6 @@ function homeTransform() {
 const ui = {
   hud: $('hud'),
   prompt: $('prompt-name'),
-  difficulty: $('prompt-difficulty'),
   progress: $('stat-progress'),
   value: $('stat-value'),
   time: $('stat-time'),
@@ -111,7 +110,6 @@ function setRegion(r) {
 }
 
 const fmt = (n) => n.toLocaleString('ro-RO');
-const stars = (d) => '★'.repeat(d) + '☆'.repeat(3 - d);
 
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
@@ -252,9 +250,6 @@ function nextQuestion() {
   game.wrong = 0;
   game.locked = false;
   ui.prompt.textContent = c.ro;
-  ui.difficulty.textContent = stars(c.difficulty);
-  ui.difficulty.title = `Dificultate: ${DIFFICULTY[c.difficulty].label} (${fmt(DIFFICULTY[c.difficulty].points)} de puncte)`;
-  ui.difficulty.dataset.level = c.difficulty;
   ui.progress.textContent = `${game.index + 1}/${game.queue.length}`;
   ui.progressFill.style.width = `${(game.index / game.queue.length) * 100}%`;
   game.startedAt = performance.now();
@@ -273,10 +268,9 @@ function tick() {
 
 // Cât valorează țara curentă (scade la fiecare greșeală)
 function updateValue() {
-  const c = game.queue[game.index];
   const t = elapsed();
   ui.time.textContent = `${t.toFixed(1)}s`;
-  ui.value.textContent = `+${fmt(pointsFor(c.difficulty, game.wrong, t))}`;
+  ui.value.textContent = `+${fmt(pointsFor(t, game.wrong))}`;
 }
 
 root.on('click', (event) => {
@@ -289,7 +283,7 @@ function answer(key) {
   const target = game.queue[game.index];
   if (key === target.key) {
     const t = elapsed();
-    const pts = pointsFor(target.difficulty, game.wrong, t);
+    const pts = pointsFor(t, game.wrong);
     game.score += pts;
     game.correct.add(key);
     game.answers.push({ code: target.code, found: true, wrong: game.wrong, seconds: t });

@@ -8,22 +8,16 @@ Statele prea mici ca să fie nimerite cu click pe harta continentului nu intră 
 
 ## Cum se calculează punctajul
 
-Fiecare țară găsită valorează puncte după dificultate, plus un bonus de viteză:
+Toate țările valorează la fel. Contează doar **timpul** și **greșelile**:
 
-| Dificultate | Puncte |
-|---|---|
-| ★☆☆ țară cunoscută | 1.000 |
-| ★★☆ mai puțin cunoscută | 1.500 |
-| ★★★ mică sau greu de găsit | 2.000 |
-
-- **Bonus de viteză:** până la 500 de puncte, care scad continuu, la fiecare sutime de secundă, până la 0 la 15 secunde. Timpul e măsurat la sutimi, așa că două scoruri ies foarte rar egale.
-- **Greșeli:** fiecare greșeală înjumătățește punctele țării, cu tot cu bonus. După 3 greșeli, țara e arătată și valorează 0 puncte. „Sari peste” arată și el țara, tot cu 0 puncte.
+- **Timp:** maximum **1.000 de puncte** pe țară, care scad liniar, la fiecare sutime de secundă, până la **100 de puncte** la 15 secunde. Un răspuns corect dat și mai târziu valorează tot 100.
+- **Greșeli:** fiecare greșeală scade **1/3** din puncte. După o greșeală rămân 2/3, după două rămâne 1/3, iar după a treia țara e arătată și valorează 0. „Sari peste” arată și el țara, tot cu 0 puncte.
 
 ```
-puncte = (puncte_dificultate + bonus_viteză) ÷ 2^greșeli
+puncte = (100 + 900 × max(0, 1 − secunde/15)) × (1 − greșeli/3)
 ```
 
-Formula se află în [`src/config.js`](src/config.js) și o folosesc jocul, serverul și Worker-ul. La salvare se verifică și că timpii declarați nu însumează mai mult decât a durat de fapt jocul pe server.
+Pentru că timpul e măsurat la sutimi, două scoruri egale sunt foarte rare. Formula se află în [`src/config.js`](src/config.js) și o folosesc jocul, serverul și Worker-ul. La salvare se verifică și că timpii declarați nu însumează mai mult decât a durat de fapt jocul pe server.
 
 ## Clasamentul
 
