@@ -129,7 +129,16 @@
       "id": "0a87fdeb-3dc5-47fa-88d3-83ebfb42fa15"
     }
   ],
-  "asia": [],
+  "asia": [
+    {
+      "name": "Vali",
+      "score": 22935,
+      "correct": 19,
+      "total": 20,
+      "date": "2026-12-12T13:31:44.697Z",
+      "id": "99694a0c-3037-4cc3-ad75-d55ed3602ffd"
+    }
+  ],
   "africa": [],
   "northAmerica": [],
   "southAmerica": [],
