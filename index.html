@@ -23,6 +23,7 @@
       <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 01-10 0zM7 6H4v1.5A3.5 3.5 0 007.5 11M17 6h3v1.5a3.5 3.5 0 01-3.5 3.5M12 14v3M8.5 20h7M10 17h4v3h-4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></symbol>
       
       <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+      <symbol id="i-chevrons" viewBox="0 0 24 24"><path d="M8 9.5l4-4 4 4M8 14.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     </svg>
 
@@ -77,8 +78,15 @@
           <h1 class="title-left">Country Founder</h1>
           <p class="subtitle left">Găsește țările pe hartă, doar după granițe.</p>
 
-          <p class="section-title" id="region-label">Alege continentul</p>
-          <div class="choice-list" id="region-grid" role="radiogroup" aria-labelledby="region-label"></div>
+          <!-- Alegerea continentului: buton cu meniu derulant (ca pop-up button din iOS/macOS) -->
+          <div class="popup" id="region-popup">
+            <button class="popup-row" id="region-button" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="region-menu">
+              <span class="popup-label">Continent</span>
+              <span class="popup-value" id="region-value">Europa</span>
+              <svg class="sym popup-chevrons" aria-hidden="true"><use href="#i-chevrons" /></svg>
+            </button>
+            <div class="popup-menu material" id="region-menu" role="listbox" aria-label="Continent" hidden></div>
+          </div>
 
           <div class="buttons">
             <button class="btn btn-filled" id="btn-start" type="button">Începe jocul</button>

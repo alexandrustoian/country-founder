@@ -109,7 +109,6 @@ function setRegion(r) {
     /* stocarea poate fi indisponibilă */
   }
 }
-const countLabel = (n) => (n === 1 ? '1 țară' : n < 20 ? `${n} țări` : `${n} de țări`);
 
 const fmt = (n) => n.toLocaleString('ro-RO');
 const stars = (d) => '★'.repeat(d) + '☆'.repeat(3 - d);
@@ -428,7 +427,7 @@ let boardRegion = region;
 async function openBoard(r = region) {
   boardRegion = r;
   show(ui.board);
-  renderRegionPicker($('board-regions'), boardRegion, (id) => openBoard(id), false);
+  renderRegionPicker($('board-regions'), boardRegion, (id) => openBoard(id));
   $('board-regions').querySelector('[aria-pressed="true"]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
   const box = $('board-list');
   box.innerHTML = '<p class="empty">Se încarcă…</p>';
@@ -441,38 +440,69 @@ async function openBoard(r = region) {
   }
 }
 
-// Alegerea continentului: listă cu bifă în meniu (ca în Configurări iOS),
-// butoane mici, pe un rând, în clasament
-function renderRegionPicker(container, selected, onPick, asList) {
+// Butoanele mici de continent din ecranul de clasament
+function renderRegionPicker(container, selected, onPick) {
   container.innerHTML = Object.entries(REGIONS)
-    .map(([id, r]) => {
-      const n = pools[id].length;
-      const on = id === selected;
-      if (!asList) {
-        return `<button type="button" class="region-btn" data-region="${id}" aria-pressed="${on}"><span>${escapeHtml(r.label)}</span></button>`;
-      }
-      return `<button type="button" class="choice" role="radio" data-region="${id}" aria-checked="${on}">
-        <span class="choice-label">${escapeHtml(r.label)}</span>
-        <span class="choice-detail">${countLabel(questionsFor(id, n))}</span>
-        <svg class="sym choice-check" aria-hidden="true"><use href="#i-check" /></svg>
-      </button>`;
-    })
+    .map(
+      ([id, r]) =>
+        `<button type="button" class="region-btn" data-region="${id}" aria-pressed="${id === selected}"><span>${escapeHtml(r.label)}</span></button>`,
+    )
     .join('');
   container.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => onPick(b.dataset.region)));
 }
 
+// Meniul derulant de continente din ecranul de start
+const regionButton = $('region-button');
+const regionMenu = $('region-menu');
+
 function renderMenu() {
-  renderRegionPicker(
-    $('region-grid'),
-    region,
-    (id) => {
-      setRegion(id);
-      drawMap(id);
-      renderMenu();
-    },
-    true,
-  );
+  $('region-value').textContent = REGIONS[region].label;
+  regionMenu.innerHTML = Object.entries(REGIONS)
+    .map(
+      ([id, r]) => `<button type="button" class="popup-item" role="option" data-region="${id}" aria-selected="${id === region}">
+        <svg class="sym popup-check" aria-hidden="true"><use href="#i-check" /></svg>
+        <span>${escapeHtml(r.label)}</span>
+      </button>`,
+    )
+    .join('');
 }
+
+function openRegionMenu() {
+  regionMenu.hidden = false;
+  regionButton.setAttribute('aria-expanded', 'true');
+  (regionMenu.querySelector('[aria-selected="true"]') || regionMenu.firstElementChild)?.focus();
+}
+function closeRegionMenu(focusButton = true) {
+  if (regionMenu.hidden) return;
+  regionMenu.hidden = true;
+  regionButton.setAttribute('aria-expanded', 'false');
+  if (focusButton) regionButton.focus();
+}
+
+regionButton.addEventListener('click', () => (regionMenu.hidden ? openRegionMenu() : closeRegionMenu()));
+regionMenu.addEventListener('click', (e) => {
+  const item = e.target.closest('[data-region]');
+  if (!item) return;
+  setRegion(item.dataset.region);
+  renderMenu();
+  closeRegionMenu();
+  drawMap(region);
+});
+regionMenu.addEventListener('keydown', (e) => {
+  const items = [...regionMenu.querySelectorAll('.popup-item')];
+  const i = items.indexOf(document.activeElement);
+  if (e.key === 'ArrowDown') items[(i + 1) % items.length].focus();
+  else if (e.key === 'ArrowUp') items[(i - 1 + items.length) % items.length].focus();
+  else if (e.key === 'Home') items[0].focus();
+  else if (e.key === 'End') items[items.length - 1].focus();
+  else if (e.key === 'Escape' || e.key === 'Tab') closeRegionMenu(e.key === 'Escape');
+  else return;
+  e.preventDefault();
+});
+// Click în afara meniului: se închide
+document.addEventListener('pointerdown', (e) => {
+  if (!regionMenu.hidden && !$('region-popup').contains(e.target)) closeRegionMenu(false);
+});
 
 function loadName() {
   try {
