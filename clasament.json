@@ -1,5 +1,14 @@
 {
-  "europe": [],
+  "europe": [
+    {
+      "name": "Maricica",
+      "score": 33156,
+      "correct": 20,
+      "total": 20,
+      "date": "2026-12-12T13:09:36.514Z",
+      "id": "5007fbc5-c966-4958-ab42-6e531b35b324"
+    }
+  ],
   "asia": [],
   "africa": [],
   "northAmerica": [],
