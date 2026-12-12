@@ -23,8 +23,10 @@ const root = svg.append('g');
 
 // Desenează harta pentru un continent. Se poate da click doar pe țările din joc:
 // cele din afara continentului și cele prea mici rămân estompate.
+let mapPath; // proiecția hărții desenate acum (folosită ca să centrăm o țară)
 function drawMap(regionId) {
   const path = pathFor(regionId, features, regionOf);
+  mapPath = path;
   const playable = new Set(pools[regionId].map((c) => c.key));
   root.selectAll('*').remove();
   root.append('path').attr('class', 'sphere').attr('d', path({ type: 'Sphere' }));
@@ -120,13 +122,48 @@ function show(screen) {
   ui.hud.hidden = screen !== null;
 }
 
+// Mesajele: „Corect!” apare jos; greșelile și răspunsul arătat apar în centrul ecranului
 const TOAST_ICONS = { good: '#i-check', bad: '#i-xmark', info: '#i-forward' };
-function toast(text, kind) {
+function toast(text, kind, ms = 1700) {
+  const place = kind === 'good' ? 'bottom' : 'center';
   ui.toastText.textContent = text;
   ui.toastIcon.setAttribute('href', TOAST_ICONS[kind] || '#i-check');
-  ui.toast.className = `toast material show ${kind}`;
+  ui.toast.className = `toast material ${place} ${kind}`;
+  void ui.toast.offsetWidth; // repornește animația dacă mesajul se schimbă rapid
+  ui.toast.classList.add('show');
   clearTimeout(toast.timer);
-  toast.timer = setTimeout(() => (ui.toast.className = 'toast material'), 1700);
+  toast.timer = setTimeout(() => ui.toast.classList.remove('show'), ms);
+}
+
+const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const animate = (ms) => (reduceMotion() ? svg : svg.transition().duration(ms));
+
+// Mută și mărește harta astfel încât țara să ajungă în centrul ecranului,
+// puțin sub mesajul din centru, ca să nu fie acoperită de el
+function focusCountry(key) {
+  const f = features.find((x) => featureKey(x) === key);
+  if (!f || !mapPath) return;
+  // Pentru țările din mai multe bucăți (Franța cu teritoriile de peste mări, Norvegia cu
+  // insulele) centrăm partea principală, adică poligonul cel mai mare de pe hartă
+  let shape = f;
+  if (f.geometry.type === 'MultiPolygon') {
+    const parts = f.geometry.coordinates.map((coordinates) => ({ type: 'Polygon', coordinates }));
+    shape = parts.reduce((best, p) => (mapPath.area(p) > mapPath.area(best) ? p : best));
+  }
+  const [[x0, y0], [x1, y1]] = mapPath.bounds(shape);
+  const home = homeTransform();
+  // O țară uriașă (de ex. Rusia) se vede deja întreagă: harta rămâne pe loc
+  if (!Number.isFinite(x0 + y0 + x1 + y1) || x1 - x0 > WIDTH * 0.7 || y1 - y0 > HEIGHT * 0.7) {
+    animate(600).call(zoomBehavior.transform, home);
+    return;
+  }
+  const fit = 0.26 / Math.max((x1 - x0) / WIDTH, (y1 - y0) / HEIGHT, 0.004);
+  const k = Math.max(home.k, Math.min(8, fit)); // maxim ×8, ca să rămână vecinii în imagine
+  const t = zoomIdentity
+    .translate(WIDTH / 2, HEIGHT * 0.68)
+    .scale(k)
+    .translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
+  animate(750).call(zoomBehavior.transform, t);
 }
 
 // Numărătoare animată pentru scorul final
@@ -255,27 +292,32 @@ function answer(key) {
   const clicked = byKey.get(key);
   updateValue();
   if (game.wrong >= MAX_WRONG) {
-    toast(`Aceasta e ${clicked.ro}. Uite unde e ${target.ro}.`, 'bad');
+    toast(`Aceasta e ${clicked.ro}. Uite unde e ${target.ro}.`, 'bad', REVEAL_MS);
     reveal();
   } else {
     toast(`Aceasta e ${clicked.ro}. Mai încearcă!`, 'bad');
   }
 }
 
+// Arată țara corectă: harta o aduce în centru, țara clipește, apoi harta revine la tot continentul
+const REVEAL_MS = 2600;
 function reveal() {
   const target = game.queue[game.index];
   game.locked = true;
   game.answers.push({ code: target.code, found: false, wrong: game.wrong });
+  focusCountry(target.key);
   const n = nodesFor(target.key).classed('reveal', true);
   setTimeout(() => {
     n.classed('reveal', false);
+    if (!game || game.finished) return;
+    animate(600).call(zoomBehavior.transform, homeTransform());
     nextQuestion();
-  }, 1900);
+  }, REVEAL_MS);
 }
 
 $('btn-skip').addEventListener('click', () => {
   if (!game || game.locked || game.finished) return;
-  toast(`Uite unde e ${game.queue[game.index].ro}.`, 'info');
+  toast(`Uite unde e ${game.queue[game.index].ro}.`, 'info', REVEAL_MS);
   reveal();
 });
 
