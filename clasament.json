@@ -1,6 +1,14 @@
 {
   "europe": [
     {
+      "name": "Alex Stoian",
+      "score": 26000,
+      "correct": 20,
+      "total": 20,
+      "date": "2026-12-12T12:51:38.660Z",
+      "id": "5402c287-7503-4be9-83d6-49ed70344593"
+    },
+    {
       "name": "Alex 1",
       "score": 24375,
       "correct": 20,
