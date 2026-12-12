@@ -1,8 +1,8 @@
 {
-  "actualizat": "2026-12-12T14:06:21.606Z",
+  "actualizat": "2026-12-12T14:07:01.660Z",
   "total": {
     "începute": 29,
-    "terminate": 9,
+    "terminate": 10,
     "salvate": 7
   },
   "pe continente": {
@@ -23,7 +23,7 @@
     },
     "America de Nord": {
       "începute": 3,
-      "terminate": 1,
+      "terminate": 2,
       "salvate": 1
     },
     "America de Sud": {
@@ -52,7 +52,8 @@
       "34a310f9-ec87-43af-9b63-487022c10cb7",
       "2429eced-c9a0-4da3-a899-62b56af96e0a",
       "69947bcb-b12a-456d-9796-65a830e98501",
-      "91979f18-470c-47ef-8993-ea9829b1267b"
+      "91979f18-470c-47ef-8993-ea9829b1267b",
+      "7569397c-5460-4a7e-b5dc-8ff2537f7b4c"
     ]
   }
 }
