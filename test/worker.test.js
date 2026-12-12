@@ -98,6 +98,7 @@ test('top 10 ordonat după scor', async () => {
   const board = await (await call('GET', '/api/leaderboard?region=southAmerica')).json();
   assert.equal(board.top.length, 10);
   assert.equal(board.total, 12);
+  assert.equal(stats()['pe continente']['America de Sud'].salvate, 12);
   for (let i = 1; i < board.top.length; i++) assert.ok(board.top[i - 1].score >= board.top[i].score);
 });
 
@@ -147,6 +148,18 @@ test('statistici: jocuri începute, terminate (o singură dată) și salvate', a
   assert.ok(s.actualizat);
   const bad = await call('POST', '/api/games/finish', { gameId: 'fals.fals' });
   assert.equal(bad.status, 410);
+});
+
+test('numărul de jocuri terminate vine din statistici (nu e limitat de top 200)', async () => {
+  await playAndSubmit('africa', 'Ana');
+  // simulăm 500 de jocuri salvate anterior, pe care fișierul de clasament nu le mai păstrează
+  const s = stats();
+  s['pe continente'].Africa.salvate = 500;
+  files['statistici.json'].text = JSON.stringify(s);
+  const board = await (await call('GET', '/api/leaderboard?region=africa')).json();
+  assert.equal(board.total, 500);
+  const { res } = await playAndSubmit('africa', 'Ion');
+  assert.equal((await res.json()).total, 501);
 });
 
 test('alte site-uri nu pot salva scoruri', async () => {

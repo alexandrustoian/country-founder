@@ -331,6 +331,7 @@ h1 { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -0.025em; lin
 .board .meta { font-size: 13px; color: var(--label-2); }
 .board .pts { font: 700 17px var(--font-rounded); font-variant-numeric: tabular-nums; }
 .board-note { font-size: 13px; color: var(--orange); margin: 0 0 8px 4px; }
+.board-count { margin: 0 0 8px 16px; font-size: 13px; color: var(--label-2); min-height: 1.2em; }
 .empty { color: var(--label-2); text-align: center; padding: 18px 0; margin: 0 0 14px; }
 
 /* ---------- Telefon ---------- */

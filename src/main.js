@@ -425,14 +425,24 @@ async function openBoard(r = region) {
   renderRegionPicker($('board-regions'), boardRegion, (id) => openBoard(id));
   $('board-regions').querySelector('[aria-pressed="true"]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
   const box = $('board-list');
+  const count = $('board-count');
   box.innerHTML = '<p class="empty">Se încarcă…</p>';
+  count.textContent = '';
   try {
     const res = await fetchLeaderboard(r);
     if (boardRegion !== r) return; // între timp s-a ales alt continent
+    count.textContent = gamesLabel(Number(res.total) || 0);
     renderBoard(box, res.top, null, res.local);
   } catch {
     box.innerHTML = '<p class="empty">Clasamentul nu a putut fi încărcat.</p>';
   }
+}
+
+// „1 joc terminat”, „5 jocuri terminate”, „20 de jocuri terminate”
+function gamesLabel(n) {
+  if (n === 1) return '1 joc terminat';
+  const de = n === 0 || n % 100 < 20 ? '' : 'de ';
+  return `${fmt(n)} ${de}jocuri terminate`;
 }
 
 // Butoanele mici de continent din ecranul de clasament

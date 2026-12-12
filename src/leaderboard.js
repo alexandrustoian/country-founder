@@ -56,7 +56,8 @@ export async function fetchLeaderboard(region) {
     return { ...(await api(`/api/leaderboard?${q}`)), local: false };
   } catch (err) {
     if (!(err instanceof ApiUnavailable)) throw err;
-    return { top: localTop(readLocal(region)), local: true };
+    const rows = readLocal(region);
+    return { top: localTop(rows), total: rows.length, local: true };
   }
 }
 

@@ -76,7 +76,8 @@ Jocul (GitHub Pages) → Worker Cloudflare (ține cheia GitHub secretă, verific
 ```
 
 - Scorurile se salvează în **`clasament.json`**, pe ramura **`clasament`** a acestui repository (câte o listă pe continent). Scrierile pe ramura asta nu republică site-ul.
-- Butonul „Clasament” arată **top 10** pe continentul ales, citit din același fișier.
+- Butonul „Clasament” arată **top 10** pe continentul ales, citit din același fișier, și **numărul de jocuri terminate** pe acel continent (jocuri cu scor salvat, din `statistici.json`).
+- Fișierul păstrează cele mai bune **200 de scoruri pe continent**, pentru că API-ul GitHub citește conținutul fișierelor doar până la 1 MB.
 - **Statistici** (doar pentru tine, pe GitHub): fișierul **`statistici.json`**, pe aceeași ramură, numără jocurile **începute**, **terminate** (chiar dacă scorul nu e salvat) și cu scor **salvat**, în total și pe continente. Conține doar numere, fără date personale.
 - Worker-ul folosește aceeași verificare a scorurilor ca serverul Node.js (`src/validation.js`).
 - Codul e în `worker/src/index.js`, iar `worker/worker.js` e varianta într-un singur fișier, gata de lipit în Cloudflare. O regenerezi cu `npm run build:worker`.

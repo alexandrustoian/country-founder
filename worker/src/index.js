@@ -30,7 +30,9 @@ const DEFAULTS = {
   ALLOWED_ORIGINS: 'https://alexandrustoian.github.io',
 };
 const SESSION_TTL_MS = 2 * 60 * 60 * 1000; // o sesiune de joc expiră după 2 ore
-const MAX_PER_REGION = 1000; // în fișier păstrăm cele mai bune 1.000 de scoruri pe continent
+// În fișier păstrăm cele mai bune 200 de scoruri pe continent: API-ul GitHub citește
+// conținutul fișierelor doar până la 1 MB. Numărul total de jocuri e în statistici.json.
+const MAX_PER_REGION = 200;
 const TOP_DEFAULT = 10;
 const TOP_MAX = 50;
 
@@ -192,25 +194,35 @@ function normalizeStats(data) {
   };
 }
 
+async function readStats(env) {
+  const branch = encodeURIComponent(setting(env, 'GITHUB_BRANCH'));
+  const res = await githubRequest(env, 'GET', `?ref=${branch}`, undefined, setting(env, 'STATS_PATH'));
+  if (res.status === 404) return { stats: normalizeStats({}), sha: undefined };
+  if (!res.ok) throw new Error(`statistici: citire eșuată (${res.status})`);
+  const f = await res.json();
+  let data = {};
+  try {
+    data = JSON.parse(base64ToUtf8(f.content || ''));
+  } catch {
+    data = {};
+  }
+  return { stats: normalizeStats(data), sha: f.sha };
+}
+
+// Câte jocuri cu scor salvat are un continent (din statistici; dacă lipsesc, din clasament)
+async function savedCount(env, region, fallback) {
+  try {
+    const { stats } = await readStats(env);
+    return Math.max(stats['pe continente'][REGIONS[region].label].salvate, fallback);
+  } catch {
+    return fallback;
+  }
+}
+
 async function bumpStats(env, region, field, gameId) {
   const file = setting(env, 'STATS_PATH');
-  const branch = encodeURIComponent(setting(env, 'GITHUB_BRANCH'));
   for (let attempt = 0; attempt < 6; attempt++) {
-    const res = await githubRequest(env, 'GET', `?ref=${branch}`, undefined, file);
-    let data = {};
-    let sha;
-    if (res.ok) {
-      const f = await res.json();
-      sha = f.sha;
-      try {
-        data = JSON.parse(base64ToUtf8(f.content || ''));
-      } catch {
-        data = {};
-      }
-    } else if (res.status !== 404) {
-      throw new Error(`statistici: citire eșuată (${res.status})`);
-    }
-    const stats = normalizeStats(data);
+    const { stats, sha } = await readStats(env);
     if (gameId) {
       const seen = stats['_intern (nu modifica)'].terminate;
       if (seen.includes(gameId)) return;
@@ -300,10 +312,12 @@ async function submitScore(env, body, url, ctx) {
     board[region] = rows.slice(0, MAX_PER_REGION);
     const label = `${REGIONS[region].label}: ${entry.name} – ${entry.score} puncte`;
     if (await writeBoard(env, board, sha, `Clasament: ${label}`)) {
+      // numărul de jocuri salvate, cu tot cu acesta (statisticile se actualizează în fundal)
+      const saved = (await savedCount(env, region, board[region].length - 1)) + 1;
       await inBackground(ctx, bumpStats(env, region, 'salvate'));
       return {
         status: 201,
-        body: { id: row.id, rank, total: board[region].length, top: board[region].slice(0, limit).map(publicRow) },
+        body: { id: row.id, rank, total: Math.max(saved, board[region].length), top: board[region].slice(0, limit).map(publicRow) },
       };
     }
     await new Promise((r) => setTimeout(r, 150 + Math.random() * 350));
@@ -315,7 +329,8 @@ async function leaderboard(env, url) {
   const region = url.searchParams.get('region') ?? 'world';
   if (!isRegion(region)) throw new HttpError(400, 'Continent necunoscut.');
   const { board } = await readBoard(env);
-  return { status: 200, body: { top: board[region].slice(0, limitOf(url)).map(publicRow), total: board[region].length } };
+  const total = await savedCount(env, region, board[region].length); // jocuri terminate cu scor salvat
+  return { status: 200, body: { top: board[region].slice(0, limitOf(url)).map(publicRow), total } };
 }
 
 const limitOf = (url) => Math.min(TOP_MAX, Math.max(1, Number.parseInt(url.searchParams.get('limit'), 10) || TOP_DEFAULT));

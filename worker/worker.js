@@ -2023,7 +2023,7 @@ var DEFAULTS = {
   LEADERBOARD_PATH: "clasament.json",
   STATS_PATH: "statistici.json",
   ALLOWED_ORIGINS: "https://alexandrustoian.github.io"
-}, SESSION_TTL_MS = 7200 * 1e3, MAX_PER_REGION = 1e3, TOP_DEFAULT = 10, TOP_MAX = 50, setting = (env, key) => env && env[key] || DEFAULTS[key], enc = new TextEncoder(), dec = new TextDecoder();
+}, SESSION_TTL_MS = 7200 * 1e3, MAX_PER_REGION = 200, TOP_DEFAULT = 10, TOP_MAX = 50, setting = (env, key) => env && env[key] || DEFAULTS[key], enc = new TextEncoder(), dec = new TextDecoder();
 function b64urlEncode(bytes) {
   let bin = "";
   for (let b of bytes) bin += String.fromCharCode(b);
@@ -2134,21 +2134,30 @@ function normalizeStats(data) {
     "_intern (nu modifica)": { terminate: Array.isArray(recent) ? recent.slice(-RECENT_FINISHED) : [] }
   };
 }
+async function readStats(env) {
+  let branch = encodeURIComponent(setting(env, "GITHUB_BRANCH")), res = await githubRequest(env, "GET", `?ref=${branch}`, void 0, setting(env, "STATS_PATH"));
+  if (res.status === 404) return { stats: normalizeStats({}), sha: void 0 };
+  if (!res.ok) throw new Error(`statistici: citire e\u0219uat\u0103 (${res.status})`);
+  let f = await res.json(), data = {};
+  try {
+    data = JSON.parse(base64ToUtf8(f.content || ""));
+  } catch {
+    data = {};
+  }
+  return { stats: normalizeStats(data), sha: f.sha };
+}
+async function savedCount(env, region, fallback) {
+  try {
+    let { stats } = await readStats(env);
+    return Math.max(stats["pe continente"][REGIONS[region].label].salvate, fallback);
+  } catch {
+    return fallback;
+  }
+}
 async function bumpStats(env, region, field, gameId) {
-  let file = setting(env, "STATS_PATH"), branch = encodeURIComponent(setting(env, "GITHUB_BRANCH"));
+  let file = setting(env, "STATS_PATH");
   for (let attempt = 0; attempt < 6; attempt++) {
-    let res = await githubRequest(env, "GET", `?ref=${branch}`, void 0, file), data = {}, sha;
-    if (res.ok) {
-      let f = await res.json();
-      sha = f.sha;
-      try {
-        data = JSON.parse(base64ToUtf8(f.content || ""));
-      } catch {
-        data = {};
-      }
-    } else if (res.status !== 404)
-      throw new Error(`statistici: citire e\u0219uat\u0103 (${res.status})`);
-    let stats = normalizeStats(data);
+    let { stats, sha } = await readStats(env);
     if (gameId) {
       let seen = stats["_intern (nu modifica)"].terminate;
       if (seen.includes(gameId)) return;
@@ -2205,11 +2214,13 @@ async function submitScore(env, body, url, ctx) {
     let row = { ...entry, date: (/* @__PURE__ */ new Date()).toISOString(), id: game.id }, rows = [...board[region], row].sort(byScore), rank = rows.indexOf(row) + 1;
     board[region] = rows.slice(0, MAX_PER_REGION);
     let label = `${REGIONS[region].label}: ${entry.name} \u2013 ${entry.score} puncte`;
-    if (await writeBoard(env, board, sha, `Clasament: ${label}`))
+    if (await writeBoard(env, board, sha, `Clasament: ${label}`)) {
+      let saved = await savedCount(env, region, board[region].length - 1) + 1;
       return await inBackground(ctx, bumpStats(env, region, "salvate")), {
         status: 201,
-        body: { id: row.id, rank, total: board[region].length, top: board[region].slice(0, limit).map(publicRow) }
+        body: { id: row.id, rank, total: Math.max(saved, board[region].length), top: board[region].slice(0, limit).map(publicRow) }
       };
+    }
     await new Promise((r) => setTimeout(r, 150 + Math.random() * 350));
   }
   throw new HttpError(503, "Prea multe scoruri salvate \xEEn acela\u0219i timp. \xCEncearc\u0103 din nou.");
@@ -2217,8 +2228,8 @@ async function submitScore(env, body, url, ctx) {
 async function leaderboard(env, url) {
   let region = url.searchParams.get("region") ?? "world";
   if (!isRegion(region)) throw new HttpError(400, "Continent necunoscut.");
-  let { board } = await readBoard(env);
-  return { status: 200, body: { top: board[region].slice(0, limitOf(url)).map(publicRow), total: board[region].length } };
+  let { board } = await readBoard(env), total = await savedCount(env, region, board[region].length);
+  return { status: 200, body: { top: board[region].slice(0, limitOf(url)).map(publicRow), total } };
 }
 var limitOf = (url) => Math.min(TOP_MAX, Math.max(1, Number.parseInt(url.searchParams.get("limit"), 10) || TOP_DEFAULT));
 function corsHeaders(env, origin) {
