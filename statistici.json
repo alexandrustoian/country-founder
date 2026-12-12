@@ -1,20 +1,20 @@
 {
-  "actualizat": "2026-12-12T13:53:48.952Z",
+  "actualizat": null,
   "total": {
-    "începute": 3,
-    "terminate": 2,
-    "salvate": 2
+    "începute": 0,
+    "terminate": 0,
+    "salvate": 0
   },
   "pe continente": {
     "Europa": {
-      "începute": 2,
-      "terminate": 1,
-      "salvate": 1
+      "începute": 0,
+      "terminate": 0,
+      "salvate": 0
     },
     "Asia": {
-      "începute": 1,
-      "terminate": 1,
-      "salvate": 1
+      "începute": 0,
+      "terminate": 0,
+      "salvate": 0
     },
     "Africa": {
       "începute": 0,
@@ -43,9 +43,6 @@
     }
   },
   "_intern (nu modifica)": {
-    "terminate": [
-      "5eb135f3-21bf-42ac-87b1-1b83d40205ac",
-      "196bbec1-84fe-43d5-86ab-b727c6c11960"
-    ]
+    "terminate": []
   }
 }
