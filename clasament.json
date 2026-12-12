@@ -147,7 +147,16 @@
       "id": "f1c80938-2921-4723-82c4-e1429bac2856"
     }
   ],
-  "africa": [],
+  "africa": [
+    {
+      "name": "Mihai",
+      "score": 5009,
+      "correct": 9,
+      "total": 20,
+      "date": "2026-12-12T21:25:57.001Z",
+      "id": "94150311-3c80-40fc-8c38-f9c457967c75"
+    }
+  ],
   "northAmerica": [
     {
       "name": "Ilimel",
