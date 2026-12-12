@@ -1,14 +1,14 @@
 {
-  "actualizat": "2026-12-12T13:56:30.303Z",
+  "actualizat": "2026-12-12T13:56:37.018Z",
   "total": {
     "începute": 6,
-    "terminate": 0,
+    "terminate": 1,
     "salvate": 0
   },
   "pe continente": {
     "Europa": {
       "începute": 6,
-      "terminate": 0,
+      "terminate": 1,
       "salvate": 0
     },
     "Asia": {
@@ -43,6 +43,8 @@
     }
   },
   "_intern (nu modifica)": {
-    "terminate": []
+    "terminate": [
+      "60376d41-07c5-4e47-8227-5cf9bc50ceb4"
+    ]
   }
 }
