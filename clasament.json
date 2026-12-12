@@ -105,7 +105,16 @@
       "id": "e91fdf50-f1fc-45e4-bcdd-3a50802319c7"
     }
   ],
-  "asia": [],
+  "asia": [
+    {
+      "name": "Marius",
+      "score": 9860,
+      "correct": 19,
+      "total": 20,
+      "date": "2026-12-12T19:09:13.813Z",
+      "id": "9fb795e7-9fa4-451e-b432-2143f62db36b"
+    }
+  ],
   "africa": [],
   "northAmerica": [
     {
