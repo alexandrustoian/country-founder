@@ -1,8 +1,8 @@
 {
-  "actualizat": "2026-12-12T23:50:19.534Z",
+  "actualizat": "2026-12-12T23:51:52.872Z",
   "total": {
     "începute": 79,
-    "terminate": 34,
+    "terminate": 35,
     "salvate": 25
   },
   "pe continente": {
@@ -38,7 +38,7 @@
     },
     "Toată lumea": {
       "începute": 1,
-      "terminate": 0,
+      "terminate": 1,
       "salvate": 0
     }
   },
@@ -77,7 +77,8 @@
       "1cebadc8-0459-44de-89a2-43076da6b0c8",
       "6c70b581-1e1e-4900-8a1f-f6b46bf699ec",
       "94150311-3c80-40fc-8c38-f9c457967c75",
-      "6e123e82-360e-4dd9-8536-6849d3d6f636"
+      "6e123e82-360e-4dd9-8536-6849d3d6f636",
+      "2142aacd-7573-473b-a93d-1ec570539b27"
     ]
   }
 }
