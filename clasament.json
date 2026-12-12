@@ -53,6 +53,14 @@
   "africa": [],
   "northAmerica": [
     {
+      "name": "Ilimel",
+      "score": 12354,
+      "correct": 15,
+      "total": 15,
+      "date": "2026-12-12T14:07:02.764Z",
+      "id": "7569397c-5460-4a7e-b5dc-8ff2537f7b4c"
+    },
+    {
       "name": "Alex Stoian",
       "score": 7635,
       "correct": 11,
