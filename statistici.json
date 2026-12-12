@@ -1,9 +1,9 @@
 {
-  "actualizat": "2026-12-12T23:51:52.872Z",
+  "actualizat": "2026-12-12T23:51:56.584Z",
   "total": {
     "începute": 79,
     "terminate": 35,
-    "salvate": 25
+    "salvate": 26
   },
   "pe continente": {
     "Europa": {
@@ -39,7 +39,7 @@
     "Toată lumea": {
       "începute": 1,
       "terminate": 1,
-      "salvate": 0
+      "salvate": 1
     }
   },
   "_intern (nu modifica)": {
