@@ -1,0 +1,48 @@
+{
+  "actualizat": null,
+  "total": {
+    "începute": 0,
+    "terminate": 0,
+    "salvate": 0
+  },
+  "pe continente": {
+    "Europa": {
+      "începute": 0,
+      "terminate": 0,
+      "salvate": 0
+    },
+    "Asia": {
+      "începute": 0,
+      "terminate": 0,
+      "salvate": 0
+    },
+    "Africa": {
+      "începute": 0,
+      "terminate": 0,
+      "salvate": 0
+    },
+    "America de Nord": {
+      "începute": 0,
+      "terminate": 0,
+      "salvate": 0
+    },
+    "America de Sud": {
+      "începute": 0,
+      "terminate": 0,
+      "salvate": 0
+    },
+    "Oceania": {
+      "începute": 0,
+      "terminate": 0,
+      "salvate": 0
+    },
+    "Toată lumea": {
+      "începute": 0,
+      "terminate": 0,
+      "salvate": 0
+    }
+  },
+  "_intern (nu modifica)": {
+    "terminate": []
+  }
+}
