@@ -131,6 +131,14 @@
   ],
   "asia": [
     {
+      "name": "Maricica",
+      "score": 24941,
+      "correct": 17,
+      "total": 20,
+      "date": "2026-12-12T13:31:46.206Z",
+      "id": "0d49fa7c-c742-4fab-b8e9-b2cc3ebdd23f"
+    },
+    {
       "name": "Vali",
       "score": 22935,
       "correct": 19,
