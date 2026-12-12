@@ -7,6 +7,7 @@
 //
 // Rute (aceleași ca la serverul Node.js din server/):
 //   POST /api/games         { region }                         -> { id, region, codes }
+//   POST /api/games/finish  { gameId }                         -> { ok } (doar pentru statistici)
 //   POST /api/scores        { gameId, name, score, answers }   -> { id, rank, total, top }
 //   GET  /api/leaderboard?region=europe&limit=10              -> { top, total }
 //
@@ -15,6 +16,7 @@
 //   GITHUB_REPO      (opțional) implicit "alexandrustoian/country-founder"
 //   GITHUB_BRANCH    (opțional) implicit "clasament"
 //   LEADERBOARD_PATH (opțional) implicit "clasament.json"
+//   STATS_PATH       (opțional) implicit "statistici.json" (jocuri începute / terminate / salvate)
 //   ALLOWED_ORIGINS  (opțional) site-urile care pot folosi Worker-ul, separate prin virgulă;
 //                    implicit "https://alexandrustoian.github.io"
 import { REGIONS, questionsFor } from '../../src/config.js';
@@ -24,6 +26,7 @@ const DEFAULTS = {
   GITHUB_REPO: 'alexandrustoian/country-founder',
   GITHUB_BRANCH: 'clasament',
   LEADERBOARD_PATH: 'clasament.json',
+  STATS_PATH: 'statistici.json',
   ALLOWED_ORIGINS: 'https://alexandrustoian.github.io',
 };
 const SESSION_TTL_MS = 2 * 60 * 60 * 1000; // o sesiune de joc expiră după 2 ore
@@ -111,9 +114,9 @@ function shuffledCodes(pool, count) {
 // ---------------------------------------------------------------------------
 // Fișierul de clasament pe GitHub (API-ul „contents”)
 // ---------------------------------------------------------------------------
-function githubRequest(env, method, query = '', body) {
+function githubRequest(env, method, query = '', body, file = setting(env, 'LEADERBOARD_PATH')) {
   const repo = setting(env, 'GITHUB_REPO');
-  const path = setting(env, 'LEADERBOARD_PATH').split('/').map(encodeURIComponent).join('/');
+  const path = file.split('/').map(encodeURIComponent).join('/');
   return fetch(`https://api.github.com/repos/${repo}/contents/${path}${query}`, {
     method,
     headers: {
@@ -169,6 +172,81 @@ async function writeBoard(env, board, sha, message) {
 const publicRow = ({ id, name, score, correct, total, date }) => ({ id, name, score, correct, total, date });
 
 // ---------------------------------------------------------------------------
+// Statistici (statistici.json, pe aceeași ramură): câte jocuri au fost începute,
+// terminate și salvate, în total și pe continente. Doar numere, fără date personale.
+// ---------------------------------------------------------------------------
+const STAT_FIELDS = ['începute', 'terminate', 'salvate'];
+const RECENT_FINISHED = 500; // ultimele jocuri terminate, ca un joc să nu fie numărat de două ori
+
+function normalizeStats(data) {
+  const zero = () => Object.fromEntries(STAT_FIELDS.map((f) => [f, 0]));
+  const fix = (o) => Object.fromEntries(STAT_FIELDS.map((f) => [f, Number.isInteger(o?.[f]) ? o[f] : 0]));
+  const byRegion = {};
+  for (const r of Object.values(REGIONS)) byRegion[r.label] = fix(data?.['pe continente']?.[r.label] ?? zero());
+  const recent = data?.['_intern (nu modifica)']?.terminate;
+  return {
+    actualizat: data?.actualizat ?? null,
+    total: fix(data?.total ?? zero()),
+    'pe continente': byRegion,
+    '_intern (nu modifica)': { terminate: Array.isArray(recent) ? recent.slice(-RECENT_FINISHED) : [] },
+  };
+}
+
+async function bumpStats(env, region, field, gameId) {
+  const file = setting(env, 'STATS_PATH');
+  const branch = encodeURIComponent(setting(env, 'GITHUB_BRANCH'));
+  for (let attempt = 0; attempt < 6; attempt++) {
+    const res = await githubRequest(env, 'GET', `?ref=${branch}`, undefined, file);
+    let data = {};
+    let sha;
+    if (res.ok) {
+      const f = await res.json();
+      sha = f.sha;
+      try {
+        data = JSON.parse(base64ToUtf8(f.content || ''));
+      } catch {
+        data = {};
+      }
+    } else if (res.status !== 404) {
+      throw new Error(`statistici: citire eșuată (${res.status})`);
+    }
+    const stats = normalizeStats(data);
+    if (gameId) {
+      const seen = stats['_intern (nu modifica)'].terminate;
+      if (seen.includes(gameId)) return;
+      seen.push(gameId);
+      if (seen.length > RECENT_FINISHED) seen.splice(0, seen.length - RECENT_FINISHED);
+    }
+    const label = REGIONS[region].label;
+    stats.total[field]++;
+    stats['pe continente'][label][field]++;
+    stats.actualizat = new Date().toISOString();
+    const put = await githubRequest(
+      env,
+      'PUT',
+      '',
+      {
+        message: `Statistici: joc ${field.replace(/e$/, '')} – ${label}`,
+        content: bytesToBase64(enc.encode(`${JSON.stringify(stats, null, 2)}\n`)),
+        branch: setting(env, 'GITHUB_BRANCH'),
+        ...(sha ? { sha } : {}),
+      },
+      file,
+    );
+    if (put.ok) return;
+    if (put.status !== 409 && put.status !== 422) throw new Error(`statistici: scriere eșuată (${put.status})`);
+    await new Promise((r) => setTimeout(r, 200 + Math.random() * 500));
+  }
+}
+
+// Statisticile se scriu în fundal: nu întârzie jocul și nu-l opresc dacă eșuează
+function inBackground(ctx, promise) {
+  const safe = promise.catch((err) => console.error(err));
+  if (ctx?.waitUntil) ctx.waitUntil(safe);
+  else return safe;
+}
+
+// ---------------------------------------------------------------------------
 // Limite simple pe adresă IP (în memoria Worker-ului)
 // ---------------------------------------------------------------------------
 const hits = new Map();
@@ -186,15 +264,24 @@ function rateLimited(ip, bucket, max) {
 // ---------------------------------------------------------------------------
 // Rute
 // ---------------------------------------------------------------------------
-async function createGame(env, body) {
+async function createGame(env, body, ctx) {
   if (!isRegion(body?.region)) throw new HttpError(400, 'Continent necunoscut.');
   const pool = POOLS[body.region];
   const codes = shuffledCodes(pool, questionsFor(body.region, pool.length));
   const id = await signSession(env, { id: crypto.randomUUID(), r: body.region, c: codes, t: Date.now() });
+  await inBackground(ctx, bumpStats(env, body.region, 'începute'));
   return { status: 201, body: { id, region: body.region, codes } };
 }
 
-async function submitScore(env, body, url) {
+// Jocul anunță că s-a terminat (chiar dacă scorul nu e salvat): doar pentru statistici
+async function finishGame(env, body, ctx) {
+  const game = await verifySession(env, body?.gameId);
+  if (!game) throw new HttpError(410, 'Sesiune necunoscută sau expirată.');
+  await inBackground(ctx, bumpStats(env, game.region, 'terminate', game.id));
+  return { status: 202, body: { ok: true } };
+}
+
+async function submitScore(env, body, url, ctx) {
   const game = await verifySession(env, body?.gameId);
   const result = validateSubmission(body, game);
   if (!result.ok) throw new HttpError(result.status, result.error);
@@ -213,6 +300,7 @@ async function submitScore(env, body, url) {
     board[region] = rows.slice(0, MAX_PER_REGION);
     const label = `${REGIONS[region].label}: ${entry.name} – ${entry.score} puncte`;
     if (await writeBoard(env, board, sha, `Clasament: ${label}`)) {
+      await inBackground(ctx, bumpStats(env, region, 'salvate'));
       return {
         status: 201,
         body: { id: row.id, rank, total: board[region].length, top: board[region].slice(0, limit).map(publicRow) },
@@ -262,7 +350,7 @@ const json = (status, body, extra = {}) =>
   });
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const cors = corsHeaders(env, request.headers.get('Origin'));
 
@@ -281,11 +369,10 @@ export default {
       if (request.method === 'GET' && url.pathname === '/api/leaderboard') {
         if (rateLimited(ip, 'board', 120)) throw new HttpError(429, 'Prea multe cereri. Încearcă peste un minut.');
         out = await leaderboard(env, url);
-      } else if (request.method === 'POST' && (url.pathname === '/api/games' || url.pathname === '/api/scores')) {
-        const isGame = url.pathname === '/api/games';
-        if (rateLimited(ip, isGame ? 'games' : 'scores', isGame ? 30 : 10)) {
-          throw new HttpError(429, 'Prea multe cereri. Încearcă peste un minut.');
-        }
+      } else if (request.method === 'POST' && ['/api/games', '/api/games/finish', '/api/scores'].includes(url.pathname)) {
+        const kind = url.pathname.split('/').pop(); // games | finish | scores
+        const max = { games: 30, finish: 30, scores: 10 }[kind];
+        if (rateLimited(ip, kind, max)) throw new HttpError(429, 'Prea multe cereri. Încearcă peste un minut.');
         const text = await request.text();
         if (text.length > 20_000) throw new HttpError(413, 'Cerere prea mare.');
         let body;
@@ -294,7 +381,9 @@ export default {
         } catch {
           throw new HttpError(400, 'Cerere invalidă.');
         }
-        out = isGame ? await createGame(env, body) : await submitScore(env, body, url);
+        if (kind === 'games') out = await createGame(env, body, ctx);
+        else if (kind === 'finish') out = await finishGame(env, body, ctx);
+        else out = await submitScore(env, body, url, ctx);
       } else {
         throw new HttpError(404, 'Rută inexistentă.');
       }

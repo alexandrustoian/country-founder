@@ -6,7 +6,7 @@ import topo from 'world-atlas/countries-50m.json';
 import COUNTRIES from './data/countries.json';
 import { MAX_WRONG, DIFFICULTY, pointsFor, NAME_MAX_LENGTH, REGIONS, DEFAULT_REGION, questionsFor, poolFor } from './config.js';
 import { WIDTH, HEIGHT, PAD, featureKey, pathFor } from './geo.js';
-import { fetchLeaderboard, submitScore, createGame } from './leaderboard.js';
+import { fetchLeaderboard, submitScore, createGame, reportFinished } from './leaderboard.js';
 import './style.css';
 
 // ---------------------------------------------------------------------------
@@ -354,6 +354,7 @@ root.on('mouseleave', () => ui.hoverName.classList.remove('show'));
 function finishGame() {
   game.finished = true;
   game.locked = true;
+  reportFinished(game.id);
   playableNodes().classed('playable', false);
 
   const total = game.queue.length;

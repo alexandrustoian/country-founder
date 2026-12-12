@@ -89,6 +89,9 @@ app.post('/api/games', rateLimit(30), (req, res) => {
   res.status(201).json({ id: game.id, region, codes: game.codes });
 });
 
+// Jocul anunță finalul (statisticile există doar în Worker-ul Cloudflare)
+app.post('/api/games/finish', rateLimit(30), (req, res) => res.status(202).json({ ok: true }));
+
 // Salvează scorul unei sesiuni terminate (o singură dată pe sesiune)
 app.post('/api/scores', rateLimit(10), async (req, res) => {
   const game = games.get(req.body?.gameId);

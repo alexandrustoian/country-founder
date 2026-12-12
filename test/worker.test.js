@@ -9,33 +9,41 @@ const BY_CODE = new Map(COUNTRIES.map((c) => [c.code, c]));
 const env = { GITHUB_TOKEN: 'test-token' };
 const ORIGIN = 'https://alexandrustoian.github.io';
 
-// GitHub simulat: un singur fișier, cu sha care se schimbă la fiecare scriere
-let file;
+// GitHub simulat: fișiere pe ramura clasament, cu sha care se schimbă la fiecare scriere
+let files;
 let writes;
 let conflictOnce;
+let file; // clasament.json (pentru verificări)
 beforeEach(() => {
+  files = {};
   file = null;
   writes = 0;
   conflictOnce = false;
   globalThis.fetch = async (url, opts = {}) => {
-    assert.match(String(url), /^https:\/\/api\.github\.com\/repos\/alexandrustoian\/country-founder\/contents\/clasament\.json/);
+    const m = String(url).match(/^https:\/\/api\.github\.com\/repos\/alexandrustoian\/country-founder\/contents\/([^?]+)/);
+    assert.ok(m, `URL neașteptat: ${url}`);
+    const name = decodeURIComponent(m[1]);
     assert.equal(opts.headers.Authorization, 'Bearer test-token');
     if ((opts.method || 'GET') === 'GET') {
-      if (!file) return new Response('{}', { status: 404 });
-      return Response.json({ sha: file.sha, content: Buffer.from(file.text).toString('base64') });
+      const f = files[name];
+      if (!f) return new Response('{}', { status: 404 });
+      return Response.json({ sha: f.sha, content: Buffer.from(f.text).toString('base64') });
     }
     const body = JSON.parse(opts.body);
     assert.equal(body.branch, 'clasament');
-    if (conflictOnce) {
+    if (conflictOnce && name === 'clasament.json') {
       conflictOnce = false;
       return new Response('{}', { status: 409 });
     }
-    if ((file?.sha ?? undefined) !== body.sha) return new Response('{}', { status: 409 });
+    if ((files[name]?.sha ?? undefined) !== body.sha) return new Response('{}', { status: 409 });
     writes++;
-    file = { sha: `sha${writes}`, text: Buffer.from(body.content, 'base64').toString('utf8') };
-    return Response.json({ content: { sha: file.sha } });
+    files[name] = { sha: `sha${writes}`, text: Buffer.from(body.content, 'base64').toString('utf8') };
+    file = files['clasament.json'] ?? null;
+    return Response.json({ content: { sha: files[name].sha } });
   };
 });
+
+const stats = () => JSON.parse(files['statistici.json'].text);
 
 const call = (method, path, body, origin = ORIGIN) =>
   worker.fetch(
@@ -124,6 +132,21 @@ test('respinge sesiuni falsificate, scoruri umflate și jocuri prea rapide', asy
   const t2 = `${Buffer.from(JSON.stringify(tampered)).toString('base64url')}.${sig}`;
   assert.equal(await _internal.verifySession(env, t2), null);
   assert.equal(file, null); // nimic salvat
+});
+
+test('statistici: jocuri începute, terminate (o singură dată) și salvate', async () => {
+  const { g } = await playAndSubmit('europe', 'Alex');
+  await call('POST', '/api/games', { region: 'oceania' }); // început, abandonat
+  const fin = await call('POST', '/api/games/finish', { gameId: g.id });
+  assert.equal(fin.status, 202);
+  await call('POST', '/api/games/finish', { gameId: g.id }); // a doua oară nu se numără
+  const s = stats();
+  assert.deepEqual(s.total, { începute: 2, terminate: 1, salvate: 1 });
+  assert.deepEqual(s['pe continente'].Europa, { începute: 1, terminate: 1, salvate: 1 });
+  assert.deepEqual(s['pe continente'].Oceania, { începute: 1, terminate: 0, salvate: 0 });
+  assert.ok(s.actualizat);
+  const bad = await call('POST', '/api/games/finish', { gameId: 'fals.fals' });
+  assert.equal(bad.status, 410);
 });
 
 test('alte site-uri nu pot salva scoruri', async () => {

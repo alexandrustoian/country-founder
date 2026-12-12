@@ -34,6 +34,22 @@ export async function createGame(region) {
   }
 }
 
+// Anunță serverul că jocul s-a terminat (doar pentru statistici). Nu așteaptă
+// răspunsul și nu afișează erori: jocul merge la fel și dacă cererea eșuează.
+export function reportFinished(gameId) {
+  if (!gameId) return;
+  try {
+    fetch(`${API_BASE}/api/games/finish`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ gameId }),
+      keepalive: true,
+    }).catch(() => {});
+  } catch {
+    /* fără statistici */
+  }
+}
+
 export async function fetchLeaderboard(region) {
   try {
     const q = new URLSearchParams({ limit: TOP, region });

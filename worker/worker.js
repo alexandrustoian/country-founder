@@ -2028,6 +2028,7 @@ var DEFAULTS = {
   GITHUB_REPO: "alexandrustoian/country-founder",
   GITHUB_BRANCH: "clasament",
   LEADERBOARD_PATH: "clasament.json",
+  STATS_PATH: "statistici.json",
   ALLOWED_ORIGINS: "https://alexandrustoian.github.io"
 }, SESSION_TTL_MS = 7200 * 1e3, MAX_PER_REGION = 1e3, TOP_DEFAULT = 10, TOP_MAX = 50, setting = (env, key) => env && env[key] || DEFAULTS[key], enc = new TextEncoder(), dec = new TextDecoder();
 function b64urlEncode(bytes) {
@@ -2081,8 +2082,8 @@ function shuffledCodes(pool, count) {
   }
   return codes.slice(0, count);
 }
-function githubRequest(env, method, query = "", body) {
-  let repo = setting(env, "GITHUB_REPO"), path = setting(env, "LEADERBOARD_PATH").split("/").map(encodeURIComponent).join("/");
+function githubRequest(env, method, query = "", body, file = setting(env, "LEADERBOARD_PATH")) {
+  let repo = setting(env, "GITHUB_REPO"), path = file.split("/").map(encodeURIComponent).join("/");
   return fetch(`https://api.github.com/repos/${repo}/contents/${path}${query}`, {
     method,
     headers: {
@@ -2128,17 +2129,79 @@ async function writeBoard(env, board, sha, message) {
   if (!res.ok) throw new HttpError(502, "Scorul nu a putut fi salvat acum. \xCEncearc\u0103 din nou.");
   return !0;
 }
-var publicRow = ({ id, name, score, correct, total, date }) => ({ id, name, score, correct, total, date }), hits = /* @__PURE__ */ new Map();
+var publicRow = ({ id, name, score, correct, total, date }) => ({ id, name, score, correct, total, date }), STAT_FIELDS = ["\xEEncepute", "terminate", "salvate"], RECENT_FINISHED = 500;
+function normalizeStats(data) {
+  let zero = () => Object.fromEntries(STAT_FIELDS.map((f) => [f, 0])), fix = (o) => Object.fromEntries(STAT_FIELDS.map((f) => [f, Number.isInteger(o?.[f]) ? o[f] : 0])), byRegion = {};
+  for (let r of Object.values(REGIONS)) byRegion[r.label] = fix(data?.["pe continente"]?.[r.label] ?? zero());
+  let recent = data?.["_intern (nu modifica)"]?.terminate;
+  return {
+    actualizat: data?.actualizat ?? null,
+    total: fix(data?.total ?? zero()),
+    "pe continente": byRegion,
+    "_intern (nu modifica)": { terminate: Array.isArray(recent) ? recent.slice(-RECENT_FINISHED) : [] }
+  };
+}
+async function bumpStats(env, region, field, gameId) {
+  let file = setting(env, "STATS_PATH"), branch = encodeURIComponent(setting(env, "GITHUB_BRANCH"));
+  for (let attempt = 0; attempt < 6; attempt++) {
+    let res = await githubRequest(env, "GET", `?ref=${branch}`, void 0, file), data = {}, sha;
+    if (res.ok) {
+      let f = await res.json();
+      sha = f.sha;
+      try {
+        data = JSON.parse(base64ToUtf8(f.content || ""));
+      } catch {
+        data = {};
+      }
+    } else if (res.status !== 404)
+      throw new Error(`statistici: citire e\u0219uat\u0103 (${res.status})`);
+    let stats = normalizeStats(data);
+    if (gameId) {
+      let seen = stats["_intern (nu modifica)"].terminate;
+      if (seen.includes(gameId)) return;
+      seen.push(gameId), seen.length > RECENT_FINISHED && seen.splice(0, seen.length - RECENT_FINISHED);
+    }
+    let label = REGIONS[region].label;
+    stats.total[field]++, stats["pe continente"][label][field]++, stats.actualizat = (/* @__PURE__ */ new Date()).toISOString();
+    let put = await githubRequest(
+      env,
+      "PUT",
+      "",
+      {
+        message: `Statistici: joc ${field.replace(/e$/, "")} \u2013 ${label}`,
+        content: bytesToBase64(enc.encode(`${JSON.stringify(stats, null, 2)}
+`)),
+        branch: setting(env, "GITHUB_BRANCH"),
+        ...sha ? { sha } : {}
+      },
+      file
+    );
+    if (put.ok) return;
+    if (put.status !== 409 && put.status !== 422) throw new Error(`statistici: scriere e\u0219uat\u0103 (${put.status})`);
+    await new Promise((r) => setTimeout(r, 200 + Math.random() * 500));
+  }
+}
+function inBackground(ctx, promise) {
+  let safe = promise.catch((err) => console.error(err));
+  if (ctx?.waitUntil) ctx.waitUntil(safe);
+  else return safe;
+}
+var hits = /* @__PURE__ */ new Map();
 function rateLimited(ip, bucket, max) {
   let key = `${bucket}:${ip}`, now = Date.now(), list = (hits.get(key) || []).filter((t) => now - t < 6e4);
   return list.length >= max ? !0 : (list.push(now), hits.set(key, list), hits.size > 1e4 && hits.clear(), !1);
 }
-async function createGame(env, body) {
+async function createGame(env, body, ctx) {
   if (!isRegion(body?.region)) throw new HttpError(400, "Continent necunoscut.");
-  let pool = POOLS[body.region], codes = shuffledCodes(pool, questionsFor(body.region, pool.length));
-  return { status: 201, body: { id: await signSession(env, { id: crypto.randomUUID(), r: body.region, c: codes, t: Date.now() }), region: body.region, codes } };
+  let pool = POOLS[body.region], codes = shuffledCodes(pool, questionsFor(body.region, pool.length)), id = await signSession(env, { id: crypto.randomUUID(), r: body.region, c: codes, t: Date.now() });
+  return await inBackground(ctx, bumpStats(env, body.region, "\xEEncepute")), { status: 201, body: { id, region: body.region, codes } };
 }
-async function submitScore(env, body, url) {
+async function finishGame(env, body, ctx) {
+  let game = await verifySession(env, body?.gameId);
+  if (!game) throw new HttpError(410, "Sesiune necunoscut\u0103 sau expirat\u0103.");
+  return await inBackground(ctx, bumpStats(env, game.region, "terminate", game.id)), { status: 202, body: { ok: !0 } };
+}
+async function submitScore(env, body, url, ctx) {
   let game = await verifySession(env, body?.gameId), result = validateSubmission(body, game);
   if (!result.ok) throw new HttpError(result.status, result.error);
   let { region, ...entry } = result.entry, limit = limitOf(url);
@@ -2150,7 +2213,7 @@ async function submitScore(env, body, url) {
     board[region] = rows.slice(0, MAX_PER_REGION);
     let label = `${REGIONS[region].label}: ${entry.name} \u2013 ${entry.score} puncte`;
     if (await writeBoard(env, board, sha, `Clasament: ${label}`))
-      return {
+      return await inBackground(ctx, bumpStats(env, region, "salvate")), {
         status: 201,
         body: { id: row.id, rank, total: board[region].length, top: board[region].slice(0, limit).map(publicRow) }
       };
@@ -2182,7 +2245,7 @@ var json = (status, body, extra = {}) => new Response(JSON.stringify(body), {
   status,
   headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...extra }
 }), index_default = {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     let url = new URL(request.url), cors = corsHeaders(env, request.headers.get("Origin"));
     if (request.method === "OPTIONS") return new Response(null, { status: cors.ok ? 204 : 403, headers: cors.headers });
     if (url.pathname === "/" && request.method === "GET")
@@ -2196,10 +2259,9 @@ var json = (status, body, extra = {}) => new Response(JSON.stringify(body), {
       if (request.method === "GET" && url.pathname === "/api/leaderboard") {
         if (rateLimited(ip, "board", 120)) throw new HttpError(429, "Prea multe cereri. \xCEncearc\u0103 peste un minut.");
         out = await leaderboard(env, url);
-      } else if (request.method === "POST" && (url.pathname === "/api/games" || url.pathname === "/api/scores")) {
-        let isGame = url.pathname === "/api/games";
-        if (rateLimited(ip, isGame ? "games" : "scores", isGame ? 30 : 10))
-          throw new HttpError(429, "Prea multe cereri. \xCEncearc\u0103 peste un minut.");
+      } else if (request.method === "POST" && ["/api/games", "/api/games/finish", "/api/scores"].includes(url.pathname)) {
+        let kind = url.pathname.split("/").pop(), max = { games: 30, finish: 30, scores: 10 }[kind];
+        if (rateLimited(ip, kind, max)) throw new HttpError(429, "Prea multe cereri. \xCEncearc\u0103 peste un minut.");
         let text = await request.text();
         if (text.length > 2e4) throw new HttpError(413, "Cerere prea mare.");
         let body;
@@ -2208,7 +2270,7 @@ var json = (status, body, extra = {}) => new Response(JSON.stringify(body), {
         } catch {
           throw new HttpError(400, "Cerere invalid\u0103.");
         }
-        out = isGame ? await createGame(env, body) : await submitScore(env, body, url);
+        kind === "games" ? out = await createGame(env, body, ctx) : kind === "finish" ? out = await finishGame(env, body, ctx) : out = await submitScore(env, body, url, ctx);
       } else
         throw new HttpError(404, "Rut\u0103 inexistent\u0103.");
       return json(out.status, out.body, cors.headers);
