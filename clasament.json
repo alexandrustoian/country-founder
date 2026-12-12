@@ -1,5 +1,14 @@
 {
-  "europe": [],
+  "europe": [
+    {
+      "name": "Alex Stoian",
+      "score": 16672,
+      "correct": 20,
+      "total": 20,
+      "date": "2026-12-12T13:57:29.976Z",
+      "id": "dacdfa68-3873-46c5-8216-ecf1d991f176"
+    }
+  ],
   "asia": [],
   "africa": [],
   "northAmerica": [],
