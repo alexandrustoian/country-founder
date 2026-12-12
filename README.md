@@ -8,7 +8,7 @@ Statele prea mici ca să fie nimerite cu click pe harta continentului nu intră 
 
 ## Cum se calculează punctajul
 
-Timpul de răspuns nu contează. Fiecare țară găsită valorează puncte după dificultate:
+Fiecare țară găsită valorează puncte după dificultate, plus un bonus de viteză:
 
 | Dificultate | Puncte |
 |---|---|
@@ -16,9 +16,14 @@ Timpul de răspuns nu contează. Fiecare țară găsită valorează puncte după
 | ★★☆ mai puțin cunoscută | 1.500 |
 | ★★★ mică sau greu de găsit | 2.000 |
 
-Fiecare greșeală înjumătățește punctele țării. După 3 greșeli, țara e arătată și valorează 0 puncte. „Sari peste” arată și el țara, tot cu 0 puncte.
+- **Bonus de viteză:** până la 500 de puncte, care scad continuu, la fiecare sutime de secundă, până la 0 la 15 secunde. Timpul e măsurat la sutimi, așa că două scoruri ies foarte rar egale.
+- **Greșeli:** fiecare greșeală înjumătățește punctele țării, cu tot cu bonus. După 3 greșeli, țara e arătată și valorează 0 puncte. „Sari peste” arată și el țara, tot cu 0 puncte.
 
-Formula se află în [`src/config.js`](src/config.js) și o folosesc atât jocul, cât și serverul.
+```
+puncte = (puncte_dificultate + bonus_viteză) ÷ 2^greșeli
+```
+
+Formula se află în [`src/config.js`](src/config.js) și o folosesc jocul, serverul și Worker-ul. La salvare se verifică și că timpii declarați nu însumează mai mult decât a durat de fapt jocul pe server.
 
 ## Clasamentul
 

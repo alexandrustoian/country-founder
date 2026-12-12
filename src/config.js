@@ -13,11 +13,21 @@ export const DIFFICULTY = {
   3: { points: 2000, label: 'Greu' },
 };
 
-// Punctajul unei țări găsite: valoarea ei, înjumătățită la fiecare greșeală.
-// Timpul de răspuns nu contează.
-export function pointsFor(difficulty, wrong = 0) {
+// Bonus de viteză: până la 500 de puncte, care scad continuu (la fiecare sutime de
+// secundă) până la 0 la 15 secunde. Așa, două scoruri ies foarte rar egale.
+export const SPEED_BONUS = 500;
+export const SPEED_SECONDS = 15;
+
+export function speedBonus(seconds) {
+  if (!Number.isFinite(seconds)) return 0;
+  return Math.round(SPEED_BONUS * Math.max(0, 1 - seconds / SPEED_SECONDS));
+}
+
+// Punctajul unei țări găsite: valoarea ei + bonusul de viteză, totul înjumătățit
+// la fiecare greșeală. `seconds` e timpul până la răspunsul corect, la sutimi.
+export function pointsFor(difficulty, wrong = 0, seconds = Infinity) {
   const base = DIFFICULTY[difficulty]?.points ?? DIFFICULTY[1].points;
-  return Math.round(base / 2 ** wrong);
+  return Math.round((base + speedBonus(seconds)) / 2 ** wrong);
 }
 
 export const NAME_MAX_LENGTH = 20;

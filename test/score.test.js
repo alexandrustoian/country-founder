@@ -7,12 +7,14 @@ import COUNTRIES from '../src/data/countries.json' with { type: 'json' };
 
 const BY_CODE = new Map(COUNTRIES.map((c) => [c.code, c]));
 
-test('punctajul depinde de dificultate și de greșeli', () => {
-  assert.equal(pointsFor(1), 1000);
-  assert.equal(pointsFor(2), 1500);
-  assert.equal(pointsFor(3), 2000);
-  assert.equal(pointsFor(3, 1), 1000);
-  assert.equal(pointsFor(2, 2), 375);
+test('punctajul: dificultate + bonus de viteză, înjumătățit la greșeli', () => {
+  assert.equal(pointsFor(1), 1000); // fără timp: fără bonus
+  assert.equal(pointsFor(1, 0, 0), 1500);
+  assert.equal(pointsFor(3, 0, 7.5), 2250);
+  assert.equal(pointsFor(2, 0, 15), 1500);
+  assert.equal(pointsFor(2, 0, 60), 1500);
+  assert.equal(pointsFor(3, 1, 0), 1250);
+  assert.ok(pointsFor(1, 0, 2.31) !== pointsFor(1, 0, 2.45)); // sutimile contează
 });
 
 // Joacă o sesiune creată de server și construiește ce ar trimite jocul
@@ -20,9 +22,12 @@ function play(region = 'africa') {
   const games = createGameStore();
   const pool = POOLS[region];
   const game = games.create(region, pool, questionsFor(region, pool.length));
-  const answers = game.codes.map((code, i) => ({ code, found: i % 5 !== 0, wrong: i % 7 === 0 ? 1 : 0 }));
-  const score = answers.reduce((s, a) => s + (a.found ? pointsFor(BY_CODE.get(a.code).difficulty, a.wrong) : 0), 0);
-  return { games, game, body: { gameId: game.id, name: 'Test', score, answers }, now: game.startedAt + answers.length * 3000 };
+  const answers = game.codes.map((code, i) => ({ code, found: i % 5 !== 0, wrong: i % 7 === 0 ? 1 : 0, seconds: 1.17 + i * 0.31 }));
+  const score = answers.reduce(
+    (s, a) => s + (a.found ? pointsFor(BY_CODE.get(a.code).difficulty, a.wrong, a.seconds) : 0),
+    0,
+  );
+  return { games, game, body: { gameId: game.id, name: 'Test', score, answers }, now: game.startedAt + answers.length * 8000 };
 }
 
 test('acceptă o sesiune corectă', () => {
@@ -75,6 +80,20 @@ test('respinge un scor umflat', () => {
 test('respinge un joc terminat imposibil de repede', () => {
   const { game, body } = play();
   assert.equal(validateSubmission(body, game, game.startedAt + 5000).ok, false);
+});
+
+test('respinge timpi lipsă, prea mici sau mai lungi decât jocul real', () => {
+  const a = play();
+  delete a.body.answers[1].seconds;
+  assert.equal(validateSubmission(a.body, a.game, a.now).ok, false);
+  const b = play();
+  b.body.answers[1].seconds = 0.1;
+  assert.equal(validateSubmission(b.body, b.game, b.now).ok, false);
+  const c = play();
+  // timpi declarați de 100 s fiecare, dar jocul a durat doar ~160 s
+  c.body.answers.forEach((x) => (x.seconds = 100));
+  c.body.score = c.body.answers.reduce((s, x) => s + (x.found ? pointsFor(BY_CODE.get(x.code).difficulty, x.wrong, x.seconds) : 0), 0);
+  assert.equal(validateSubmission(c.body, c.game, c.now).ok, false);
 });
 
 test('respinge răspunsuri fără câmpul found', () => {

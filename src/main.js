@@ -78,6 +78,7 @@ const ui = {
   difficulty: $('prompt-difficulty'),
   progress: $('stat-progress'),
   value: $('stat-value'),
+  time: $('stat-time'),
   score: $('stat-score'),
   toast: $('toast'),
   toastText: $('toast-text'),
@@ -242,6 +243,7 @@ async function startGame() {
   show(null);
   svg.call(zoomBehavior.transform, homeTransform());
   nextQuestion();
+  requestAnimationFrame(tick);
 }
 
 function nextQuestion() {
@@ -256,13 +258,26 @@ function nextQuestion() {
   ui.difficulty.dataset.level = c.difficulty;
   ui.progress.textContent = `${game.index + 1}/${game.queue.length}`;
   ui.progressFill.style.width = `${(game.index / game.queue.length) * 100}%`;
+  game.startedAt = performance.now();
   updateValue();
+}
+
+// Timpul de răspuns, la sutimi (exact cum îl primește serverul)
+const elapsed = () => Math.round((performance.now() - game.startedAt) / 10) / 100;
+
+// Cronometrul din bara de joc: timpul și valoarea țării, care scade cu fiecare clipă
+function tick() {
+  if (!game || game.finished) return;
+  if (!game.locked) updateValue();
+  requestAnimationFrame(tick);
 }
 
 // Cât valorează țara curentă (scade la fiecare greșeală)
 function updateValue() {
   const c = game.queue[game.index];
-  ui.value.textContent = `+${fmt(pointsFor(c.difficulty, game.wrong))}`;
+  const t = elapsed();
+  ui.time.textContent = `${t.toFixed(1)}s`;
+  ui.value.textContent = `+${fmt(pointsFor(c.difficulty, game.wrong, t))}`;
 }
 
 root.on('click', (event) => {
@@ -274,10 +289,11 @@ root.on('click', (event) => {
 function answer(key) {
   const target = game.queue[game.index];
   if (key === target.key) {
-    const pts = pointsFor(target.difficulty, game.wrong);
+    const t = elapsed();
+    const pts = pointsFor(target.difficulty, game.wrong, t);
     game.score += pts;
     game.correct.add(key);
-    game.answers.push({ code: target.code, found: true, wrong: game.wrong });
+    game.answers.push({ code: target.code, found: true, wrong: game.wrong, seconds: t });
     ui.score.textContent = fmt(game.score);
     nodesFor(key).classed('correct', true);
     toast(`Corect! +${fmt(pts)}`, 'good');
@@ -352,6 +368,8 @@ function finishGame() {
   $('end-correct').textContent = `${hits.length}/${total}`;
   $('end-accuracy').textContent = `${Math.round((firstTry / total) * 100)}%`;
   $('end-mistakes').textContent = String(mistakes);
+  const times = hits.map((a) => a.seconds);
+  $('end-avg').textContent = times.length ? `${(times.reduce((x, y) => x + y, 0) / times.length).toFixed(1)}s` : '–';
   $('end-missed').innerHTML = missed.length
     ? `<b>De exersat:</b> ${missed.map((c) => escapeHtml(c.ro)).join(', ')}`
     : '<b>Perfect!</b> Ai găsit toate țările.';

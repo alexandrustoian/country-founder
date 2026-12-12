@@ -51,6 +51,7 @@
           </div>
           <div class="hud-stats">
             <div class="stat"><span class="caption">Întrebare</span><span class="value" id="stat-progress">0/0</span></div>
+            <div class="stat"><span class="caption">Timp</span><span class="value" id="stat-time">0.0s</span></div>
             <div class="stat"><span class="caption">Valoare</span><span class="value tint-orange" id="stat-value">+1000</span></div>
             <div class="stat"><span class="caption">Scor</span><span class="value tint-blue" id="stat-score">0</span></div>
           </div>
@@ -89,6 +90,7 @@
             <ul class="how-list">
               <li>Primești numele unei țări și dai click pe ea pe hartă. Țările găsite devin verzi.</li>
               <li>Țările mai greu de găsit valorează mai mult: 1.000, 1.500 sau 2.000 de puncte (★, ★★, ★★★).</li>
+              <li>Răspunde repede: primești un bonus de până la 500 de puncte, care scade cu fiecare clipă, până la 0 la 15 secunde.</li>
               <li>Fiecare greșeală înjumătățește punctele țării. După 3 greșeli, țara îți este arătată.</li>
               <li>Mărește harta cu rotița mouse-ului, cu două degete sau cu butoanele + și −.</li>
             </ul>
@@ -107,6 +109,7 @@
             <div><span id="end-correct">0</span><small>ghicite</small></div>
             <div><span id="end-accuracy">0%</span><small>din prima</small></div>
             <div><span id="end-mistakes">0</span><small>greșeli</small></div>
+            <div><span id="end-avg">0s</span><small>timp mediu</small></div>
           </div>
 
           <div class="missed" id="end-missed"></div>
