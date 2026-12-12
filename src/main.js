@@ -423,14 +423,21 @@ async function openBoard(r = region) {
   }
 }
 
-// Butoanele de alegere a continentului (meniu și clasament)
-function renderRegionPicker(container, selected, onPick, withCounts) {
+// Alegerea continentului: listă cu bifă în meniu (ca în Configurări iOS),
+// butoane mici, pe un rând, în clasament
+function renderRegionPicker(container, selected, onPick, asList) {
   container.innerHTML = Object.entries(REGIONS)
     .map(([id, r]) => {
       const n = pools[id].length;
-      const sub = withCounts ? `<small>${countLabel(questionsFor(n))}${n > questionsFor(n) ? ` din ${n}` : ''}</small>` : '';
-      return `<button type="button" class="region-btn" data-region="${id}" aria-pressed="${id === selected}">
-        <span>${escapeHtml(r.label)}</span>${sub}</button>`;
+      const on = id === selected;
+      if (!asList) {
+        return `<button type="button" class="region-btn" data-region="${id}" aria-pressed="${on}"><span>${escapeHtml(r.label)}</span></button>`;
+      }
+      return `<button type="button" class="choice" role="radio" data-region="${id}" aria-checked="${on}">
+        <span class="choice-label">${escapeHtml(r.label)}</span>
+        <span class="choice-detail">${countLabel(questionsFor(n))}</span>
+        <svg class="sym choice-check" aria-hidden="true"><use href="#i-check" /></svg>
+      </button>`;
     })
     .join('');
   container.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => onPick(b.dataset.region)));
