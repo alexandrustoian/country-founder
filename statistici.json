@@ -1,9 +1,9 @@
 {
-  "actualizat": "2026-12-12T21:25:54.837Z",
+  "actualizat": "2026-12-12T21:25:58.859Z",
   "total": {
     "începute": 70,
     "terminate": 33,
-    "salvate": 23
+    "salvate": 24
   },
   "pe continente": {
     "Europa": {
@@ -19,7 +19,7 @@
     "Africa": {
       "începute": 2,
       "terminate": 1,
-      "salvate": 0
+      "salvate": 1
     },
     "America de Nord": {
       "începute": 7,
