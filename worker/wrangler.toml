@@ -1,0 +1,13 @@
+# Configurare pentru publicarea Worker-ului din linia de comandă (opțional):
+#   npx wrangler login
+#   npx wrangler secret put GITHUB_TOKEN --config worker/wrangler.toml
+#   npx wrangler deploy --config worker/wrangler.toml
+# Varianta fără linie de comandă: lipești worker/worker.js în editorul Cloudflare (vezi README).
+name = "country-founder-api"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+GITHUB_REPO = "alexandrustoian/country-founder"
+GITHUB_BRANCH = "clasament"
+ALLOWED_ORIGINS = "https://alexandrustoian.github.io"

@@ -1,8 +1,10 @@
-// Clasamentul: folosește serverul Node.js (/api) când există.
-// Dacă site-ul rulează fără server (de ex. doar fișiere statice), cade pe un
-// clasament local, salvat în browser.
+// Clasamentul online. Jocul vorbește cu:
+//   - Worker-ul Cloudflare, dacă VITE_API_URL e setat la construire (GitHub Pages);
+//   - altfel, serverul Node.js de pe același site (/api), dacă există.
+// Fără niciunul, cade pe un clasament local, salvat în browser.
 
-const TOP = 20;
+const API_BASE = (import.meta.env?.VITE_API_URL || '').replace(/\/$/, '');
+const TOP = 10;
 const LOCAL_KEY = 'country-founder:local-scores';
 
 class ApiUnavailable extends Error {}
@@ -10,7 +12,7 @@ class ApiUnavailable extends Error {}
 async function api(path, options) {
   let res;
   try {
-    res = await fetch(path, { headers: { 'Content-Type': 'application/json' }, ...options });
+    res = await fetch(API_BASE + path, { headers: { 'Content-Type': 'application/json' }, ...options });
   } catch {
     throw new ApiUnavailable();
   }

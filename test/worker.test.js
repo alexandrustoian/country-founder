@@ -1,0 +1,135 @@
+// Testează Worker-ul Cloudflare cu un GitHub simulat (fără rețea).
+import { test, beforeEach } from 'node:test';
+import assert from 'node:assert/strict';
+import worker, { _internal } from '../worker/src/index.js';
+import { pointsFor } from '../src/config.js';
+import COUNTRIES from '../src/data/countries.json' with { type: 'json' };
+
+const BY_CODE = new Map(COUNTRIES.map((c) => [c.code, c]));
+const env = { GITHUB_TOKEN: 'test-token' };
+const ORIGIN = 'https://alexandrustoian.github.io';
+
+// GitHub simulat: un singur fișier, cu sha care se schimbă la fiecare scriere
+let file;
+let writes;
+let conflictOnce;
+beforeEach(() => {
+  file = null;
+  writes = 0;
+  conflictOnce = false;
+  globalThis.fetch = async (url, opts = {}) => {
+    assert.match(String(url), /^https:\/\/api\.github\.com\/repos\/alexandrustoian\/country-founder\/contents\/clasament\.json/);
+    assert.equal(opts.headers.Authorization, 'Bearer test-token');
+    if ((opts.method || 'GET') === 'GET') {
+      if (!file) return new Response('{}', { status: 404 });
+      return Response.json({ sha: file.sha, content: Buffer.from(file.text).toString('base64') });
+    }
+    const body = JSON.parse(opts.body);
+    assert.equal(body.branch, 'clasament');
+    if (conflictOnce) {
+      conflictOnce = false;
+      return new Response('{}', { status: 409 });
+    }
+    if ((file?.sha ?? undefined) !== body.sha) return new Response('{}', { status: 409 });
+    writes++;
+    file = { sha: `sha${writes}`, text: Buffer.from(body.content, 'base64').toString('utf8') };
+    return Response.json({ content: { sha: file.sha } });
+  };
+});
+
+const call = (method, path, body, origin = ORIGIN) =>
+  worker.fetch(
+    new Request(`https://worker.test${path}`, {
+      method,
+      headers: { 'Content-Type': 'application/json', ...(origin ? { Origin: origin } : {}), 'CF-Connecting-IP': `ip-${Math.random()}` },
+      body: body ? JSON.stringify(body) : undefined,
+    }),
+    env,
+  );
+
+async function playAndSubmit(region, name, { wait = true } = {}) {
+  const g = await (await call('POST', '/api/games', { region })).json();
+  const answers = g.codes.map((code, i) => ({ code, found: i % 3 !== 0, wrong: i % 4 === 0 ? 1 : 0 }));
+  const score = answers.reduce((s, a) => s + (a.found ? pointsFor(BY_CODE.get(a.code).difficulty, a.wrong) : 0), 0);
+  if (wait) {
+    // simulăm trecerea timpului: sesiunea a început acum 2 minute
+    const p = await _internal.verifySession(env, g.id);
+    g.id = await _internal.signSession(env, { id: p.id, r: p.region, c: p.codes, t: Date.now() - 120_000 });
+  }
+  return { res: await call('POST', '/api/scores', { gameId: g.id, name, score, answers }), g, score, answers };
+}
+
+test('pornește o sesiune cu țări din continent', async () => {
+  const res = await call('POST', '/api/games', { region: 'southAmerica' });
+  assert.equal(res.status, 201);
+  assert.equal(res.headers.get('Access-Control-Allow-Origin'), ORIGIN);
+  const g = await res.json();
+  assert.equal(g.codes.length, 12);
+  for (const c of g.codes) assert.equal(BY_CODE.get(c).region, 'southAmerica');
+});
+
+test('salvează scorul în fișierul de pe GitHub și întoarce top 10', async () => {
+  const { res, score } = await playAndSubmit('europe', 'Alex');
+  assert.equal(res.status, 201);
+  const out = await res.json();
+  assert.equal(out.rank, 1);
+  assert.equal(out.top[0].name, 'Alex');
+  const saved = JSON.parse(file.text);
+  assert.equal(saved.europe[0].score, score);
+  assert.deepEqual(saved.asia, []);
+  const board = await (await call('GET', '/api/leaderboard?region=europe')).json();
+  assert.equal(board.top.length, 1);
+  assert.equal(board.total, 1);
+});
+
+test('top 10 ordonat după scor', async () => {
+  for (let i = 0; i < 12; i++) await playAndSubmit('southAmerica', `Jucător ${i}`);
+  const board = await (await call('GET', '/api/leaderboard?region=southAmerica')).json();
+  assert.equal(board.top.length, 10);
+  assert.equal(board.total, 12);
+  for (let i = 1; i < board.top.length; i++) assert.ok(board.top[i - 1].score >= board.top[i].score);
+});
+
+test('reîncearcă dacă fișierul s-a schimbat între timp', async () => {
+  conflictOnce = true;
+  const { res } = await playAndSubmit('africa', 'Ana');
+  assert.equal(res.status, 201);
+});
+
+test('aceeași sesiune nu poate fi salvată de două ori', async () => {
+  const { g, score, answers } = await playAndSubmit('europe', 'Ion');
+  const again = await call('POST', '/api/scores', { gameId: g.id, name: 'Ion', score, answers });
+  assert.equal(again.status, 410);
+});
+
+test('respinge sesiuni falsificate, scoruri umflate și jocuri prea rapide', async () => {
+  const forged = await call('POST', '/api/scores', { gameId: 'abc.def', name: 'X', score: 1, answers: [] });
+  assert.equal(forged.status, 410);
+  const g = await (await call('POST', '/api/games', { region: 'europe' })).json();
+  const answers = g.codes.map((code) => ({ code, found: true, wrong: 0 }));
+  const score = answers.reduce((s, a) => s + pointsFor(BY_CODE.get(a.code).difficulty, 0), 0);
+  const tooFast = await call('POST', '/api/scores', { gameId: g.id, name: 'Bot', score, answers });
+  assert.equal(tooFast.status, 400);
+  const p = await _internal.verifySession(env, g.id);
+  const old = await _internal.signSession(env, { id: p.id, r: p.region, c: p.codes, t: Date.now() - 120_000 });
+  const inflated = await call('POST', '/api/scores', { gameId: old, name: 'Bot', score: score + 1, answers });
+  assert.equal(inflated.status, 400);
+  // țări schimbate: semnătura nu se mai potrivește
+  const [b, sig] = old.split('.');
+  const tampered = JSON.parse(Buffer.from(b, 'base64url').toString());
+  tampered.c[0] = 'VA';
+  const t2 = `${Buffer.from(JSON.stringify(tampered)).toString('base64url')}.${sig}`;
+  assert.equal(await _internal.verifySession(env, t2), null);
+  assert.equal(file, null); // nimic salvat
+});
+
+test('alte site-uri nu pot salva scoruri', async () => {
+  const res = await call('POST', '/api/games', { region: 'europe' }, 'https://site-strain.example');
+  assert.equal(res.status, 403);
+});
+
+test('nume cu caractere speciale și diacritice se salvează corect în fișier', async () => {
+  const { res } = await playAndSubmit('asia', 'Ștefan Țărănescu');
+  assert.equal(res.status, 201);
+  assert.equal(JSON.parse(file.text).asia[0].name, 'Ștefan Țărănescu');
+});

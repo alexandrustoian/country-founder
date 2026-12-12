@@ -64,9 +64,54 @@ npm run data       # regenerează src/data/countries.json (nume, regiuni, dificu
 La fiecare push pe ramura `main`, GitHub Actions construiește jocul și îl publică la
 **https://alexandrustoian.github.io/country-founder/** (configurarea e în `.github/workflows/pages.yml`).
 
-Pe GitHub Pages nu rulează serverul Node.js, deci clasamentul e local: fiecare jucător își vede scorurile salvate în browserul lui. Pentru un clasament comun, jocul trebuie găzduit împreună cu serverul (vezi „Rulare locală”).
+Pe GitHub Pages nu rulează serverul Node.js. Fără alte setări, clasamentul e local, iar fiecare jucător își vede scorurile salvate în browserul lui. Pentru un clasament online comun, vezi secțiunea următoare (Cloudflare Worker).
 
 Ca să funcționeze, o singură dată: în repository, la **Settings → Pages → Build and deployment → Source**, alege **GitHub Actions**.
+
+## Clasament online pentru GitHub Pages (Cloudflare Worker)
+
+GitHub Pages găzduiește doar fișiere statice, deci jocul de acolo nu poate salva singur scoruri. Pentru un clasament comun folosim un **Worker Cloudflare**, adică un mic program online, gratuit pentru un joc ca ăsta:
+
+```
+Jocul (GitHub Pages) → Worker Cloudflare (ține cheia GitHub secretă, verifică scorul) → clasament.json pe GitHub
+```
+
+- Scorurile se salvează în **`clasament.json`**, pe ramura **`clasament`** a acestui repository (câte o listă pe continent). Scrierile pe ramura asta nu republică site-ul.
+- Butonul „Clasament” arată **top 10** pe continentul ales, citit din același fișier.
+- Worker-ul folosește aceeași verificare a scorurilor ca serverul Node.js (`src/validation.js`).
+- Codul e în `worker/src/index.js`, iar `worker/worker.js` e varianta într-un singur fișier, gata de lipit în Cloudflare. O regenerezi cu `npm run build:worker`.
+
+### Pași de configurare, o singură dată
+
+**1. Cheia GitHub, folosită doar de Worker**
+1. Intră pe github.com → poza de profil → **Settings** → **Developer settings** → **Personal access tokens** → **Fine-grained tokens** → **Generate new token**.
+2. Completează câmpurile:
+   - **Token name:** `country-founder-clasament`;
+   - **Expiration:** de exemplu un an;
+   - **Repository access:** **Only select repositories** → `country-founder`;
+   - **Permissions → Repository permissions → Contents:** **Read and write**. Restul rămâne „No access”.
+3. Apasă **Generate token** și copiază cheia (începe cu `github_pat_`). Nu o pune nicăieri altundeva decât în Cloudflare, la pasul 2.
+
+**2. Worker-ul în Cloudflare**
+1. Fă-ți cont pe dash.cloudflare.com.
+2. Mergi la **Workers & Pages** → **Create** → **Create Worker**. Pune numele `country-founder-api` și apasă **Deploy**.
+3. Apasă **Edit code**. Șterge tot codul din editor și lipește conținutul fișierului [`worker/worker.js`](worker/worker.js) (pe GitHub, butonul **Raw** → selectezi tot → copiezi). Apoi apasă **Deploy**.
+4. Mergi la **Settings** → **Variables and Secrets** → **Add**:
+   - **Type:** Secret;
+   - **Name:** `GITHUB_TOKEN`;
+   - **Value:** cheia de la pasul 1.
+
+   Apasă **Deploy**.
+5. Copiază adresa Worker-ului, de forma `https://country-founder-api.<numele-tău>.workers.dev`. Dacă o deschizi în browser, trebuie să vezi `"configured":true`.
+
+**3. Legarea jocului de Worker**
+1. În repository: **Settings** → **Secrets and variables** → **Actions** → tab-ul **Variables** → **New repository variable**.
+2. Pune **Name:** `API_URL` și **Value:** adresa Worker-ului.
+3. Pornește publicarea: **Actions** → **Publicare pe GitHub Pages** → **Run workflow**.
+
+Gata: jocul de pe GitHub Pages salvează scorurile online, iar „Clasament” arată top 10.
+
+Setări opționale ale Worker-ului (ca variabile simple): `GITHUB_REPO`, `GITHUB_BRANCH`, `LEADERBOARD_PATH`, `ALLOWED_ORIGINS`. Valorile implicite sunt cele ale acestui repository și ale site-ului `https://alexandrustoian.github.io`.
 
 ## Structura proiectului
 
@@ -82,6 +127,9 @@ server/index.js         serverul Express: site + API
 server/validate.js      verificarea scorurilor trimise
 server/store.js         clasamentul, salvat în data/clasament.json
 server/games.js         sesiunile de joc (serverul alege țările)
+src/validation.js       verificarea scorurilor, comună pentru server și Worker
+worker/src/index.js     Worker-ul Cloudflare (clasament online pentru GitHub Pages)
+worker/worker.js        Worker-ul într-un singur fișier, gata de lipit în Cloudflare
 ```
 
 ## Securitate

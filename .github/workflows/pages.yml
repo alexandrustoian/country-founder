@@ -32,6 +32,10 @@ jobs:
         run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
+          # Adresa Worker-ului Cloudflare pentru clasamentul online. Se setează în
+          # Settings -> Secrets and variables -> Actions -> Variables, cu numele API_URL.
+          # Dacă lipsește, jocul folosește un clasament local (în browser).
+          VITE_API_URL: ${{ vars.API_URL }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

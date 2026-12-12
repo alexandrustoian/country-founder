@@ -1,0 +1,311 @@
+// Worker Cloudflare pentru clasamentul online al jocului de pe GitHub Pages.
+//
+// Jocul (GitHub Pages) nu poate scrie singur în GitHub, pentru că ar trebui să
+// conțină o cheie secretă. Worker-ul ține cheia (secretul GITHUB_TOKEN), verifică
+// scorurile și le salvează în fișierul clasament.json din repository, pe ramura
+// `clasament`.
+//
+// Rute (aceleași ca la serverul Node.js din server/):
+//   POST /api/games         { region }                         -> { id, region, codes }
+//   POST /api/scores        { gameId, name, score, answers }   -> { id, rank, total, top }
+//   GET  /api/leaderboard?region=europe&limit=10              -> { top, total }
+//
+// Setări în Cloudflare (Settings -> Variables and Secrets):
+//   GITHUB_TOKEN     (secret, obligatoriu) cheie GitHub cu drept de scriere doar pe acest repository
+//   GITHUB_REPO      (opțional) implicit "alexandrustoian/country-founder"
+//   GITHUB_BRANCH    (opțional) implicit "clasament"
+//   LEADERBOARD_PATH (opțional) implicit "clasament.json"
+//   ALLOWED_ORIGINS  (opțional) site-urile care pot folosi Worker-ul, separate prin virgulă;
+//                    implicit "https://alexandrustoian.github.io"
+import { REGIONS, questionsFor } from '../../src/config.js';
+import { POOLS, isRegion, validateSubmission } from '../../src/validation.js';
+
+const DEFAULTS = {
+  GITHUB_REPO: 'alexandrustoian/country-founder',
+  GITHUB_BRANCH: 'clasament',
+  LEADERBOARD_PATH: 'clasament.json',
+  ALLOWED_ORIGINS: 'https://alexandrustoian.github.io',
+};
+const SESSION_TTL_MS = 2 * 60 * 60 * 1000; // o sesiune de joc expiră după 2 ore
+const MAX_PER_REGION = 1000; // în fișier păstrăm cele mai bune 1.000 de scoruri pe continent
+const TOP_DEFAULT = 10;
+const TOP_MAX = 50;
+
+const setting = (env, key) => (env && env[key]) || DEFAULTS[key];
+
+// ---------------------------------------------------------------------------
+// Utilitare
+// ---------------------------------------------------------------------------
+const enc = new TextEncoder();
+const dec = new TextDecoder();
+
+function b64urlEncode(bytes) {
+  let bin = '';
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function b64urlDecode(str) {
+  const bin = atob(str.replace(/-/g, '+').replace(/_/g, '/'));
+  return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+}
+function base64ToUtf8(b64) {
+  const bin = atob(b64.replace(/\s/g, ''));
+  return dec.decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
+}
+// btoa pe șiruri lungi: în bucăți, ca să nu depășim limita de argumente
+function bytesToBase64(bytes) {
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+
+class HttpError extends Error {
+  constructor(status, message) {
+    super(message);
+    this.status = status;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Sesiuni de joc semnate (fără bază de date): serverul alege țările și semnează
+// lista, ca jocul să nu poată trimite alte țări decât cele primite.
+// ---------------------------------------------------------------------------
+async function sessionKey(env) {
+  const raw = enc.encode(`country-founder-session:${env.GITHUB_TOKEN}`);
+  return crypto.subtle.importKey('raw', raw, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
+}
+
+async function signSession(env, payload) {
+  const body = enc.encode(JSON.stringify(payload));
+  const sig = new Uint8Array(await crypto.subtle.sign('HMAC', await sessionKey(env), body));
+  return `${b64urlEncode(body)}.${b64urlEncode(sig)}`;
+}
+
+async function verifySession(env, token, now = Date.now()) {
+  if (typeof token !== 'string' || token.length > 4000 || !token.includes('.')) return null;
+  try {
+    const [b, s] = token.split('.');
+    const body = b64urlDecode(b);
+    const ok = await crypto.subtle.verify('HMAC', await sessionKey(env), b64urlDecode(s), body);
+    if (!ok) return null;
+    const p = JSON.parse(dec.decode(body));
+    if (!isRegion(p.r) || !Array.isArray(p.c) || !Number.isFinite(p.t)) return null;
+    if (now - p.t > SESSION_TTL_MS || p.t > now + 60_000) return null;
+    return { id: p.id, region: p.r, codes: p.c, startedAt: p.t };
+  } catch {
+    return null;
+  }
+}
+
+function shuffledCodes(pool, count) {
+  const codes = pool.map((c) => c.code);
+  const rnd = new Uint32Array(codes.length);
+  crypto.getRandomValues(rnd);
+  for (let i = codes.length - 1; i > 0; i--) {
+    const j = rnd[i] % (i + 1);
+    [codes[i], codes[j]] = [codes[j], codes[i]];
+  }
+  return codes.slice(0, count);
+}
+
+// ---------------------------------------------------------------------------
+// Fișierul de clasament pe GitHub (API-ul „contents”)
+// ---------------------------------------------------------------------------
+function githubRequest(env, method, query = '', body) {
+  const repo = setting(env, 'GITHUB_REPO');
+  const path = setting(env, 'LEADERBOARD_PATH').split('/').map(encodeURIComponent).join('/');
+  return fetch(`https://api.github.com/repos/${repo}/contents/${path}${query}`, {
+    method,
+    headers: {
+      Authorization: `Bearer ${env.GITHUB_TOKEN}`,
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      'User-Agent': 'country-founder-leaderboard',
+      ...(body ? { 'Content-Type': 'application/json' } : {}),
+    },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+}
+
+const byScore = (a, b) => b.score - a.score || String(a.date).localeCompare(String(b.date));
+
+function normalize(data) {
+  const board = {};
+  for (const r of Object.keys(REGIONS)) {
+    const rows = Array.isArray(data?.[r]) ? data[r] : [];
+    board[r] = rows.filter((x) => x && typeof x.name === 'string' && Number.isFinite(x.score)).sort(byScore);
+  }
+  return board;
+}
+
+async function readBoard(env) {
+  const branch = encodeURIComponent(setting(env, 'GITHUB_BRANCH'));
+  const res = await githubRequest(env, 'GET', `?ref=${branch}`);
+  if (res.status === 404) return { board: normalize({}), sha: null };
+  if (!res.ok) throw new HttpError(502, 'Clasamentul nu poate fi citit acum.');
+  const file = await res.json();
+  let data = {};
+  try {
+    data = JSON.parse(base64ToUtf8(file.content || ''));
+  } catch {
+    throw new HttpError(502, 'Fișierul de clasament nu este un JSON valid.');
+  }
+  return { board: normalize(data), sha: file.sha };
+}
+
+async function writeBoard(env, board, sha, message) {
+  const content = bytesToBase64(enc.encode(`${JSON.stringify(board, null, 2)}\n`));
+  const res = await githubRequest(env, 'PUT', '', {
+    message,
+    content,
+    branch: setting(env, 'GITHUB_BRANCH'),
+    ...(sha ? { sha } : {}),
+  });
+  if (res.status === 409 || res.status === 422) return false; // altcineva a scris între timp
+  if (!res.ok) throw new HttpError(502, 'Scorul nu a putut fi salvat acum. Încearcă din nou.');
+  return true;
+}
+
+const publicRow = ({ id, name, score, correct, total, date }) => ({ id, name, score, correct, total, date });
+
+// ---------------------------------------------------------------------------
+// Limite simple pe adresă IP (în memoria Worker-ului)
+// ---------------------------------------------------------------------------
+const hits = new Map();
+function rateLimited(ip, bucket, max) {
+  const key = `${bucket}:${ip}`;
+  const now = Date.now();
+  const list = (hits.get(key) || []).filter((t) => now - t < 60_000);
+  if (list.length >= max) return true;
+  list.push(now);
+  hits.set(key, list);
+  if (hits.size > 10_000) hits.clear();
+  return false;
+}
+
+// ---------------------------------------------------------------------------
+// Rute
+// ---------------------------------------------------------------------------
+async function createGame(env, body) {
+  if (!isRegion(body?.region)) throw new HttpError(400, 'Continent necunoscut.');
+  const pool = POOLS[body.region];
+  const codes = shuffledCodes(pool, questionsFor(pool.length));
+  const id = await signSession(env, { id: crypto.randomUUID(), r: body.region, c: codes, t: Date.now() });
+  return { status: 201, body: { id, region: body.region, codes } };
+}
+
+async function submitScore(env, body, url) {
+  const game = await verifySession(env, body?.gameId);
+  const result = validateSubmission(body, game);
+  if (!result.ok) throw new HttpError(result.status, result.error);
+  const { region, ...entry } = result.entry;
+  const limit = limitOf(url);
+
+  // Citim fișierul, adăugăm scorul și scriem; dacă altcineva a salvat între timp, reîncercăm
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const { board, sha } = await readBoard(env);
+    if (Object.values(board).some((rows) => rows.some((r) => r.id === game.id))) {
+      throw new HttpError(410, 'Scorul acestui joc a fost deja salvat.');
+    }
+    const row = { ...entry, date: new Date().toISOString(), id: game.id };
+    const rows = [...board[region], row].sort(byScore);
+    const rank = rows.indexOf(row) + 1;
+    board[region] = rows.slice(0, MAX_PER_REGION);
+    const label = `${REGIONS[region].label}: ${entry.name} – ${entry.score} puncte`;
+    if (await writeBoard(env, board, sha, `Clasament: ${label}`)) {
+      return {
+        status: 201,
+        body: { id: row.id, rank, total: board[region].length, top: board[region].slice(0, limit).map(publicRow) },
+      };
+    }
+    await new Promise((r) => setTimeout(r, 150 + Math.random() * 350));
+  }
+  throw new HttpError(503, 'Prea multe scoruri salvate în același timp. Încearcă din nou.');
+}
+
+async function leaderboard(env, url) {
+  const region = url.searchParams.get('region') ?? 'world';
+  if (!isRegion(region)) throw new HttpError(400, 'Continent necunoscut.');
+  const { board } = await readBoard(env);
+  return { status: 200, body: { top: board[region].slice(0, limitOf(url)).map(publicRow), total: board[region].length } };
+}
+
+const limitOf = (url) => Math.min(TOP_MAX, Math.max(1, Number.parseInt(url.searchParams.get('limit'), 10) || TOP_DEFAULT));
+
+// ---------------------------------------------------------------------------
+// Punctul de intrare
+// ---------------------------------------------------------------------------
+function corsHeaders(env, origin) {
+  const allowed = setting(env, 'ALLOWED_ORIGINS')
+    .split(',')
+    .map((s) => s.trim().replace(/\/$/, ''))
+    .filter(Boolean);
+  const ok = origin && (allowed.includes(origin) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin));
+  return {
+    ok,
+    headers: ok
+      ? {
+          'Access-Control-Allow-Origin': origin,
+          'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+          'Access-Control-Allow-Headers': 'Content-Type',
+          'Access-Control-Max-Age': '86400',
+          Vary: 'Origin',
+        }
+      : { Vary: 'Origin' },
+  };
+}
+
+const json = (status, body, extra = {}) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...extra },
+  });
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const cors = corsHeaders(env, request.headers.get('Origin'));
+
+    if (request.method === 'OPTIONS') return new Response(null, { status: cors.ok ? 204 : 403, headers: cors.headers });
+    if (url.pathname === '/' && request.method === 'GET') {
+      return json(200, { ok: true, service: 'Country Founder – clasament', configured: Boolean(env.GITHUB_TOKEN) }, cors.headers);
+    }
+    if (!url.pathname.startsWith('/api/')) return json(404, { error: 'Rută inexistentă.' }, cors.headers);
+    if (!env.GITHUB_TOKEN) return json(500, { error: 'Worker-ul nu are setat secretul GITHUB_TOKEN.' }, cors.headers);
+    // Doar jocul (site-urile permise) poate salva scoruri
+    if (request.method === 'POST' && !cors.ok) return json(403, { error: 'Origine nepermisă.' }, cors.headers);
+
+    const ip = request.headers.get('CF-Connecting-IP') || 'necunoscut';
+    try {
+      let out;
+      if (request.method === 'GET' && url.pathname === '/api/leaderboard') {
+        if (rateLimited(ip, 'board', 120)) throw new HttpError(429, 'Prea multe cereri. Încearcă peste un minut.');
+        out = await leaderboard(env, url);
+      } else if (request.method === 'POST' && (url.pathname === '/api/games' || url.pathname === '/api/scores')) {
+        const isGame = url.pathname === '/api/games';
+        if (rateLimited(ip, isGame ? 'games' : 'scores', isGame ? 30 : 10)) {
+          throw new HttpError(429, 'Prea multe cereri. Încearcă peste un minut.');
+        }
+        const text = await request.text();
+        if (text.length > 20_000) throw new HttpError(413, 'Cerere prea mare.');
+        let body;
+        try {
+          body = JSON.parse(text || '{}');
+        } catch {
+          throw new HttpError(400, 'Cerere invalidă.');
+        }
+        out = isGame ? await createGame(env, body) : await submitScore(env, body, url);
+      } else {
+        throw new HttpError(404, 'Rută inexistentă.');
+      }
+      return json(out.status, out.body, cors.headers);
+    } catch (err) {
+      if (err instanceof HttpError) return json(err.status, { error: err.message }, cors.headers);
+      console.error(err);
+      return json(500, { error: 'Eroare internă.' }, cors.headers);
+    }
+  },
+};
+
+// Pentru teste
+export const _internal = { signSession, verifySession, base64ToUtf8 };
