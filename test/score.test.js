@@ -19,7 +19,7 @@ test('punctajul depinde de dificultate și de greșeli', () => {
 function play(region = 'africa') {
   const games = createGameStore();
   const pool = POOLS[region];
-  const game = games.create(region, pool, questionsFor(pool.length));
+  const game = games.create(region, pool, questionsFor(region, pool.length));
   const answers = game.codes.map((code, i) => ({ code, found: i % 5 !== 0, wrong: i % 7 === 0 ? 1 : 0 }));
   const score = answers.reduce((s, a) => s + (a.found ? pointsFor(BY_CODE.get(a.code).difficulty, a.wrong) : 0), 0);
   return { games, game, body: { gameId: game.id, name: 'Test', score, answers }, now: game.startedAt + answers.length * 3000 };
@@ -29,22 +29,27 @@ test('acceptă o sesiune corectă', () => {
   const { game, body, now } = play();
   const r = validateSubmission(body, game, now);
   assert.equal(r.ok, true);
-  assert.equal(r.entry.correct, 24);
+  assert.equal(r.entry.correct, 16);
   assert.equal(r.entry.region, 'africa');
 });
 
 test('serverul alege țări diferite, din continentul cerut, fără state prea mici', () => {
   const { game } = play('europe');
-  assert.equal(game.codes.length, 30);
-  assert.equal(new Set(game.codes).size, 30);
+  assert.equal(game.codes.length, 20);
+  assert.equal(new Set(game.codes).size, 20);
   for (const code of game.codes) assert.equal(BY_CODE.get(code).region, 'europe');
   assert.ok(!game.codes.includes('VA'));
 });
 
 test('o regiune cu puține țări are o sesiune mai scurtă', () => {
   const { game, body, now } = play('southAmerica');
-  assert.equal(game.codes.length, 12);
+  assert.equal(game.codes.length, 10);
   assert.equal(validateSubmission(body, game, now).ok, true);
+});
+
+test('numărul de țări pe sesiune, pe continente', () => {
+  const counts = Object.fromEntries(Object.entries(POOLS).map(([r, pool]) => [r, questionsFor(r, pool.length)]));
+  assert.deepEqual(counts, { europe: 20, asia: 20, africa: 20, northAmerica: 15, southAmerica: 10, oceania: 5, world: 20 });
 });
 
 test('respinge scorul fără sesiune validă', () => {

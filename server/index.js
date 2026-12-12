@@ -85,7 +85,7 @@ app.post('/api/games', rateLimit(30), (req, res) => {
   const region = req.body?.region;
   if (!isRegion(region)) return res.status(400).json({ error: 'Continent necunoscut.' });
   const pool = POOLS[region];
-  const game = games.create(region, pool, questionsFor(pool.length));
+  const game = games.create(region, pool, questionsFor(region, pool.length));
   res.status(201).json({ id: game.id, region, codes: game.codes });
 });
 

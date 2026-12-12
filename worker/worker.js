@@ -14,14 +14,14 @@ var NAME_MAX_LENGTH = 20, REGIONS = {
   europe: { label: "Europa", center: [15, 52], bbox: [-24, 34, 45, 71] },
   asia: { label: "Asia", center: [88, 28] },
   africa: { label: "Africa", center: [17, 2] },
-  northAmerica: { label: "America de Nord", center: [-98, 42], bbox: [-168, 7, -52, 72] },
-  southAmerica: { label: "America de Sud", center: [-62, -20] },
-  oceania: { label: "Oceania", center: [160, -14] },
+  northAmerica: { label: "America de Nord", center: [-98, 42], bbox: [-168, 7, -52, 72], questions: 15 },
+  southAmerica: { label: "America de Sud", center: [-62, -20], questions: 10 },
+  oceania: { label: "Oceania", center: [160, -14], questions: 5 },
   world: { label: "Toat\u0103 lumea" }
 };
 var poolFor = (countries, regionId) => countries.filter(
   (c) => regionId === "world" ? !c.tinyOnWorld : c.region === regionId && !c.tinyOnContinent
-), questionsFor = (poolSize) => Math.min(30, poolSize);
+), questionsFor = (regionId, poolSize) => Math.min(REGIONS[regionId]?.questions ?? 20, poolSize);
 
 // src/data/countries.json
 var countries_default = [
@@ -2128,7 +2128,7 @@ function rateLimited(ip, bucket, max) {
 }
 async function createGame(env, body) {
   if (!isRegion(body?.region)) throw new HttpError(400, "Continent necunoscut.");
-  let pool = POOLS[body.region], codes = shuffledCodes(pool, questionsFor(pool.length));
+  let pool = POOLS[body.region], codes = shuffledCodes(pool, questionsFor(body.region, pool.length));
   return { status: 201, body: { id: await signSession(env, { id: crypto.randomUUID(), r: body.region, c: codes, t: Date.now() }), region: body.region, codes } };
 }
 async function submitScore(env, body, url) {

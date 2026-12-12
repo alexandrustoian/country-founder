@@ -64,7 +64,7 @@ test('pornește o sesiune cu țări din continent', async () => {
   assert.equal(res.status, 201);
   assert.equal(res.headers.get('Access-Control-Allow-Origin'), ORIGIN);
   const g = await res.json();
-  assert.equal(g.codes.length, 12);
+  assert.equal(g.codes.length, 10);
   for (const c of g.codes) assert.equal(BY_CODE.get(c).region, 'southAmerica');
 });
 

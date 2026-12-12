@@ -189,7 +189,7 @@ function rateLimited(ip, bucket, max) {
 async function createGame(env, body) {
   if (!isRegion(body?.region)) throw new HttpError(400, 'Continent necunoscut.');
   const pool = POOLS[body.region];
-  const codes = shuffledCodes(pool, questionsFor(pool.length));
+  const codes = shuffledCodes(pool, questionsFor(body.region, pool.length));
   const id = await signSession(env, { id: crypto.randomUUID(), r: body.region, c: codes, t: Date.now() });
   return { status: 201, body: { id, region: body.region, codes } };
 }

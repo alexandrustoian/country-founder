@@ -212,7 +212,7 @@ async function startGame() {
       queue = session.codes.map((code) => BY_CODE.get(code));
       if (queue.some((c) => !c)) throw new Error('Răspuns neașteptat de la server.');
     } else {
-      queue = shuffle(pool.slice()).slice(0, questionsFor(pool.length)); // fără server: clasament local
+      queue = shuffle(pool.slice()).slice(0, questionsFor(region, pool.length)); // fără server: clasament local
     }
   } catch (err) {
     toast(err.message || 'Jocul nu a putut porni. Încearcă din nou.', 'bad');
@@ -435,7 +435,7 @@ function renderRegionPicker(container, selected, onPick, asList) {
       }
       return `<button type="button" class="choice" role="radio" data-region="${id}" aria-checked="${on}">
         <span class="choice-label">${escapeHtml(r.label)}</span>
-        <span class="choice-detail">${countLabel(questionsFor(n))}</span>
+        <span class="choice-detail">${countLabel(questionsFor(id, n))}</span>
         <svg class="sym choice-check" aria-hidden="true"><use href="#i-check" /></svg>
       </button>`;
     })

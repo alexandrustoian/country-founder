@@ -1,7 +1,8 @@
 // Setările jocului: lungimea unei sesiuni și formula de punctaj.
 // Fișierul e folosit și de server, ca să verifice scorurile trimise.
 
-export const QUESTIONS_PER_GAME = 30;
+// Câte țări are o sesiune, dacă regiunea nu spune altfel (vezi `questions` în REGIONS)
+export const QUESTIONS_PER_GAME = 20;
 export const MAX_WRONG = 3;
 
 // Fiecare țară valorează puncte după dificultate:
@@ -23,14 +24,15 @@ export const NAME_MAX_LENGTH = 20;
 
 // Continentele (regiunile) din care se poate juca. `center` = centrul hărții
 // [longitudine, latitudine]; `bbox` = zona afișată [vest, sud, est, nord], dacă
-// nu vrem să încadrăm toate țările regiunii (ex. Rusia întreagă în Europa).
+// nu vrem să încadrăm toate țările regiunii (ex. Rusia întreagă în Europa);
+// `questions` = câte țări are o sesiune (implicit QUESTIONS_PER_GAME).
 export const REGIONS = {
   europe: { label: 'Europa', center: [15, 52], bbox: [-24, 34, 45, 71] },
   asia: { label: 'Asia', center: [88, 28] },
   africa: { label: 'Africa', center: [17, 2] },
-  northAmerica: { label: 'America de Nord', center: [-98, 42], bbox: [-168, 7, -52, 72] },
-  southAmerica: { label: 'America de Sud', center: [-62, -20] },
-  oceania: { label: 'Oceania', center: [160, -14] },
+  northAmerica: { label: 'America de Nord', center: [-98, 42], bbox: [-168, 7, -52, 72], questions: 15 },
+  southAmerica: { label: 'America de Sud', center: [-62, -20], questions: 10 },
+  oceania: { label: 'Oceania', center: [160, -14], questions: 5 },
   world: { label: 'Toată lumea' },
 };
 export const DEFAULT_REGION = 'europe';
@@ -41,5 +43,6 @@ export const poolFor = (countries, regionId) =>
     regionId === 'world' ? !c.tinyOnWorld : c.region === regionId && !c.tinyOnContinent,
   );
 
-// Numărul de întrebări pentru o regiune: 30 sau toate țările, dacă sunt mai puține.
-export const questionsFor = (poolSize) => Math.min(QUESTIONS_PER_GAME, poolSize);
+// Numărul de întrebări pentru o regiune (niciodată mai multe decât țările din joc)
+export const questionsFor = (regionId, poolSize) =>
+  Math.min(REGIONS[regionId]?.questions ?? QUESTIONS_PER_GAME, poolSize);

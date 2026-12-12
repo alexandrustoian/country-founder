@@ -1,10 +1,10 @@
 # Country Founder
 
-Quiz de geografie cu harta lumii. Pe hartă se văd doar granițele țărilor. Jucătorul alege un **continent** (Europa, Asia, Africa, America de Nord, America de Sud, Oceania sau toată lumea), iar harta se centrează pe el. Apoi primește pe rând **până la 30 de țări** și trebuie să dea click pe fiecare. Țările găsite se colorează în verde. La final, scorul intră într-un **clasament separat pentru fiecare continent**.
+Quiz de geografie cu harta lumii. Pe hartă se văd doar granițele țărilor. Jucătorul alege un **continent** (Europa, Asia, Africa, America de Nord, America de Sud, Oceania sau toată lumea), iar harta se centrează pe el. Apoi primește pe rând **20 de țări** (mai puține pe continentele mici) și trebuie să dea click pe fiecare. Țările găsite se colorează în verde. La final, scorul intră într-un **clasament separat pentru fiecare continent**.
 
 Statele prea mici ca să fie nimerite cu click pe harta continentului nu intră în joc (de exemplu, Vaticanul, Monaco, Singapore sau insulele mici din Caraibe și Pacific). Pragul se calculează separat pentru fiecare hartă: Slovenia intră în jocul pe Europa, dar nu și în „Toată lumea”, unde e prea mică. Pragurile sunt în `src/geo.js`, iar `npm run data` afișează lista țărilor excluse.
 
-Continentele cu mai puțin de 30 de țări în joc au sesiuni mai scurte: America de Nord 15, America de Sud 12, Oceania 6.
+Țări pe sesiune: Europa, Asia, Africa și Toată lumea 20, America de Nord 15, America de Sud 10, Oceania 5 (setarea `questions` din `src/config.js`).
 
 ## Cum se calculează punctajul
 
@@ -27,7 +27,7 @@ Clasamentul se salvează pe server, într-un singur fișier: **`data/clasament.j
 ```json
 {
   "europe": [
-    { "name": "Alex", "score": 41500, "correct": 29, "total": 30, "date": "2026-12-11T17:02:00.000Z", "id": "…" }
+    { "name": "Alex", "score": 41500, "correct": 19, "total": 20, "date": "2026-12-11T17:02:00.000Z", "id": "…" }
   ],
   "asia": [],
   "africa": []
