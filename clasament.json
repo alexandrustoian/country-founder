@@ -209,5 +209,14 @@
   ],
   "southAmerica": [],
   "oceania": [],
-  "world": []
+  "world": [
+    {
+      "name": "Alex",
+      "score": 10465,
+      "correct": 14,
+      "total": 20,
+      "date": "2026-12-12T23:51:54.971Z",
+      "id": "2142aacd-7573-473b-a93d-1ec570539b27"
+    }
+  ]
 }
