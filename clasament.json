@@ -219,6 +219,14 @@
   ],
   "asia": [
     {
+      "name": "Alex",
+      "score": 14813,
+      "correct": 18,
+      "total": 20,
+      "date": "2026-12-13T17:02:36.570Z",
+      "id": "85c786f6-cfdb-4d59-addf-f4961051a2dc"
+    },
+    {
       "name": "Mihai",
       "score": 13383,
       "correct": 19,
