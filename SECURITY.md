@@ -11,7 +11,7 @@ Dacă găsești o vulnerabilitate în joc, în server sau în Worker-ul de clasa
 - **Limite de cereri** pe adresă IP. Clasamentul e ținut scurt timp în cache. Când GitHub se apropie de limita de cereri, statisticile se opresc, ca scorurile să se salveze în continuare.
 - **Doar site-ul jocului** poate trimite scoruri (verificare de origine, CORS), iar cererile trebuie să fie JSON.
 - **Content-Security-Policy:** pagina poate rula doar scripturi proprii și poate trimite cereri doar spre Worker-ul de clasament.
-- **Numele din clasament** sunt curățate (fără HTML, fără caractere invizibile) și afișate întotdeauna ca text.
+- **Numele din clasament** sunt curățate (fără HTML, fără caractere invizibile), filtrate pentru cuvinte nepotrivite în română și engleză (`src/moderation.js`, inclusiv variante mascate ca `p1zd4` sau `f.u.c.k`) și afișate întotdeauna ca text.
 - **Publicarea automată** (GitHub Actions) are permisiuni minime, iar acțiunile sunt fixate pe commit-uri exacte.
 - **Dependabot** și **CodeQL** verifică automat dependențele și codul.
 - **Ramurile `main` și `clasament`** sunt protejate printr-o regulă GitHub (ruleset): nu pot fi șterse, iar istoricul lor nu poate fi rescris (force push).

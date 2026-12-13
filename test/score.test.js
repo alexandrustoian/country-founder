@@ -136,6 +136,18 @@ test('sesiunile expiră după 2 ore', () => {
   assert.equal(games.get(g.id), null);
 });
 
+test('filtru de nume nepotrivite (română și engleză), fără să blocheze nume normale', async () => {
+  const { isInappropriateName: bad } = await import('../src/moderation.js');
+  for (const n of ['fuck', 'F.U.C.K', 'f u c k', 'fvck', 'sh1t', 'p1zd4', 'Pizda', 'pula', 'P.u.l.a', 'Muie', 'futu-ti', 'Curvă', 'Târfă', 'căcat', 'KKK', 'Hitler', 'Mortii mati', 'labagiu', 'cunt']) {
+    assert.equal(bad(n), true, n);
+    assert.equal(validateName(n).ok, false, n);
+  }
+  for (const n of ['Paula', 'Alexandru', 'Ștefan Țărănescu', 'Dickens', 'Hitchcock', 'Mercur', 'Sugestie', 'Essex', 'Cumpănă', 'Scunthorpe', 'Future', 'Pornim', 'Fagot', 'Mata Hari', 'Curvature', 'Assassin', 'Classic', 'Shiitake', 'Pulbere', 'Scapula', 'Hancock', 'Cursa']) {
+    assert.equal(bad(n), false, n);
+    assert.equal(validateName(n).ok, true, n);
+  }
+});
+
 test('numele: fără HTML și fără caractere invizibile', () => {
   assert.equal(validateName('<script>').ok, false);
   assert.equal(validateName('  Alex‮  ').name, 'Alex');

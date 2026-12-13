@@ -1983,6 +1983,167 @@ var countries_default = [
   }
 ];
 
+// src/moderation.js
+var SUBSTRINGS = [
+  // engleză
+  "fuck",
+  "fuk",
+  "fck",
+  "fvck",
+  "shit",
+  "bitch",
+  "biatch",
+  "nigger",
+  "nigga",
+  "faggot",
+  "whore",
+  "slut",
+  "pussy",
+  "asshole",
+  "arsehole",
+  "bastard",
+  "motherf",
+  "wank",
+  "twat",
+  "retard",
+  "blowjob",
+  "handjob",
+  "dildo",
+  "jizz",
+  "pornhub",
+  "penis",
+  "vagina",
+  "hitler",
+  "rapist",
+  "kkk",
+  "cocksuck",
+  "dickhead",
+  "bollock",
+  "shithead",
+  "douche",
+  // română
+  "pula",
+  "pizd",
+  "futai",
+  "futut",
+  "futem",
+  "futumi",
+  "futuma",
+  "futui",
+  "muist",
+  "muiec",
+  "coaie",
+  "curvel",
+  "curvar",
+  "curvasar",
+  "tarfa",
+  "sloboz",
+  "labagi",
+  "gaoaz",
+  "bulang",
+  "poponar",
+  "homalau",
+  "cacat",
+  "jidan",
+  "bozgor",
+  "mortiimati",
+  "mortiimatii",
+  "dumnezeiimati"
+], WORDS = [
+  // engleză
+  "ass",
+  "arse",
+  "cunt",
+  "cunts",
+  "dick",
+  "dicks",
+  "cock",
+  "cocks",
+  "cum",
+  "sex",
+  "sexy",
+  "tits",
+  "boob",
+  "boobs",
+  "fag",
+  "fags",
+  "nazi",
+  "nazis",
+  "rape",
+  "piss",
+  "hoe",
+  "hoes",
+  "anal",
+  "scum",
+  "chink",
+  "kike",
+  "coon",
+  "porn",
+  "porno",
+  "kk",
+  // română
+  "fut",
+  "futu",
+  "futi",
+  "futa",
+  "fute",
+  "muie",
+  "muia",
+  "coi",
+  "coaiele",
+  "cur",
+  "curu",
+  "curul",
+  "curva",
+  "curve",
+  "curvo",
+  "laba",
+  "labe",
+  "sugi",
+  "suge",
+  "suga",
+  "pisat",
+  "pis",
+  "rahat",
+  "cioara",
+  "cioroi",
+  "mortii",
+  "bulan",
+  "bou",
+  "boule",
+  "tampit",
+  "tampita",
+  "dobitoc",
+  "idiot",
+  "idioata",
+  "handicapat",
+  "handicapata",
+  "retardat",
+  "retardata"
+], ALLOWED = ["shiitake", "copula", "scapula", "populara", "populare", "spulber", "scunthorpe", "assassin"], LEET = { 0: "o", 1: "i", 2: "z", 3: "e", 4: "a", 5: "s", 6: "g", 7: "t", 8: "b", 9: "g", "@": "a", $: "s", "!": "i", "|": "i", "\u20AC": "e", "\xA3": "l" };
+function simplify(text) {
+  return String(text).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[0-9@$!|€£]/g, (ch) => LEET[ch] ?? ch).replace(/(.)\1{2,}/g, "$1$1");
+}
+var WORD_SET = new Set(WORDS), hasSubstring = (s) => SUBSTRINGS.some((w) => s.includes(w)), squeeze = (s) => s.replace(/(.)\1+/g, "$1");
+function isInappropriateName(name) {
+  let s = simplify(name);
+  for (let w of ALLOWED) s = s.split(w).join(" ");
+  let tokens = s.split(/[^a-z]+/).filter(Boolean), joined = tokens.join("");
+  if (hasSubstring(s) || hasSubstring(joined) || hasSubstring(squeeze(joined))) return !0;
+  for (let t of tokens)
+    if (WORD_SET.has(t) || WORD_SET.has(squeeze(t))) return !0;
+  let run = "";
+  for (let t of [...tokens, ""]) {
+    if (t.length === 1) {
+      run += t;
+      continue;
+    }
+    if (run.length >= 2 && (WORD_SET.has(run) || hasSubstring(run))) return !0;
+    run = "";
+  }
+  return !1;
+}
+
 // src/validation.js
 var POOLS = Object.fromEntries(Object.keys(REGIONS).map((r) => [r, poolFor(countries_default, r)])), isRegion = (r) => typeof r == "string" && Object.hasOwn(REGIONS, r), MIN_SECONDS_PER_QUESTION = 0.5, MIN_ANSWER_SECONDS = 0.25, MAX_ANSWER_SECONDS = 3600, CLOCK_TOLERANCE = 0.9, fail = (error, status = 400) => ({ ok: !1, error, status }), INVISIBLE = /[\u0000-\u001f\u007f-\u009f­​-‏‪-‮⁠-⁩﻿]/g;
 function cleanName(raw) {
@@ -1990,7 +2151,7 @@ function cleanName(raw) {
 }
 function validateName(raw) {
   let name = cleanName(raw);
-  return name ? [...name].length > NAME_MAX_LENGTH ? fail(`Numele poate avea cel mult ${NAME_MAX_LENGTH} caractere.`) : /[<>]/.test(name) ? fail("Numele con\u021Bine caractere nepermise.") : { ok: !0, name } : fail("Scrie un nume pentru clasament.");
+  return name ? [...name].length > NAME_MAX_LENGTH ? fail(`Numele poate avea cel mult ${NAME_MAX_LENGTH} caractere.`) : /[<>]/.test(name) ? fail("Numele con\u021Bine caractere nepermise.") : isInappropriateName(name) ? fail("Numele nu este potrivit pentru clasament. Alege alt nume.") : { ok: !0, name } : fail("Scrie un nume pentru clasament.");
 }
 function validateSubmission(body, game, nowMs = Date.now()) {
   if (!body || typeof body != "object") return fail("Date lips\u0103.");

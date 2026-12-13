@@ -131,6 +131,7 @@ server/validate.js      verificarea scorurilor trimise
 server/store.js         clasamentul, salvat în data/clasament.json
 server/games.js         sesiunile de joc (serverul alege țările)
 src/validation.js       verificarea scorurilor, comună pentru server și Worker
+src/moderation.js       filtrul de nume nepotrivite (română și engleză)
 worker/src/index.js     Worker-ul Cloudflare (clasament online pentru GitHub Pages)
 worker/worker.js        Worker-ul într-un singur fișier, gata de lipit în Cloudflare
 ```
@@ -143,6 +144,7 @@ Detaliile sunt în [SECURITY.md](SECURITY.md). Pe scurt:
 - **Scoruri verificate:** serverul sau Worker-ul alege țările, semnează sesiunea, recalculează punctajul și respinge scorurile inventate, repetate sau trimise prea repede.
 - **Protecție la abuz:** limite de cereri pe IP, cache de 20 de secunde pentru clasament și oprirea statisticilor când GitHub se apropie de limita de cereri.
 - **Doar site-ul jocului** poate trimite scoruri, iar cererile trebuie să fie JSON.
+- **Filtru de nume** în română și engleză (`src/moderation.js`). Prinde și variante mascate (`p1zd4`, `f.u.c.k`, cu sau fără diacritice) și nu blochează nume normale ca Paula, Dickens sau Mercur. Cuvinte noi se adaugă în listele din fișier.
 - **Content-Security-Policy** pe site și headere de securitate pe serverul Node.js.
 - **GitHub Actions** cu permisiuni minime și acțiuni fixate pe commit-uri; **Dependabot** și **CodeQL** verifică automat dependențele și codul.
 

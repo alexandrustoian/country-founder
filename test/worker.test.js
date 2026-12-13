@@ -183,6 +183,13 @@ test('cu SESSION_SECRET, sesiunile nu mai depind de cheia GitHub', async () => {
   assert.equal(await _internal.verifySession({ GITHUB_TOKEN: 'test-token' }, t), null);
 });
 
+test('Worker-ul respinge nume nepotrivite', async () => {
+  const { res } = await playAndSubmit('europe', 'p1zd4');
+  assert.equal(res.status, 400);
+  assert.match((await res.json()).error, /nu este potrivit/);
+  assert.equal(file, null);
+});
+
 test('alte site-uri nu pot salva scoruri', async () => {
   const res = await call('POST', '/api/games', { region: 'europe' }, 'https://site-strain.example');
   assert.equal(res.status, 403);

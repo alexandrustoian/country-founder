@@ -5,6 +5,7 @@
 // declarați nu pot însuma mai mult decât a durat de fapt sesiunea pe server.
 import COUNTRIES from './data/countries.json' with { type: 'json' };
 import { MAX_WRONG, pointsFor, NAME_MAX_LENGTH, REGIONS, poolFor } from './config.js';
+import { isInappropriateName } from './moderation.js';
 
 export const POOLS = Object.fromEntries(Object.keys(REGIONS).map((r) => [r, poolFor(COUNTRIES, r)]));
 export const isRegion = (r) => typeof r === 'string' && Object.hasOwn(REGIONS, r);
@@ -31,6 +32,7 @@ export function validateName(raw) {
   if (!name) return fail('Scrie un nume pentru clasament.');
   if ([...name].length > NAME_MAX_LENGTH) return fail(`Numele poate avea cel mult ${NAME_MAX_LENGTH} caractere.`);
   if (/[<>]/.test(name)) return fail('Numele conține caractere nepermise.');
+  if (isInappropriateName(name)) return fail('Numele nu este potrivit pentru clasament. Alege alt nume.');
   return { ok: true, name };
 }
 

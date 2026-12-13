@@ -7,6 +7,7 @@ import COUNTRIES from './data/countries.json';
 import { MAX_WRONG, pointsFor, NAME_MAX_LENGTH, REGIONS, DEFAULT_REGION, questionsFor, poolFor } from './config.js';
 import { WIDTH, HEIGHT, PAD, featureKey, pathFor } from './geo.js';
 import { fetchLeaderboard, submitScore, createGame, reportFinished } from './leaderboard.js';
+import { isInappropriateName } from './moderation.js';
 import './style.css';
 
 // ---------------------------------------------------------------------------
@@ -368,6 +369,7 @@ function finishGame() {
     ? `<b>De exersat:</b> ${missed.map((c) => escapeHtml(c.ro)).join(', ')}`
     : '<b>Perfect!</b> Ai găsit toate țările.';
   $('end-rank').textContent = '';
+  $('save-error').textContent = '';
   $('save-form').hidden = false;
   $('btn-save').disabled = false;
   $('player-name').value = loadName();
@@ -381,6 +383,12 @@ $('save-form').addEventListener('submit', async (e) => {
   if (!game || game.submitted) return;
   const name = $('player-name').value.trim().slice(0, NAME_MAX_LENGTH);
   if (!name) return $('player-name').focus();
+  // Verificare imediată (serverul verifică oricum din nou)
+  if (isInappropriateName(name)) {
+    $('save-error').textContent = 'Numele nu este potrivit pentru clasament. Alege alt nume.';
+    return $('player-name').select();
+  }
+  $('save-error').textContent = '';
   saveName(name);
   $('btn-save').disabled = true;
   try {
@@ -392,7 +400,7 @@ $('save-form').addEventListener('submit', async (e) => {
     renderBoard($('end-board'), res.top, res.id, res.local);
   } catch (err) {
     $('btn-save').disabled = false;
-    toast(err.message || 'Scorul nu a putut fi salvat.', 'bad');
+    $('save-error').textContent = err.message || 'Scorul nu a putut fi salvat.';
   }
 });
 
