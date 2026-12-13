@@ -1,0 +1,19 @@
+# Dependabot verifică săptămânal dacă pachetele npm și acțiunile GitHub au versiuni noi
+# (inclusiv reparații de securitate) și deschide automat câte un pull request.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      dependinte:
+        patterns: ['*']
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actiuni:
+        patterns: ['*']

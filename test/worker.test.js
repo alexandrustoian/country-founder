@@ -162,6 +162,27 @@ test('numărul de jocuri terminate vine din statistici (nu e limitat de top 200)
   assert.equal((await res.json()).total, 501);
 });
 
+test('POST fără JSON e respins; localhost nu e permis implicit', async () => {
+  const form = await worker.fetch(
+    new Request('https://worker.test/api/games', {
+      method: 'POST',
+      headers: { Origin: ORIGIN, 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ region: 'europe' }),
+    }),
+    env,
+  );
+  assert.equal(form.status, 415);
+  const local = await call('POST', '/api/games', { region: 'europe' }, 'http://localhost:5173');
+  assert.equal(local.status, 403);
+});
+
+test('cu SESSION_SECRET, sesiunile nu mai depind de cheia GitHub', async () => {
+  const e1 = { GITHUB_TOKEN: 'test-token', SESSION_SECRET: 'secret-1' };
+  const t = await _internal.signSession(e1, { id: 'x', r: 'europe', c: ['FR'], t: Date.now() });
+  assert.ok(await _internal.verifySession(e1, t));
+  assert.equal(await _internal.verifySession({ GITHUB_TOKEN: 'test-token' }, t), null);
+});
+
 test('alte site-uri nu pot salva scoruri', async () => {
   const res = await call('POST', '/api/games', { region: 'europe' }, 'https://site-strain.example');
   assert.equal(res.status, 403);

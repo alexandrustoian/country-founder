@@ -137,17 +137,16 @@ worker/worker.js        Worker-ul într-un singur fișier, gata de lipit în Clo
 
 ## Securitate
 
-- **Scorurile nu pot fi inventate.** Fiecare joc începe cu o sesiune creată de server (`POST /api/games`), în care serverul alege țările. La salvare, serverul verifică:
-  - că sesiunea există, n-a expirat (2 ore) și n-a mai fost salvată;
-  - că țările sunt exact cele alese de el, în aceeași ordine;
-  - că punctajul corespunde răspunsurilor.
-- **Limite pe adresă IP** pentru cereri, ca să nu poată fi umplut clasamentul în masă.
-- **Numele din clasament** nu pot conține HTML sau caractere invizibile. Jocul afișează orice text primit de la server ca text, niciodată ca HTML.
-- **Headere de securitate** în producție: Content-Security-Policy, `nosniff`, interzicerea încadrării paginii în alte site-uri.
-- **Erorile** nu afișează detalii interne.
-- **Fără secrete în cod:** proiectul nu folosește parole sau chei. Fișierele `.env` și `data/` (scorurile) sunt excluse din git.
+Detaliile sunt în [SECURITY.md](SECURITY.md). Pe scurt:
 
-Dacă serverul rulează în spatele unui proxy (de exemplu Hostinger, Render sau Nginx), setează `TRUST_PROXY=1`, ca limitele pe IP să folosească adresa reală a vizitatorului. Fără proxy, lasă variabila nesetată.
+- **Fără secrete în cod:** cheia GitHub a clasamentului există doar ca secret în Cloudflare.
+- **Scoruri verificate:** serverul sau Worker-ul alege țările, semnează sesiunea, recalculează punctajul și respinge scorurile inventate, repetate sau trimise prea repede.
+- **Protecție la abuz:** limite de cereri pe IP, cache de 20 de secunde pentru clasament și oprirea statisticilor când GitHub se apropie de limita de cereri.
+- **Doar site-ul jocului** poate trimite scoruri, iar cererile trebuie să fie JSON.
+- **Content-Security-Policy** pe site și headere de securitate pe serverul Node.js.
+- **GitHub Actions** cu permisiuni minime și acțiuni fixate pe commit-uri; **Dependabot** și **CodeQL** verifică automat dependențele și codul.
+
+Dacă serverul Node.js rulează în spatele unui proxy (de exemplu Hostinger, Render sau Nginx), setează `TRUST_PROXY=1`, ca limitele pe IP să folosească adresa reală a vizitatorului.
 
 ## API
 

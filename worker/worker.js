@@ -2048,7 +2048,7 @@ var HttpError = class extends Error {
   }
 };
 async function sessionKey(env) {
-  let raw = enc.encode(`country-founder-session:${env.GITHUB_TOKEN}`);
+  let raw = enc.encode(`country-founder-session:${env.SESSION_SECRET || env.GITHUB_TOKEN}`);
   return crypto.subtle.importKey("raw", raw, { name: "HMAC", hash: "SHA-256" }, !1, ["sign", "verify"]);
 }
 async function signSession(env, payload) {
@@ -2075,9 +2075,11 @@ function shuffledCodes(pool, count) {
   }
   return codes.slice(0, count);
 }
-function githubRequest(env, method, query = "", body, file = setting(env, "LEADERBOARD_PATH")) {
-  let repo = setting(env, "GITHUB_REPO"), path = file.split("/").map(encodeURIComponent).join("/");
-  return fetch(`https://api.github.com/repos/${repo}/contents/${path}${query}`, {
+var githubRemaining = 1 / 0, STATS_MIN_REMAINING = 1500, STATS_MAX_PER_MINUTE = 60, statsWrites = [];
+async function githubRequest(env, method, query = "", body, file = setting(env, "LEADERBOARD_PATH")) {
+  let repo = setting(env, "GITHUB_REPO");
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) throw new Error("GITHUB_REPO invalid");
+  let path = file.split("/").map(encodeURIComponent).join("/"), res = await fetch(`https://api.github.com/repos/${repo}/contents/${path}${query}`, {
     method,
     headers: {
       Authorization: `Bearer ${env.GITHUB_TOKEN}`,
@@ -2087,7 +2089,13 @@ function githubRequest(env, method, query = "", body, file = setting(env, "LEADE
       ...body ? { "Content-Type": "application/json" } : {}
     },
     body: body ? JSON.stringify(body) : void 0
-  });
+  }), left = Number.parseInt(res.headers?.get?.("x-ratelimit-remaining"), 10);
+  return Number.isFinite(left) && (githubRemaining = left), res;
+}
+function statsAllowed() {
+  if (githubRemaining < STATS_MIN_REMAINING) return !1;
+  let now = Date.now();
+  return statsWrites = statsWrites.filter((t) => now - t < 6e4), statsWrites.length >= STATS_MAX_PER_MINUTE ? !1 : (statsWrites.push(now), !0);
 }
 var byScore = (a, b) => b.score - a.score || String(a.date).localeCompare(String(b.date));
 function normalize(data) {
@@ -2155,6 +2163,7 @@ async function savedCount(env, region, fallback) {
   }
 }
 async function bumpStats(env, region, field, gameId) {
+  if (!statsAllowed()) return;
   let file = setting(env, "STATS_PATH");
   for (let attempt = 0; attempt < 6; attempt++) {
     let { stats, sha } = await readStats(env);
@@ -2216,7 +2225,7 @@ async function submitScore(env, body, url, ctx) {
     let label = `${REGIONS[region].label}: ${entry.name} \u2013 ${entry.score} puncte`;
     if (await writeBoard(env, board, sha, `Clasament: ${label}`)) {
       let saved = await savedCount(env, region, board[region].length - 1) + 1;
-      return await inBackground(ctx, bumpStats(env, region, "salvate")), {
+      return await clearBoardCache(region), await inBackground(ctx, bumpStats(env, region, "salvate")), {
         status: 201,
         body: { id: row.id, rank, total: Math.max(saved, board[region].length), top: board[region].slice(0, limit).map(publicRow) }
       };
@@ -2225,15 +2234,30 @@ async function submitScore(env, body, url, ctx) {
   }
   throw new HttpError(503, "Prea multe scoruri salvate \xEEn acela\u0219i timp. \xCEncearc\u0103 din nou.");
 }
+var BOARD_CACHE_SECONDS = 20, boardCacheKey = (region, limit) => `https://cache.country-founder/leaderboard?region=${region}&limit=${limit}`, edgeCache = () => typeof caches < "u" && caches.default || null;
 async function leaderboard(env, url) {
   let region = url.searchParams.get("region") ?? "world";
   if (!isRegion(region)) throw new HttpError(400, "Continent necunoscut.");
-  let { board } = await readBoard(env), total = await savedCount(env, region, board[region].length);
-  return { status: 200, body: { top: board[region].slice(0, limitOf(url)).map(publicRow), total } };
+  let limit = limitOf(url), cache = edgeCache(), key = boardCacheKey(region, limit), hit = cache && await cache.match(key);
+  if (hit) return { status: 200, body: await hit.json() };
+  let { board } = await readBoard(env), total = await savedCount(env, region, board[region].length), body = { top: board[region].slice(0, limit).map(publicRow), total };
+  if (cache) {
+    let stored = new Response(JSON.stringify(body), {
+      headers: { "Content-Type": "application/json", "Cache-Control": `max-age=${BOARD_CACHE_SECONDS}` }
+    });
+    await cache.put(key, stored).catch(() => {
+    });
+  }
+  return { status: 200, body };
+}
+async function clearBoardCache(region) {
+  let cache = edgeCache();
+  cache && await Promise.all([TOP_DEFAULT, 20, TOP_MAX].map((n) => cache.delete(boardCacheKey(region, n)).catch(() => {
+  })));
 }
 var limitOf = (url) => Math.min(TOP_MAX, Math.max(1, Number.parseInt(url.searchParams.get("limit"), 10) || TOP_DEFAULT));
 function corsHeaders(env, origin) {
-  let allowed = setting(env, "ALLOWED_ORIGINS").split(",").map((s) => s.trim().replace(/\/$/, "")).filter(Boolean), ok = origin && (allowed.includes(origin) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin));
+  let allowed = setting(env, "ALLOWED_ORIGINS").split(",").map((s) => s.trim().replace(/\/$/, "")).filter(Boolean), ok = !!origin && allowed.includes(origin);
   return {
     ok,
     headers: ok ? {
@@ -2257,6 +2281,8 @@ var json = (status, body, extra = {}) => new Response(JSON.stringify(body), {
     if (!url.pathname.startsWith("/api/")) return json(404, { error: "Rut\u0103 inexistent\u0103." }, cors.headers);
     if (!env.GITHUB_TOKEN) return json(500, { error: "Worker-ul nu are setat secretul GITHUB_TOKEN." }, cors.headers);
     if (request.method === "POST" && !cors.ok) return json(403, { error: "Origine nepermis\u0103." }, cors.headers);
+    if (request.method === "POST" && !(request.headers.get("Content-Type") || "").startsWith("application/json"))
+      return json(415, { error: "Cererea trebuie trimis\u0103 ca JSON." }, cors.headers);
     let ip = request.headers.get("CF-Connecting-IP") || "necunoscut";
     try {
       let out;
