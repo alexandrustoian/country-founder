@@ -1,4 +1,6 @@
-# Country Founder
+# Găsește țara
+
+*(repository: `country-founder`)*
 
 Quiz de geografie cu harta lumii. Pe hartă se văd doar granițele țărilor. Jucătorul alege un **continent** (Europa, Asia, Africa, America de Nord, America de Sud, Oceania sau toată lumea), iar harta se centrează pe el. Apoi primește pe rând **20 de țări** (mai puține pe continentele mici) și trebuie să dea click pe fiecare. Țările găsite se colorează în verde. La final, scorul intră într-un **clasament separat pentru fiecare continent**.
 
