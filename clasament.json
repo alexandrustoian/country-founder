@@ -234,6 +234,14 @@
   "southAmerica": [
     {
       "name": "Alex",
+      "score": 8506,
+      "correct": 10,
+      "total": 10,
+      "date": "2026-12-13T10:40:57.064Z",
+      "id": "b35fc9f1-52b4-4882-8298-e787babacd52"
+    },
+    {
+      "name": "Alex",
       "score": 8393,
       "correct": 10,
       "total": 10,
