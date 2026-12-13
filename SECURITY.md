@@ -14,6 +14,7 @@ Dacă găsești o vulnerabilitate în joc, în server sau în Worker-ul de clasa
 - **Numele din clasament** sunt curățate (fără HTML, fără caractere invizibile) și afișate întotdeauna ca text.
 - **Publicarea automată** (GitHub Actions) are permisiuni minime, iar acțiunile sunt fixate pe commit-uri exacte.
 - **Dependabot** și **CodeQL** verifică automat dependențele și codul.
+- **Ramurile `main` și `clasament`** sunt protejate printr-o regulă GitHub (ruleset): nu pot fi șterse, iar istoricul lor nu poate fi rescris (force push).
 
 ## Recomandări pentru întreținere
 
