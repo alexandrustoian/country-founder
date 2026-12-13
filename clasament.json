@@ -231,7 +231,16 @@
       "id": "91979f18-470c-47ef-8993-ea9829b1267b"
     }
   ],
-  "southAmerica": [],
+  "southAmerica": [
+    {
+      "name": "Alex",
+      "score": 8393,
+      "correct": 10,
+      "total": 10,
+      "date": "2026-12-13T10:39:34.348Z",
+      "id": "9479cf58-65e2-4978-8a53-168988c75560"
+    }
+  ],
   "oceania": [],
   "world": [
     {
