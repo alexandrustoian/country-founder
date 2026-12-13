@@ -8,6 +8,6 @@ main = "src/index.js"
 compatibility_date = "2025-01-01"
 
 [vars]
-GITHUB_REPO = "alexandrustoian/country-founder"
-GITHUB_BRANCH = "clasament"
+GITHUB_REPO = "alexandrustoian/country-founder-clasament"
+GITHUB_BRANCH = "main"
 ALLOWED_ORIGINS = "https://alexandrustoian.github.io"

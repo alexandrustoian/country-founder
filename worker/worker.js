@@ -2018,8 +2018,8 @@ function validateSubmission(body, game, nowMs = Date.now()) {
 
 // worker/src/index.js
 var DEFAULTS = {
-  GITHUB_REPO: "alexandrustoian/country-founder",
-  GITHUB_BRANCH: "clasament",
+  GITHUB_REPO: "alexandrustoian/country-founder-clasament",
+  GITHUB_BRANCH: "main",
   LEADERBOARD_PATH: "clasament.json",
   STATS_PATH: "statistici.json",
   ALLOWED_ORIGINS: "https://alexandrustoian.github.io"

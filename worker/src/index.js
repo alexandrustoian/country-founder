@@ -2,8 +2,8 @@
 //
 // Jocul (GitHub Pages) nu poate scrie singur în GitHub, pentru că ar trebui să
 // conțină o cheie secretă. Worker-ul ține cheia (secretul GITHUB_TOKEN), verifică
-// scorurile și le salvează în fișierul clasament.json din repository, pe ramura
-// `clasament`.
+// scorurile și le salvează în fișierul clasament.json din repository-ul de date
+// country-founder-clasament, separat de codul jocului (cheia are acces doar acolo).
 //
 // Rute (aceleași ca la serverul Node.js din server/):
 //   POST /api/games         { region }                         -> { id, region, codes }
@@ -12,9 +12,10 @@
 //   GET  /api/leaderboard?region=europe&limit=10              -> { top, total }
 //
 // Setări în Cloudflare (Settings -> Variables and Secrets):
-//   GITHUB_TOKEN     (secret, obligatoriu) cheie GitHub cu drept de scriere doar pe acest repository
-//   GITHUB_REPO      (opțional) implicit "alexandrustoian/country-founder"
-//   GITHUB_BRANCH    (opțional) implicit "clasament"
+//   GITHUB_TOKEN     (secret, obligatoriu) cheie GitHub cu drept Contents: Read and write
+//                    DOAR pe repository-ul de date (country-founder-clasament)
+//   GITHUB_REPO      (opțional) implicit "alexandrustoian/country-founder-clasament"
+//   GITHUB_BRANCH    (opțional) implicit "main"
 //   LEADERBOARD_PATH (opțional) implicit "clasament.json"
 //   STATS_PATH       (opțional) implicit "statistici.json" (jocuri începute / terminate / salvate)
 //   ALLOWED_ORIGINS  (opțional) site-urile care pot folosi Worker-ul, separate prin virgulă;
@@ -25,8 +26,8 @@ import { REGIONS, questionsFor } from '../../src/config.js';
 import { POOLS, isRegion, validateSubmission } from '../../src/validation.js';
 
 const DEFAULTS = {
-  GITHUB_REPO: 'alexandrustoian/country-founder',
-  GITHUB_BRANCH: 'clasament',
+  GITHUB_REPO: 'alexandrustoian/country-founder-clasament',
+  GITHUB_BRANCH: 'main',
   LEADERBOARD_PATH: 'clasament.json',
   STATS_PATH: 'statistici.json',
   ALLOWED_ORIGINS: 'https://alexandrustoian.github.io',

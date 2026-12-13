@@ -18,5 +18,5 @@ Dacă găsești o vulnerabilitate în joc, în server sau în Worker-ul de clasa
 
 ## Recomandări pentru întreținere
 
-- Cheia GitHub a Worker-ului trebuie să aibă acces **doar** la repository-ul cu clasamentul și doar dreptul **Contents: Read and write**. Reînnoiește-o înainte să expire.
-- Ideal, clasamentul stă într-un repository separat de cod, ca o cheie compromisă să nu poată modifica jocul (vezi README).
+- Cheia GitHub a Worker-ului are acces **doar** la `country-founder-clasament`, cu dreptul **Contents: Read and write**. Reînnoiește-o înainte să expire și șterge cheile vechi.
+- Clasamentul stă într-un repository de date separat (`country-founder-clasament`), așa că o cheie compromisă nu poate modifica jocul.

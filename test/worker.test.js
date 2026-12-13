@@ -20,7 +20,7 @@ beforeEach(() => {
   writes = 0;
   conflictOnce = false;
   globalThis.fetch = async (url, opts = {}) => {
-    const m = String(url).match(/^https:\/\/api\.github\.com\/repos\/alexandrustoian\/country-founder\/contents\/([^?]+)/);
+    const m = String(url).match(/^https:\/\/api\.github\.com\/repos\/alexandrustoian\/country-founder-clasament\/contents\/([^?]+)/);
     assert.ok(m, `URL neașteptat: ${url}`);
     const name = decodeURIComponent(m[1]);
     assert.equal(opts.headers.Authorization, 'Bearer test-token');
@@ -30,7 +30,7 @@ beforeEach(() => {
       return Response.json({ sha: f.sha, content: Buffer.from(f.text).toString('base64') });
     }
     const body = JSON.parse(opts.body);
-    assert.equal(body.branch, 'clasament');
+    assert.equal(body.branch, 'main');
     if (conflictOnce && name === 'clasament.json') {
       conflictOnce = false;
       return new Response('{}', { status: 409 });

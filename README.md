@@ -74,13 +74,13 @@ Ca să funcționeze, o singură dată: în repository, la **Settings → Pages �
 GitHub Pages găzduiește doar fișiere statice, deci jocul de acolo nu poate salva singur scoruri. Pentru un clasament comun folosim un **Worker Cloudflare**, adică un mic program online, gratuit pentru un joc ca ăsta:
 
 ```
-Jocul (GitHub Pages) → Worker Cloudflare (ține cheia GitHub secretă, verifică scorul) → clasament.json pe GitHub
+Jocul (GitHub Pages) → Worker Cloudflare (ține cheia GitHub secretă, verifică scorul) → country-founder-clasament (clasament.json)
 ```
 
-- Scorurile se salvează în **`clasament.json`**, pe ramura **`clasament`** a acestui repository (câte o listă pe continent). Scrierile pe ramura asta nu republică site-ul.
+- Scorurile se salvează în **`clasament.json`**, în repository-ul de date privat **`country-founder-clasament`**, separat de cod (câte o listă pe continent). Cheia Worker-ului are acces **doar** la acel repository, deci nu poate modifica jocul. Ramura `clasament` din acest repository e doar o arhivă a datelor vechi.
 - Butonul „Clasament” arată **top 10** pe continentul ales, citit din același fișier, și **numărul de jocuri terminate** pe acel continent (jocuri cu scor salvat, din `statistici.json`).
 - Fișierul păstrează cele mai bune **200 de scoruri pe continent**, pentru că API-ul GitHub citește conținutul fișierelor doar până la 1 MB.
-- **Statistici** (doar pentru tine, pe GitHub): fișierul **`statistici.json`**, pe aceeași ramură, numără jocurile **începute**, **terminate** (chiar dacă scorul nu e salvat) și cu scor **salvat**, în total și pe continente. Conține doar numere, fără date personale.
+- **Statistici** (doar pentru tine, pe GitHub): fișierul **`statistici.json`**, în același repository de date, numără jocurile **începute**, **terminate** (chiar dacă scorul nu e salvat) și cu scor **salvat**, în total și pe continente. Conține doar numere, fără date personale.
 - Worker-ul folosește aceeași verificare a scorurilor ca serverul Node.js (`src/validation.js`).
 - Codul e în `worker/src/index.js`, iar `worker/worker.js` e varianta într-un singur fișier, gata de lipit în Cloudflare. O regenerezi cu `npm run build:worker`.
 
@@ -91,7 +91,7 @@ Jocul (GitHub Pages) → Worker Cloudflare (ține cheia GitHub secretă, verific
 2. Completează câmpurile:
    - **Token name:** `country-founder-clasament`;
    - **Expiration:** de exemplu un an;
-   - **Repository access:** **Only select repositories** → `country-founder`;
+   - **Repository access:** **Only select repositories** → `country-founder-clasament` (repository-ul de date, nu cel cu codul);
    - **Permissions → Repository permissions → Contents:** **Read and write**. Restul rămâne „No access”.
 3. Apasă **Generate token** și copiază cheia (începe cu `github_pat_`). Nu o pune nicăieri altundeva decât în Cloudflare, la pasul 2.
 
@@ -114,7 +114,7 @@ Jocul (GitHub Pages) → Worker Cloudflare (ține cheia GitHub secretă, verific
 
 Gata: jocul de pe GitHub Pages salvează scorurile online, iar „Clasament” arată top 10.
 
-Setări opționale ale Worker-ului (ca variabile simple): `GITHUB_REPO`, `GITHUB_BRANCH`, `LEADERBOARD_PATH`, `ALLOWED_ORIGINS`. Valorile implicite sunt cele ale acestui repository și ale site-ului `https://alexandrustoian.github.io`.
+Setări opționale ale Worker-ului (ca variabile simple): `GITHUB_REPO`, `GITHUB_BRANCH`, `LEADERBOARD_PATH`, `STATS_PATH`, `ALLOWED_ORIGINS`, plus secretul `SESSION_SECRET`. Valorile implicite sunt `alexandrustoian/country-founder-clasament`, ramura `main` și site-ul `https://alexandrustoian.github.io`.
 
 ## Structura proiectului
 
