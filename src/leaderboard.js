@@ -25,9 +25,14 @@ async function api(path, options) {
 
 // Cere serverului o sesiune de joc (serverul alege țările).
 // Fără server, întoarce null și jocul alege țările singur (clasament local).
-export async function createGame(region) {
+// Un server mai vechi, care nu știe de modul „Capitală”, nu trimite înapoi `mode`:
+// atunci modul „Capitală” se joacă tot cu clasament local.
+const sameMode = (res, mode) => (res.mode ?? 'countries') === mode;
+
+export async function createGame(region, mode = 'countries') {
   try {
-    return await api('/api/games', { method: 'POST', body: JSON.stringify({ region }) });
+    const session = await api('/api/games', { method: 'POST', body: JSON.stringify({ region, mode }) });
+    return sameMode(session, mode) ? session : null;
   } catch (err) {
     if (!(err instanceof ApiUnavailable)) throw err;
     return null;
@@ -50,19 +55,21 @@ export function reportFinished(gameId) {
   }
 }
 
-export async function fetchLeaderboard(region) {
+export async function fetchLeaderboard(region, mode = 'countries') {
   try {
-    const q = new URLSearchParams({ limit: TOP, region });
-    return { ...(await api(`/api/leaderboard?${q}`)), local: false };
+    const q = new URLSearchParams({ limit: TOP, region, mode });
+    const res = await api(`/api/leaderboard?${q}`);
+    if (!sameMode(res, mode)) throw new ApiUnavailable();
+    return { ...res, local: false };
   } catch (err) {
     if (!(err instanceof ApiUnavailable)) throw err;
-    const rows = readLocal(region);
+    const rows = readLocal(region, mode);
     return { top: localTop(rows), total: rows.length, local: true };
   }
 }
 
-export async function submitScore({ gameId, name, score, answers, region }) {
-  if (!gameId) return submitLocal({ name, score, answers, region }); // joc fără server
+export async function submitScore({ gameId, name, score, answers, region, mode = 'countries' }) {
+  if (!gameId) return submitLocal({ name, score, answers, region, mode }); // joc fără server
   const res = await api('/api/scores', { method: 'POST', body: JSON.stringify({ gameId, name, score, answers }) });
   return { ...res, local: false };
 }
@@ -77,7 +84,8 @@ function readAllLocal() {
     return [];
   }
 }
-const readLocal = (region) => readAllLocal().filter((r) => (r.region ?? 'world') === region);
+const readLocal = (region, mode) =>
+  readAllLocal().filter((r) => (r.region ?? 'world') === region && (r.mode ?? 'countries') === mode);
 
 function writeLocal(rows) {
   try {
@@ -90,7 +98,7 @@ function writeLocal(rows) {
 const sortRows = (rows) => rows.sort((a, b) => b.score - a.score || a.date.localeCompare(b.date));
 const localTop = (rows) => sortRows(rows).slice(0, TOP);
 
-function submitLocal({ name, score, answers, region }) {
+function submitLocal({ name, score, answers, region, mode }) {
   const entry = {
     id: `local-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
     name,
@@ -98,9 +106,10 @@ function submitLocal({ name, score, answers, region }) {
     correct: answers.filter((a) => a.found).length,
     total: answers.length,
     region,
+    mode,
     date: new Date().toISOString(),
   };
   writeLocal(sortRows([...readAllLocal(), entry]));
-  const rows = sortRows([...readLocal(region)]);
+  const rows = sortRows([...readLocal(region, mode)]);
   return { id: entry.id, rank: rows.findIndex((r) => r.id === entry.id) + 1, total: rows.length, top: rows.slice(0, TOP), local: true };
 }

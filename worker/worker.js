@@ -1,10 +1,193 @@
 // Fișier generat din worker/src/index.js cu: npm run build:worker. Acesta e codul de lipit în Cloudflare.
 
+// src/capitals.js
+var CAPITALS = {
+  AE: "Abu Dhabi",
+  AF: "Kabul",
+  AG: "Saint John's",
+  AL: "Tirana",
+  AM: "Erevan",
+  AO: "Luanda",
+  AR: "Buenos Aires",
+  AT: "Viena",
+  AU: "Canberra",
+  AZ: "Baku",
+  BA: "Sarajevo",
+  BB: "Bridgetown",
+  BD: "Dhaka",
+  BE: "Bruxelles",
+  BF: "Ouagadougou",
+  BG: "Sofia",
+  BH: "Manama",
+  BI: "Gitega",
+  BJ: "Porto-Novo",
+  BN: "Bandar Seri Begawan",
+  BO: "La Paz",
+  BS: "Nassau",
+  BT: "Thimphu",
+  BW: "Gaborone",
+  BY: "Minsk",
+  BZ: "Belmopan",
+  CA: "Ottawa",
+  CD: "Kinshasa",
+  CF: "Bangui",
+  CG: "Brazzaville",
+  CH: "Berna",
+  CI: "Yamoussoukro",
+  CL: "Santiago",
+  CM: "Yaound\xE9",
+  CN: "Beijing",
+  CO: "Bogot\xE1",
+  CR: "San Jos\xE9",
+  CU: "Havana",
+  CV: "Praia",
+  CY: "Nicosia",
+  CZ: "Praga",
+  DE: "Berlin",
+  DK: "Copenhaga",
+  DM: "Roseau",
+  DO: "Santo Domingo",
+  EC: "Quito",
+  EE: "Tallinn",
+  EG: "Cairo",
+  ER: "Asmara",
+  ES: "Madrid",
+  ET: "Addis Abeba",
+  FI: "Helsinki",
+  FJ: "Suva",
+  FM: "Palikir",
+  FR: "Paris",
+  GA: "Libreville",
+  GB: "Londra",
+  GD: "Saint George's",
+  GE: "Tbilisi",
+  GH: "Accra",
+  GM: "Banjul",
+  GN: "Conakry",
+  GQ: "Malabo",
+  GR: "Atena",
+  GY: "Georgetown",
+  HN: "Tegucigalpa",
+  HR: "Zagreb",
+  HT: "Port-au-Prince",
+  HU: "Budapesta",
+  ID: "Jakarta",
+  IE: "Dublin",
+  IL: "Ierusalim",
+  IN: "New Delhi",
+  IQ: "Bagdad",
+  IR: "Teheran",
+  IS: "Reykjav\xEDk",
+  IT: "Roma",
+  JM: "Kingston",
+  JO: "Amman",
+  JP: "Tokyo",
+  KE: "Nairobi",
+  KG: "Bi\u0219kek",
+  KH: "Phnom Penh",
+  KI: "Tarawa",
+  KM: "Moroni",
+  KN: "Basseterre",
+  KP: "Phenian",
+  KR: "Seul",
+  KZ: "Astana",
+  LA: "Vientiane",
+  LB: "Beirut",
+  LC: "Castries",
+  LI: "Vaduz",
+  LK: "Colombo",
+  LR: "Monrovia",
+  LS: "Maseru",
+  LT: "Vilnius",
+  LV: "Riga",
+  LY: "Tripoli",
+  MA: "Rabat",
+  MD: "Chi\u0219in\u0103u",
+  ME: "Podgori\u021Ba",
+  MG: "Antananarivo",
+  MH: "Majuro",
+  MK: "Skopje",
+  ML: "Bamako",
+  MM: "Naypyidaw",
+  MN: "Ulan Bator",
+  MR: "Nouakchott",
+  MT: "Valletta",
+  MU: "Port Louis",
+  MV: "Mal\xE9",
+  MW: "Lilongwe",
+  MY: "Kuala Lumpur",
+  MZ: "Maputo",
+  NA: "Windhoek",
+  NE: "Niamey",
+  NG: "Abuja",
+  NI: "Managua",
+  NL: "Amsterdam",
+  NO: "Oslo",
+  NP: "Kathmandu",
+  NR: "Yaren",
+  NZ: "Wellington",
+  OM: "Muscat",
+  PE: "Lima",
+  PG: "Port Moresby",
+  PH: "Manila",
+  PK: "Islamabad",
+  PL: "Var\u0219ovia",
+  PT: "Lisabona",
+  PW: "Ngerulmud",
+  PY: "Asunci\xF3n",
+  QA: "Doha",
+  RO: "Bucure\u0219ti",
+  RS: "Belgrad",
+  RU: "Moscova",
+  RW: "Kigali",
+  SA: "Riad",
+  SB: "Honiara",
+  SC: "Victoria",
+  SD: "Khartoum",
+  SE: "Stockholm",
+  SI: "Ljubljana",
+  SK: "Bratislava",
+  SL: "Freetown",
+  SN: "Dakar",
+  SO: "Mogadiscio",
+  SR: "Paramaribo",
+  SS: "Juba",
+  SY: "Damasc",
+  SZ: "Mbabane",
+  TD: "N'Djamena",
+  TG: "Lom\xE9",
+  TH: "Bangkok",
+  TJ: "Du\u0219anbe",
+  TL: "Dili",
+  TM: "A\u0219gabat",
+  TO: "Nuku'alofa",
+  TR: "Ankara",
+  TT: "Port of Spain",
+  TW: "Taipei",
+  TZ: "Dodoma",
+  UA: "Kiev",
+  UG: "Kampala",
+  US: "Washington",
+  UY: "Montevideo",
+  UZ: "Ta\u0219kent",
+  VC: "Kingstown",
+  VE: "Caracas",
+  VN: "Hanoi",
+  VU: "Port Vila",
+  WS: "Apia",
+  XK: "Pri\u0219tina",
+  YE: "Sanaa",
+  ZA: "Pretoria",
+  ZM: "Lusaka",
+  ZW: "Harare"
+};
+
 // src/config.js
+var QUESTIONS_PER_GAME = 20, MAX_WRONG = 3, MAX_POINTS = 1e3, MIN_POINTS = 100, SLOW_SECONDS = 15;
 function pointsFor(seconds, wrong = 0) {
-  if (wrong >= 3) return 0;
-  let t = Number.isFinite(seconds) ? Math.max(0, seconds) : 15, byTime = 100 + 900 * Math.max(0, 1 - t / 15);
-  return Math.round(byTime * (1 - wrong / 3));
+  if (wrong >= MAX_WRONG) return 0;
+  let t = Number.isFinite(seconds) ? Math.max(0, seconds) : SLOW_SECONDS, byTime = MIN_POINTS + (MAX_POINTS - MIN_POINTS) * Math.max(0, 1 - t / SLOW_SECONDS);
+  return Math.round(byTime * (1 - wrong / MAX_WRONG));
 }
 var NAME_MAX_LENGTH = 20, REGIONS = {
   europe: { label: "Europa", center: [15, 52], bbox: [-24, 34, 45, 71] },
@@ -15,9 +198,20 @@ var NAME_MAX_LENGTH = 20, REGIONS = {
   oceania: { label: "Oceania", center: [160, -14], questions: 5 },
   world: { label: "Toat\u0103 lumea" }
 };
-var poolFor = (countries, regionId) => countries.filter(
-  (c) => regionId === "world" ? !c.tinyOnWorld : c.region === regionId && !c.tinyOnContinent
-), questionsFor = (regionId, poolSize) => Math.min(REGIONS[regionId]?.questions ?? 20, poolSize);
+var MODES = {
+  countries: { label: "Numele \u021B\u0103rii" },
+  capitals: { label: "Capital\u0103" }
+}, DEFAULT_MODE = "countries", isMode = (m) => typeof m == "string" && Object.hasOwn(MODES, m);
+var boardKey = (mode, region) => mode === "capitals" ? `capitale:${region}` : region, BOARDS = Object.fromEntries(
+  Object.keys(MODES).flatMap(
+    (mode) => Object.entries(REGIONS).map(([region, r]) => [
+      boardKey(mode, region),
+      { mode, region, label: mode === "capitals" ? `${r.label} \xB7 capitale` : r.label }
+    ])
+  )
+), poolFor = (countries, regionId, mode = DEFAULT_MODE) => countries.filter(
+  (c) => (regionId === "world" ? !c.tinyOnWorld : c.region === regionId && !c.tinyOnContinent) && (mode !== "capitals" || !!CAPITALS[c.code])
+), questionsFor = (regionId, poolSize) => Math.min(REGIONS[regionId]?.questions ?? QUESTIONS_PER_GAME, poolSize);
 
 // src/data/countries.json
 var countries_default = [
@@ -2145,7 +2339,9 @@ function isInappropriateName(name) {
 }
 
 // src/validation.js
-var POOLS = Object.fromEntries(Object.keys(REGIONS).map((r) => [r, poolFor(countries_default, r)])), isRegion = (r) => typeof r == "string" && Object.hasOwn(REGIONS, r), MIN_SECONDS_PER_QUESTION = 0.5, MIN_ANSWER_SECONDS = 0.25, MAX_ANSWER_SECONDS = 3600, CLOCK_TOLERANCE = 0.9, fail = (error, status = 400) => ({ ok: !1, error, status }), INVISIBLE = /[\u0000-\u001f\u007f-\u009f­​-‏‪-‮⁠-⁩﻿]/g;
+var POOLS = Object.fromEntries(Object.keys(REGIONS).map((r) => [r, poolFor(countries_default, r)])), POOLS_BY_MODE = Object.fromEntries(
+  Object.keys(MODES).map((m) => [m, Object.fromEntries(Object.keys(REGIONS).map((r) => [r, poolFor(countries_default, r, m)]))])
+), poolOf = (region, mode = "countries") => POOLS_BY_MODE[mode]?.[region] ?? POOLS[region], isRegion = (r) => typeof r == "string" && Object.hasOwn(REGIONS, r), MIN_SECONDS_PER_QUESTION = 0.5, MIN_ANSWER_SECONDS = 0.25, MAX_ANSWER_SECONDS = 3600, CLOCK_TOLERANCE = 0.9, fail = (error, status = 400) => ({ ok: !1, error, status }), INVISIBLE = /[\u0000-\u001f\u007f-\u009f­​-‏‪-‮⁠-⁩﻿]/g;
 function cleanName(raw) {
   return typeof raw != "string" ? "" : raw.normalize("NFC").replace(INVISIBLE, "").replace(/\s+/g, " ").trim();
 }
@@ -2164,9 +2360,9 @@ function validateSubmission(body, game, nowMs = Date.now()) {
   let total = 0, correct = 0, declaredSeconds = 0;
   for (let i = 0; i < answers.length; i++) {
     let a = answers[i];
-    if (!a || typeof a != "object" || a.code !== game.codes[i] || typeof a.found != "boolean" || !Number.isInteger(a.wrong) || a.wrong < 0 || a.wrong > 3) return fail("R\u0103spuns invalid.");
+    if (!a || typeof a != "object" || a.code !== game.codes[i] || typeof a.found != "boolean" || !Number.isInteger(a.wrong) || a.wrong < 0 || a.wrong > MAX_WRONG) return fail("R\u0103spuns invalid.");
     if (!a.found) continue;
-    if (a.wrong >= 3) return fail("R\u0103spuns invalid.");
+    if (a.wrong >= MAX_WRONG) return fail("R\u0103spuns invalid.");
     let t = a.seconds;
     if (typeof t != "number" || !Number.isFinite(t) || t < MIN_ANSWER_SECONDS || t > MAX_ANSWER_SECONDS)
       return fail("R\u0103spuns invalid.");
@@ -2174,7 +2370,10 @@ function validateSubmission(body, game, nowMs = Date.now()) {
   }
   if (total !== score) return fail("Scorul nu corespunde r\u0103spunsurilor.");
   let realSeconds = (nowMs - game.startedAt) / 1e3;
-  return realSeconds < answers.length * MIN_SECONDS_PER_QUESTION ? fail("Jocul a fost terminat prea repede.") : declaredSeconds * CLOCK_TOLERANCE > realSeconds ? fail("Timpii r\u0103spunsurilor nu corespund sesiunii.") : { ok: !0, entry: { name: n.name, score, correct, total: answers.length, region: game.region } };
+  if (realSeconds < answers.length * MIN_SECONDS_PER_QUESTION) return fail("Jocul a fost terminat prea repede.");
+  if (declaredSeconds * CLOCK_TOLERANCE > realSeconds) return fail("Timpii r\u0103spunsurilor nu corespund sesiunii.");
+  let board = boardKey(game.mode, game.region);
+  return { ok: !0, entry: { name: n.name, score, correct, total: answers.length, region: game.region, board } };
 }
 
 // worker/src/index.js
@@ -2222,7 +2421,7 @@ async function verifySession(env, token, now = Date.now()) {
     let [b, s] = token.split("."), body = b64urlDecode(b);
     if (!await crypto.subtle.verify("HMAC", await sessionKey(env), b64urlDecode(s), body)) return null;
     let p = JSON.parse(dec.decode(body));
-    return !isRegion(p.r) || !Array.isArray(p.c) || !Number.isFinite(p.t) || now - p.t > SESSION_TTL_MS || p.t > now + 6e4 ? null : { id: p.id, region: p.r, codes: p.c, startedAt: p.t };
+    return !isRegion(p.r) || !Array.isArray(p.c) || !Number.isFinite(p.t) || p.m !== void 0 && !isMode(p.m) || now - p.t > SESSION_TTL_MS || p.t > now + 6e4 ? null : { id: p.id, region: p.r, mode: p.m ?? DEFAULT_MODE, codes: p.c, startedAt: p.t };
   } catch {
     return null;
   }
@@ -2261,7 +2460,7 @@ function statsAllowed() {
 var byScore = (a, b) => b.score - a.score || String(a.date).localeCompare(String(b.date));
 function normalize(data) {
   let board = {};
-  for (let r of Object.keys(REGIONS)) {
+  for (let r of Object.keys(BOARDS)) {
     let rows = Array.isArray(data?.[r]) ? data[r] : [];
     board[r] = rows.filter((x) => x && typeof x.name == "string" && Number.isFinite(x.score)).sort(byScore);
   }
@@ -2294,7 +2493,7 @@ async function writeBoard(env, board, sha, message) {
 var publicRow = ({ id, name, score, correct, total, date }) => ({ id, name, score, correct, total, date }), STAT_FIELDS = ["\xEEncepute", "terminate", "salvate"], RECENT_FINISHED = 500;
 function normalizeStats(data) {
   let zero = () => Object.fromEntries(STAT_FIELDS.map((f) => [f, 0])), fix = (o) => Object.fromEntries(STAT_FIELDS.map((f) => [f, Number.isInteger(o?.[f]) ? o[f] : 0])), byRegion = {};
-  for (let r of Object.values(REGIONS)) byRegion[r.label] = fix(data?.["pe continente"]?.[r.label] ?? zero());
+  for (let r of Object.values(BOARDS)) byRegion[r.label] = fix(data?.["pe continente"]?.[r.label] ?? zero());
   let recent = data?.["_intern (nu modifica)"]?.terminate;
   return {
     actualizat: data?.actualizat ?? null,
@@ -2315,15 +2514,15 @@ async function readStats(env) {
   }
   return { stats: normalizeStats(data), sha: f.sha };
 }
-async function savedCount(env, region, fallback) {
+async function savedCount(env, key, fallback) {
   try {
     let { stats } = await readStats(env);
-    return Math.max(stats["pe continente"][REGIONS[region].label].salvate, fallback);
+    return Math.max(stats["pe continente"][BOARDS[key].label].salvate, fallback);
   } catch {
     return fallback;
   }
 }
-async function bumpStats(env, region, field, gameId) {
+async function bumpStats(env, key, field, gameId) {
   if (!statsAllowed()) return;
   let file = setting(env, "STATS_PATH");
   for (let attempt = 0; attempt < 6; attempt++) {
@@ -2333,7 +2532,7 @@ async function bumpStats(env, region, field, gameId) {
       if (seen.includes(gameId)) return;
       seen.push(gameId), seen.length > RECENT_FINISHED && seen.splice(0, seen.length - RECENT_FINISHED);
     }
-    let label = REGIONS[region].label;
+    let label = BOARDS[key].label;
     stats.total[field]++, stats["pe continente"][label][field]++, stats.actualizat = (/* @__PURE__ */ new Date()).toISOString();
     let put = await githubRequest(
       env,
@@ -2365,55 +2564,60 @@ function rateLimited(ip, bucket, max) {
 }
 async function createGame(env, body, ctx) {
   if (!isRegion(body?.region)) throw new HttpError(400, "Continent necunoscut.");
-  let pool = POOLS[body.region], codes = shuffledCodes(pool, questionsFor(body.region, pool.length)), id = await signSession(env, { id: crypto.randomUUID(), r: body.region, c: codes, t: Date.now() });
-  return await inBackground(ctx, bumpStats(env, body.region, "\xEEncepute")), { status: 201, body: { id, region: body.region, codes } };
+  let mode = body.mode ?? DEFAULT_MODE;
+  if (!isMode(mode)) throw new HttpError(400, "Mod de joc necunoscut.");
+  let pool = poolOf(body.region, mode), codes = shuffledCodes(pool, questionsFor(body.region, pool.length)), payload = { id: crypto.randomUUID(), r: body.region, c: codes, t: Date.now() };
+  mode !== DEFAULT_MODE && (payload.m = mode);
+  let id = await signSession(env, payload);
+  return await inBackground(ctx, bumpStats(env, boardKey(mode, body.region), "\xEEncepute")), { status: 201, body: { id, region: body.region, mode, codes } };
 }
 async function finishGame(env, body, ctx) {
   let game = await verifySession(env, body?.gameId);
   if (!game) throw new HttpError(410, "Sesiune necunoscut\u0103 sau expirat\u0103.");
-  return await inBackground(ctx, bumpStats(env, game.region, "terminate", game.id)), { status: 202, body: { ok: !0 } };
+  return await inBackground(ctx, bumpStats(env, boardKey(game.mode, game.region), "terminate", game.id)), { status: 202, body: { ok: !0 } };
 }
 async function submitScore(env, body, url, ctx) {
   let game = await verifySession(env, body?.gameId), result = validateSubmission(body, game);
   if (!result.ok) throw new HttpError(result.status, result.error);
-  let { region, ...entry } = result.entry, limit = limitOf(url);
+  let { region: _region, board: key, ...entry } = result.entry, limit = limitOf(url);
   for (let attempt = 0; attempt < 5; attempt++) {
     let { board, sha } = await readBoard(env);
     if (Object.values(board).some((rows2) => rows2.some((r) => r.id === game.id)))
       throw new HttpError(410, "Scorul acestui joc a fost deja salvat.");
-    let row = { ...entry, date: (/* @__PURE__ */ new Date()).toISOString(), id: game.id }, rows = [...board[region], row].sort(byScore), rank = rows.indexOf(row) + 1;
-    board[region] = rows.slice(0, MAX_PER_REGION);
-    let label = `${REGIONS[region].label}: ${entry.name} \u2013 ${entry.score} puncte`;
+    let row = { ...entry, date: (/* @__PURE__ */ new Date()).toISOString(), id: game.id }, rows = [...board[key], row].sort(byScore), rank = rows.indexOf(row) + 1;
+    board[key] = rows.slice(0, MAX_PER_REGION);
+    let label = `${BOARDS[key].label}: ${entry.name} \u2013 ${entry.score} puncte`;
     if (await writeBoard(env, board, sha, `Clasament: ${label}`)) {
-      let saved = await savedCount(env, region, board[region].length - 1) + 1;
-      return await clearBoardCache(region), await inBackground(ctx, bumpStats(env, region, "salvate")), {
+      let saved = await savedCount(env, key, board[key].length - 1) + 1;
+      return await clearBoardCache(key), await inBackground(ctx, bumpStats(env, key, "salvate")), {
         status: 201,
-        body: { id: row.id, rank, total: Math.max(saved, board[region].length), top: board[region].slice(0, limit).map(publicRow) }
+        body: { id: row.id, rank, total: Math.max(saved, board[key].length), top: board[key].slice(0, limit).map(publicRow) }
       };
     }
     await new Promise((r) => setTimeout(r, 150 + Math.random() * 350));
   }
   throw new HttpError(503, "Prea multe scoruri salvate \xEEn acela\u0219i timp. \xCEncearc\u0103 din nou.");
 }
-var BOARD_CACHE_SECONDS = 20, boardCacheKey = (region, limit) => `https://cache.country-founder/leaderboard?region=${region}&limit=${limit}`, edgeCache = () => typeof caches < "u" && caches.default || null;
+var BOARD_CACHE_SECONDS = 20, boardCacheKey = (key, limit) => `https://cache.country-founder/leaderboard?region=${encodeURIComponent(key)}&limit=${limit}`, edgeCache = () => typeof caches < "u" && caches.default || null;
 async function leaderboard(env, url) {
-  let region = url.searchParams.get("region") ?? "world";
+  let region = url.searchParams.get("region") ?? "world", mode = url.searchParams.get("mode") ?? DEFAULT_MODE;
   if (!isRegion(region)) throw new HttpError(400, "Continent necunoscut.");
-  let limit = limitOf(url), cache = edgeCache(), key = boardCacheKey(region, limit), hit = cache && await cache.match(key);
+  if (!isMode(mode)) throw new HttpError(400, "Mod de joc necunoscut.");
+  let board = boardKey(mode, region), limit = limitOf(url), cache = edgeCache(), cacheKey = boardCacheKey(board, limit), hit = cache && await cache.match(cacheKey);
   if (hit) return { status: 200, body: await hit.json() };
-  let { board } = await readBoard(env), total = await savedCount(env, region, board[region].length), body = { top: board[region].slice(0, limit).map(publicRow), total };
+  let { board: all } = await readBoard(env), total = await savedCount(env, board, all[board].length), body = { top: all[board].slice(0, limit).map(publicRow), total, mode };
   if (cache) {
     let stored = new Response(JSON.stringify(body), {
       headers: { "Content-Type": "application/json", "Cache-Control": `max-age=${BOARD_CACHE_SECONDS}` }
     });
-    await cache.put(key, stored).catch(() => {
+    await cache.put(cacheKey, stored).catch(() => {
     });
   }
   return { status: 200, body };
 }
-async function clearBoardCache(region) {
+async function clearBoardCache(key) {
   let cache = edgeCache();
-  cache && await Promise.all([TOP_DEFAULT, 20, TOP_MAX].map((n) => cache.delete(boardCacheKey(region, n)).catch(() => {
+  cache && await Promise.all([TOP_DEFAULT, 20, TOP_MAX].map((n) => cache.delete(boardCacheKey(key, n)).catch(() => {
   })));
 }
 var limitOf = (url) => Math.min(TOP_MAX, Math.max(1, Number.parseInt(url.searchParams.get("limit"), 10) || TOP_DEFAULT));

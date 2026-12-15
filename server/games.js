@@ -7,7 +7,7 @@ const TTL_MS = 2 * 60 * 60 * 1000; // o sesiune expiră după 2 ore
 const MAX_GAMES = 20_000; // limită de memorie: sesiunile cele mai vechi se șterg primele
 
 export function createGameStore({ now = () => Date.now() } = {}) {
-  const games = new Map(); // id -> { region, codes, startedAt }
+  const games = new Map(); // id -> { region, mode, codes, startedAt }
 
   function prune() {
     const t = now();
@@ -19,13 +19,13 @@ export function createGameStore({ now = () => Date.now() } = {}) {
 
   return {
     // Alege la întâmplare `count` țări din `pool` (amestecare Fisher–Yates cu numere aleatoare criptografice)
-    create(region, pool, count) {
+    create(region, pool, count, mode = 'countries') {
       const codes = pool.map((c) => c.code);
       for (let i = codes.length - 1; i > 0; i--) {
         const j = randomInt(i + 1);
         [codes[i], codes[j]] = [codes[j], codes[i]];
       }
-      const game = { id: randomUUID(), region, codes: codes.slice(0, count), startedAt: now() };
+      const game = { id: randomUUID(), region, mode, codes: codes.slice(0, count), startedAt: now() };
       games.set(game.id, game);
       if (games.size > MAX_GAMES) prune();
       return game;

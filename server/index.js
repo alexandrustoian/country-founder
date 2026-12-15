@@ -12,8 +12,8 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { createScoreStore } from './store.js';
 import { createGameStore } from './games.js';
-import { validateSubmission, isRegion, POOLS } from './validate.js';
-import { questionsFor, REGIONS } from '../src/config.js';
+import { validateSubmission, isRegion, isMode, poolOf } from './validate.js';
+import { questionsFor, BOARDS, boardKey, DEFAULT_MODE } from '../src/config.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = Number(process.env.PORT) || 3000;
@@ -23,7 +23,7 @@ const TOP_MAX = 100;
 
 const store = await createScoreStore(
   process.env.SCORES_FILE || path.join(ROOT, 'data', 'clasament.json'),
-  Object.keys(REGIONS),
+  Object.keys(BOARDS),
 );
 const games = createGameStore();
 const app = express();
@@ -76,17 +76,21 @@ const limitOf = (req) => Math.min(TOP_MAX, Math.max(1, Number.parseInt(req.query
 
 app.get('/api/leaderboard', rateLimit(120), async (req, res) => {
   const region = req.query.region ?? 'world';
+  const mode = req.query.mode ?? DEFAULT_MODE;
   if (!isRegion(region)) return res.status(400).json({ error: 'Continent necunoscut.' });
-  res.json(await store.top(limitOf(req), region)); // citit din fișierul de clasament
+  if (!isMode(mode)) return res.status(400).json({ error: 'Mod de joc necunoscut.' });
+  res.json({ ...(await store.top(limitOf(req), boardKey(mode, region))), mode }); // citit din fișierul de clasament
 });
 
 // Începe o sesiune: serverul alege țările
 app.post('/api/games', rateLimit(30), (req, res) => {
   const region = req.body?.region;
+  const mode = req.body?.mode ?? DEFAULT_MODE;
   if (!isRegion(region)) return res.status(400).json({ error: 'Continent necunoscut.' });
-  const pool = POOLS[region];
-  const game = games.create(region, pool, questionsFor(region, pool.length));
-  res.status(201).json({ id: game.id, region, codes: game.codes });
+  if (!isMode(mode)) return res.status(400).json({ error: 'Mod de joc necunoscut.' });
+  const pool = poolOf(region, mode);
+  const game = games.create(region, pool, questionsFor(region, pool.length), mode);
+  res.status(201).json({ id: game.id, region, mode, codes: game.codes });
 });
 
 // Jocul anunță finalul (statisticile există doar în Worker-ul Cloudflare)

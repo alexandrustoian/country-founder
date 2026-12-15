@@ -4,11 +4,17 @@
 // e recalculat cu aceeași formulă ca în joc (timp și greșeli). Timpii
 // declarați nu pot însuma mai mult decât a durat de fapt sesiunea pe server.
 import COUNTRIES from './data/countries.json' with { type: 'json' };
-import { MAX_WRONG, pointsFor, NAME_MAX_LENGTH, REGIONS, poolFor } from './config.js';
+import { MAX_WRONG, pointsFor, NAME_MAX_LENGTH, REGIONS, MODES, poolFor, boardKey } from './config.js';
 import { isInappropriateName } from './moderation.js';
 
 export const POOLS = Object.fromEntries(Object.keys(REGIONS).map((r) => [r, poolFor(COUNTRIES, r)]));
+const POOLS_BY_MODE = Object.fromEntries(
+  Object.keys(MODES).map((m) => [m, Object.fromEntries(Object.keys(REGIONS).map((r) => [r, poolFor(COUNTRIES, r, m)]))]),
+);
+// Țările din care se aleg întrebările unui joc (pentru un continent și un mod de joc)
+export const poolOf = (region, mode = 'countries') => POOLS_BY_MODE[mode]?.[region] ?? POOLS[region];
 export const isRegion = (r) => typeof r === 'string' && Object.hasOwn(REGIONS, r);
+export { isMode } from './config.js';
 
 // Un joc nu poate fi terminat mai repede de atât pe țară (animația dintre întrebări
 // durează deja aproape o jumătate de secundă). Oprește trimiterile automate în masă.
@@ -38,7 +44,7 @@ export function validateName(raw) {
 
 /**
  * @param body  ce a trimis jocul: { gameId, name, score, answers: [{ code, found, wrong, seconds }] }
- * @param game  sesiunea de pe server ({ region, codes, startedAt }) sau null
+ * @param game  sesiunea de pe server ({ region, mode, codes, startedAt }) sau null
  * @param nowMs momentul primirii scorului
  */
 export function validateSubmission(body, game, nowMs = Date.now()) {
@@ -75,5 +81,6 @@ export function validateSubmission(body, game, nowMs = Date.now()) {
   if (realSeconds < answers.length * MIN_SECONDS_PER_QUESTION) return fail('Jocul a fost terminat prea repede.');
   if (declaredSeconds * CLOCK_TOLERANCE > realSeconds) return fail('Timpii răspunsurilor nu corespund sesiunii.');
 
-  return { ok: true, entry: { name: n.name, score, correct, total: answers.length, region: game.region } };
+  const board = boardKey(game.mode, game.region); // clasamentul în care intră scorul
+  return { ok: true, entry: { name: n.name, score, correct, total: answers.length, region: game.region, board } };
 }

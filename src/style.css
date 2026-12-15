@@ -247,6 +247,20 @@ h1 { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -0.025em; lin
 .popup-item[aria-selected='true'] .popup-check { visibility: visible; }
 .popup-item[aria-selected='true'] span { font-weight: 600; }
 
+/* Modul de joc: control segmentat cu două opțiuni (ca în iOS) */
+.mode-caption { margin: 0 0 6px 4px; }
+.mode-picker {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin: 0 0 12px; padding: 2px;
+  border-radius: 10px; background: var(--fill);
+}
+.mode-picker button {
+  min-height: 34px; border: 0; border-radius: 8px; background: transparent; color: var(--label);
+  font-size: 15px; font-weight: 500; cursor: pointer; transition: background 0.15s, box-shadow 0.15s;
+}
+.mode-picker button[aria-pressed='true'] {
+  background: light-dark(#ffffff, #636366); font-weight: 600; box-shadow: 0 1px 3px rgb(0 0 0 / 0.14), 0 0 0 0.5px rgb(0 0 0 / 0.04);
+}
+
 /* Butoanele mici de continent din clasament */
 .region-btn {
   display: flex; align-items: center; border: 0; background: var(--bg-3); cursor: pointer; color: var(--label);

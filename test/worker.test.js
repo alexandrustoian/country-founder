@@ -55,8 +55,8 @@ const call = (method, path, body, origin = ORIGIN) =>
     env,
   );
 
-async function playAndSubmit(region, name, { wait = true } = {}) {
-  const g = await (await call('POST', '/api/games', { region })).json();
+async function playAndSubmit(region, name, { wait = true, mode } = {}) {
+  const g = await (await call('POST', '/api/games', { region, ...(mode ? { mode } : {}) })).json();
   const answers = g.codes.map((code, i) => ({ code, found: i % 3 !== 0, wrong: i % 4 === 0 ? 1 : 0, seconds: 1.5 + i * 0.37 }));
   const score = answers.reduce(
     (s, a) => s + (a.found ? pointsFor(a.seconds, a.wrong) : 0),
@@ -65,7 +65,8 @@ async function playAndSubmit(region, name, { wait = true } = {}) {
   if (wait) {
     // simulăm trecerea timpului: sesiunea a început acum 2 minute
     const p = await _internal.verifySession(env, g.id);
-    g.id = await _internal.signSession(env, { id: p.id, r: p.region, c: p.codes, t: Date.now() - 120_000 });
+    const m = p.mode === 'capitals' ? { m: 'capitals' } : {};
+    g.id = await _internal.signSession(env, { id: p.id, r: p.region, c: p.codes, t: Date.now() - 120_000, ...m });
   }
   return { res: await call('POST', '/api/scores', { gameId: g.id, name, score, answers }), g, score, answers };
 }
@@ -77,6 +78,25 @@ test('pornește o sesiune cu țări din continent', async () => {
   const g = await res.json();
   assert.equal(g.codes.length, 10);
   for (const c of g.codes) assert.equal(BY_CODE.get(c).region, 'southAmerica');
+});
+
+test('modul „Capitală”: doar țări cu capitală, clasament separat', async () => {
+  const { CAPITALS } = await import('../src/capitals.js');
+  const { res, g, score } = await playAndSubmit('europe', 'Maria', { mode: 'capitals' });
+  assert.equal(g.mode, 'capitals');
+  for (const c of g.codes) assert.ok(CAPITALS[c], c);
+  assert.equal(res.status, 201);
+  const saved = JSON.parse(file.text);
+  assert.equal(saved['capitale:europe'][0].score, score);
+  assert.deepEqual(saved.europe, []);
+  const caps = await (await call('GET', '/api/leaderboard?region=europe&mode=capitals')).json();
+  assert.equal(caps.mode, 'capitals');
+  assert.equal(caps.top[0].name, 'Maria');
+  const plain = await (await call('GET', '/api/leaderboard?region=europe')).json();
+  assert.equal(plain.top.length, 0);
+  assert.equal(stats()['pe continente']['Europa · capitale'].salvate, 1);
+  const bad = await call('POST', '/api/games', { region: 'europe', mode: 'orase' });
+  assert.equal(bad.status, 400);
 });
 
 test('salvează scorul în fișierul de pe GitHub și întoarce top 10', async () => {

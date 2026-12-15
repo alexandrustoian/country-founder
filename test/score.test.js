@@ -155,3 +155,20 @@ test('numele: fără HTML și fără caractere invizibile', () => {
   assert.equal(validateName('a'.repeat(21)).ok, false);
   assert.equal(validateName('Ștefan Ionescu').ok, true);
 });
+
+test('modul „Capitală”: fără țări cu capitala la fel ca numele, destule țări pe continent', async () => {
+  const { poolOf } = await import('../src/validation.js');
+  const { CAPITALS } = await import('../src/capitals.js');
+  const { REGIONS, questionsFor, boardKey } = await import('../src/config.js');
+  for (const code of ['DZ', 'AD', 'BR', 'DJ', 'SV', 'GT', 'GW', 'KW', 'LU', 'MX', 'MC', 'PA', 'SM', 'ST', 'SG', 'TN', 'VA']) {
+    assert.equal(CAPITALS[code], undefined, code);
+  }
+  for (const r of Object.keys(REGIONS)) {
+    const pool = poolOf(r, 'capitals');
+    assert.ok(pool.length >= 5, r);
+    assert.ok(pool.every((c) => CAPITALS[c.code]), r);
+    assert.ok(questionsFor(r, pool.length) <= pool.length);
+  }
+  assert.equal(boardKey('countries', 'asia'), 'asia');
+  assert.equal(boardKey('capitals', 'asia'), 'capitale:asia');
+});

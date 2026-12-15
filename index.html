@@ -81,6 +81,10 @@
           <h1 class="title-left">Găsește țara</h1>
           <p class="subtitle left">Recunoaște țările de pe hartă doar după granițe.</p>
 
+          <!-- Modul de joc: întrebarea e numele țării sau numele capitalei -->
+          <p class="caption mode-caption" id="mode-caption">Găsește țara după</p>
+          <div class="mode-picker" id="mode-picker" role="group" aria-labelledby="mode-caption"></div>
+
           <!-- Alegerea continentului: buton cu meniu derulant (ca pop-up button din iOS/macOS) -->
           <div class="popup" id="region-popup">
             <button class="popup-row" id="region-button" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="region-menu">
@@ -99,7 +103,7 @@
           <div class="how">
             <p class="section-title">Cum se joacă</p>
             <ul class="how-list">
-              <li>Primești numele unei țări și dai click pe ea pe hartă. Țările găsite devin verzi.</li>
+              <li>Primești numele unei țări (sau, la modul „Capitală”, numele capitalei ei) și dai click pe țară pe hartă. Țările găsite devin verzi.</li>
               <li>Fiecare țară valorează până la 1.000 de puncte. Punctele scad cu fiecare clipă, până la 100 la 15 secunde, deci răspunde repede.</li>
               <li>Fiecare greșeală scade 1/3 din punctele țării. După 3 greșeli, țara îți este arătată și nu primești puncte.</li>
               <li>Mărește harta cu rotița mouse-ului, cu două degete sau cu butoanele + și −.</li>
@@ -150,6 +154,7 @@
           </div>
           <h1 class="title-left">Clasament</h1>
           <p class="subtitle left">Top 10 pentru fiecare continent.</p>
+          <div class="mode-picker" id="board-modes" role="group" aria-label="Mod de joc"></div>
           <div class="segmented" id="board-regions"></div>
           <p class="board-count" id="board-count" aria-live="polite"></p>
           <div id="board-list"></div>

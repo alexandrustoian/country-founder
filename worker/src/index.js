@@ -6,10 +6,11 @@
 // country-founder-clasament, separat de codul jocului (cheia are acces doar acolo).
 //
 // Rute (aceleași ca la serverul Node.js din server/):
-//   POST /api/games         { region }                         -> { id, region, codes }
+//   POST /api/games         { region, mode }                   -> { id, region, mode, codes }
 //   POST /api/games/finish  { gameId }                         -> { ok } (doar pentru statistici)
 //   POST /api/scores        { gameId, name, score, answers }   -> { id, rank, total, top }
-//   GET  /api/leaderboard?region=europe&limit=10              -> { top, total }
+//   GET  /api/leaderboard?region=europe&mode=capitals&limit=10 -> { top, total, mode }
+//   (mode: „countries” = ghicești după numele țării, implicit; „capitals” = după capitală)
 //
 // Setări în Cloudflare (Settings -> Variables and Secrets):
 //   GITHUB_TOKEN     (secret, obligatoriu) cheie GitHub cu drept Contents: Read and write
@@ -22,8 +23,8 @@
 //                    implicit "https://alexandrustoian.github.io"
 //   SESSION_SECRET   (secret, opțional, recomandat) cheie separată pentru semnarea sesiunilor de joc;
 //                    dacă lipsește, e derivată din GITHUB_TOKEN
-import { REGIONS, questionsFor } from '../../src/config.js';
-import { POOLS, isRegion, validateSubmission } from '../../src/validation.js';
+import { BOARDS, boardKey, questionsFor, DEFAULT_MODE } from '../../src/config.js';
+import { poolOf, isRegion, isMode, validateSubmission } from '../../src/validation.js';
 
 const DEFAULTS = {
   GITHUB_REPO: 'alexandrustoian/country-founder-clasament',
@@ -98,8 +99,9 @@ async function verifySession(env, token, now = Date.now()) {
     if (!ok) return null;
     const p = JSON.parse(dec.decode(body));
     if (!isRegion(p.r) || !Array.isArray(p.c) || !Number.isFinite(p.t)) return null;
+    if (p.m !== undefined && !isMode(p.m)) return null;
     if (now - p.t > SESSION_TTL_MS || p.t > now + 60_000) return null;
-    return { id: p.id, region: p.r, codes: p.c, startedAt: p.t };
+    return { id: p.id, region: p.r, mode: p.m ?? DEFAULT_MODE, codes: p.c, startedAt: p.t };
   } catch {
     return null;
   }
@@ -161,7 +163,7 @@ const byScore = (a, b) => b.score - a.score || String(a.date).localeCompare(Stri
 
 function normalize(data) {
   const board = {};
-  for (const r of Object.keys(REGIONS)) {
+  for (const r of Object.keys(BOARDS)) {
     const rows = Array.isArray(data?.[r]) ? data[r] : [];
     board[r] = rows.filter((x) => x && typeof x.name === 'string' && Number.isFinite(x.score)).sort(byScore);
   }
@@ -209,7 +211,7 @@ function normalizeStats(data) {
   const zero = () => Object.fromEntries(STAT_FIELDS.map((f) => [f, 0]));
   const fix = (o) => Object.fromEntries(STAT_FIELDS.map((f) => [f, Number.isInteger(o?.[f]) ? o[f] : 0]));
   const byRegion = {};
-  for (const r of Object.values(REGIONS)) byRegion[r.label] = fix(data?.['pe continente']?.[r.label] ?? zero());
+  for (const r of Object.values(BOARDS)) byRegion[r.label] = fix(data?.['pe continente']?.[r.label] ?? zero());
   const recent = data?.['_intern (nu modifica)']?.terminate;
   return {
     actualizat: data?.actualizat ?? null,
@@ -234,17 +236,17 @@ async function readStats(env) {
   return { stats: normalizeStats(data), sha: f.sha };
 }
 
-// Câte jocuri cu scor salvat are un continent (din statistici; dacă lipsesc, din clasament)
-async function savedCount(env, region, fallback) {
+// Câte jocuri cu scor salvat are un clasament (din statistici; dacă lipsesc, din clasament)
+async function savedCount(env, key, fallback) {
   try {
     const { stats } = await readStats(env);
-    return Math.max(stats['pe continente'][REGIONS[region].label].salvate, fallback);
+    return Math.max(stats['pe continente'][BOARDS[key].label].salvate, fallback);
   } catch {
     return fallback;
   }
 }
 
-async function bumpStats(env, region, field, gameId) {
+async function bumpStats(env, key, field, gameId) {
   if (!statsAllowed()) return;
   const file = setting(env, 'STATS_PATH');
   for (let attempt = 0; attempt < 6; attempt++) {
@@ -255,7 +257,7 @@ async function bumpStats(env, region, field, gameId) {
       seen.push(gameId);
       if (seen.length > RECENT_FINISHED) seen.splice(0, seen.length - RECENT_FINISHED);
     }
-    const label = REGIONS[region].label;
+    const label = BOARDS[key].label;
     stats.total[field]++;
     stats['pe continente'][label][field]++;
     stats.actualizat = new Date().toISOString();
@@ -304,18 +306,22 @@ function rateLimited(ip, bucket, max) {
 // ---------------------------------------------------------------------------
 async function createGame(env, body, ctx) {
   if (!isRegion(body?.region)) throw new HttpError(400, 'Continent necunoscut.');
-  const pool = POOLS[body.region];
+  const mode = body.mode ?? DEFAULT_MODE;
+  if (!isMode(mode)) throw new HttpError(400, 'Mod de joc necunoscut.');
+  const pool = poolOf(body.region, mode);
   const codes = shuffledCodes(pool, questionsFor(body.region, pool.length));
-  const id = await signSession(env, { id: crypto.randomUUID(), r: body.region, c: codes, t: Date.now() });
-  await inBackground(ctx, bumpStats(env, body.region, 'începute'));
-  return { status: 201, body: { id, region: body.region, codes } };
+  const payload = { id: crypto.randomUUID(), r: body.region, c: codes, t: Date.now() };
+  if (mode !== DEFAULT_MODE) payload.m = mode;
+  const id = await signSession(env, payload);
+  await inBackground(ctx, bumpStats(env, boardKey(mode, body.region), 'începute'));
+  return { status: 201, body: { id, region: body.region, mode, codes } };
 }
 
 // Jocul anunță că s-a terminat (chiar dacă scorul nu e salvat): doar pentru statistici
 async function finishGame(env, body, ctx) {
   const game = await verifySession(env, body?.gameId);
   if (!game) throw new HttpError(410, 'Sesiune necunoscută sau expirată.');
-  await inBackground(ctx, bumpStats(env, game.region, 'terminate', game.id));
+  await inBackground(ctx, bumpStats(env, boardKey(game.mode, game.region), 'terminate', game.id));
   return { status: 202, body: { ok: true } };
 }
 
@@ -323,7 +329,7 @@ async function submitScore(env, body, url, ctx) {
   const game = await verifySession(env, body?.gameId);
   const result = validateSubmission(body, game);
   if (!result.ok) throw new HttpError(result.status, result.error);
-  const { region, ...entry } = result.entry;
+  const { region: _region, board: key, ...entry } = result.entry;
   const limit = limitOf(url);
 
   // Citim fișierul, adăugăm scorul și scriem; dacă altcineva a salvat între timp, reîncercăm
@@ -333,18 +339,18 @@ async function submitScore(env, body, url, ctx) {
       throw new HttpError(410, 'Scorul acestui joc a fost deja salvat.');
     }
     const row = { ...entry, date: new Date().toISOString(), id: game.id };
-    const rows = [...board[region], row].sort(byScore);
+    const rows = [...board[key], row].sort(byScore);
     const rank = rows.indexOf(row) + 1;
-    board[region] = rows.slice(0, MAX_PER_REGION);
-    const label = `${REGIONS[region].label}: ${entry.name} – ${entry.score} puncte`;
+    board[key] = rows.slice(0, MAX_PER_REGION);
+    const label = `${BOARDS[key].label}: ${entry.name} – ${entry.score} puncte`;
     if (await writeBoard(env, board, sha, `Clasament: ${label}`)) {
       // numărul de jocuri salvate, cu tot cu acesta (statisticile se actualizează în fundal)
-      const saved = (await savedCount(env, region, board[region].length - 1)) + 1;
-      await clearBoardCache(region);
-      await inBackground(ctx, bumpStats(env, region, 'salvate'));
+      const saved = (await savedCount(env, key, board[key].length - 1)) + 1;
+      await clearBoardCache(key);
+      await inBackground(ctx, bumpStats(env, key, 'salvate'));
       return {
         status: 201,
-        body: { id: row.id, rank, total: Math.max(saved, board[region].length), top: board[region].slice(0, limit).map(publicRow) },
+        body: { id: row.id, rank, total: Math.max(saved, board[key].length), top: board[key].slice(0, limit).map(publicRow) },
       };
     }
     await new Promise((r) => setTimeout(r, 150 + Math.random() * 350));
@@ -355,33 +361,36 @@ async function submitScore(env, body, url, ctx) {
 // Clasamentul citit e ținut 20 de secunde în cache-ul Cloudflare: multe vizualizări
 // nu consumă cereri GitHub. După salvarea unui scor, cache-ul continentului se golește.
 const BOARD_CACHE_SECONDS = 20;
-const boardCacheKey = (region, limit) => `https://cache.country-founder/leaderboard?region=${region}&limit=${limit}`;
+const boardCacheKey = (key, limit) => `https://cache.country-founder/leaderboard?region=${encodeURIComponent(key)}&limit=${limit}`;
 const edgeCache = () => (typeof caches !== 'undefined' && caches.default) || null;
 
 async function leaderboard(env, url) {
   const region = url.searchParams.get('region') ?? 'world';
+  const mode = url.searchParams.get('mode') ?? DEFAULT_MODE;
   if (!isRegion(region)) throw new HttpError(400, 'Continent necunoscut.');
+  if (!isMode(mode)) throw new HttpError(400, 'Mod de joc necunoscut.');
+  const board = boardKey(mode, region);
   const limit = limitOf(url);
   const cache = edgeCache();
-  const key = boardCacheKey(region, limit);
-  const hit = cache && (await cache.match(key));
+  const cacheKey = boardCacheKey(board, limit);
+  const hit = cache && (await cache.match(cacheKey));
   if (hit) return { status: 200, body: await hit.json() };
-  const { board } = await readBoard(env);
-  const total = await savedCount(env, region, board[region].length); // jocuri terminate cu scor salvat
-  const body = { top: board[region].slice(0, limit).map(publicRow), total };
+  const { board: all } = await readBoard(env);
+  const total = await savedCount(env, board, all[board].length); // jocuri terminate cu scor salvat
+  const body = { top: all[board].slice(0, limit).map(publicRow), total, mode };
   if (cache) {
     const stored = new Response(JSON.stringify(body), {
       headers: { 'Content-Type': 'application/json', 'Cache-Control': `max-age=${BOARD_CACHE_SECONDS}` },
     });
-    await cache.put(key, stored).catch(() => {});
+    await cache.put(cacheKey, stored).catch(() => {});
   }
   return { status: 200, body };
 }
 
-async function clearBoardCache(region) {
+async function clearBoardCache(key) {
   const cache = edgeCache();
   if (!cache) return;
-  await Promise.all([TOP_DEFAULT, 20, TOP_MAX].map((n) => cache.delete(boardCacheKey(region, n)).catch(() => {})));
+  await Promise.all([TOP_DEFAULT, 20, TOP_MAX].map((n) => cache.delete(boardCacheKey(key, n)).catch(() => {})));
 }
 
 const limitOf = (url) => Math.min(TOP_MAX, Math.max(1, Number.parseInt(url.searchParams.get('limit'), 10) || TOP_DEFAULT));
