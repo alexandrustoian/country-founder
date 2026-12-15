@@ -10,6 +10,7 @@
 import express from 'express';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { readFileSync } from 'node:fs';
 import { createScoreStore } from './store.js';
 import { createGameStore } from './games.js';
 import { validateSubmission, isRegion, isMode, poolOf } from './validate.js';
@@ -31,6 +32,19 @@ app.disable('x-powered-by');
 if (process.env.TRUST_PROXY) app.set('trust proxy', Number(process.env.TRUST_PROXY) || process.env.TRUST_PROXY);
 
 // Headere de securitate
+// Build-ul pune scriptul jocului direct în index.html și îi trece hash-ul în CSP-ul din pagină.
+// Același hash trebuie să fie și în CSP-ul trimis de server, altfel browserul blochează scriptul.
+function inlineScriptHashes() {
+  try {
+    const html = readFileSync(path.join(ROOT, 'dist', 'index.html'), 'utf8');
+    // în pagină ghilimelele apar codificate (&#39;), deci căutăm doar valoarea hash-ului
+    return [...new Set(html.match(/sha256-[A-Za-z0-9+/]+=*/g) || [])].map((h) => ` '${h}'`).join('');
+  } catch {
+    return '';
+  }
+}
+const scriptHashes = isDev ? '' : inlineScriptHashes();
+
 app.use((req, res, next) => {
   res.set({
     'X-Content-Type-Options': 'nosniff',
@@ -41,7 +55,8 @@ app.use((req, res, next) => {
   if (!isDev) {
     res.set(
       'Content-Security-Policy',
-      "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; " +
+      `default-src 'self'; script-src 'self'${scriptHashes}; ` +
+        "style-src 'self' 'unsafe-inline'; img-src 'self' data:; " +
         "connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
     );
   }
