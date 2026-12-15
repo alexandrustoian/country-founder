@@ -182,20 +182,21 @@ button { font: inherit; color: inherit; }
 }
 .toast.center .toast-icon { font-size: 30px; }
 .toast.center.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-/* Fereastra de greșeală: mai mare decât notificările, se închide doar cu X (sau Esc) */
+/* Fereastra de greșeală: mai mare decât notificările; se închide cu un click/atingere oriunde */
+.mistake-layer { position: fixed; inset: 0; z-index: 25; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.mistake-layer[hidden] { display: none; }
 .mistake {
-  position: fixed; z-index: 25; top: 38%; left: 50%; transform: translate(-50%, -50%);
+  position: absolute; top: 38%; left: 50%; transform: translate(-50%, -50%);
   width: min(380px, calc(100% - 40px)); padding: 26px 26px 22px; border-radius: 26px;
   display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
-  animation: mistake-in 0.3s var(--ease);
+  animation: mistake-in 0.3s var(--ease); outline: none;
 }
-.mistake[hidden] { display: none; }
 @keyframes mistake-in { from { opacity: 0; transform: translate(-50%, -50%) scale(0.9); } }
-.mistake-close { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; font-size: 17px; }
 .mistake-icon { font-size: 40px; color: var(--red); margin-bottom: 4px; }
-.mistake-title { margin: 0; font-size: 21px; font-weight: 700; line-height: 1.25; padding: 0 30px; }
+.mistake-title { margin: 0; font-size: 21px; font-weight: 700; line-height: 1.25; }
 .mistake-text { margin: 0; font-size: 18px; font-weight: 500; line-height: 1.35; }
-.mistake-note { margin: 8px 0 0; font-size: 13px; color: var(--label-2); }
+.mistake-note { margin: 10px 0 0; font-size: 13px; color: var(--label-2); display: flex; flex-direction: column; gap: 2px; }
+.mistake-note strong { color: var(--blue); font-weight: 600; font-size: 14px; }
 @media (prefers-reduced-motion: reduce) { .mistake { animation: none; } }
 
 .hover-name {
