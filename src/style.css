@@ -371,6 +371,7 @@ h1 { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -0.025em; lin
 .board .who { flex: 1; display: flex; flex-direction: column; }
 .board .name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .board .meta { font-size: 13px; color: var(--label-2); }
+.board .meta .when { white-space: nowrap; } /* data și ora rămân pe același rând */
 .board .pts { font: 700 17px var(--font-rounded); font-variant-numeric: tabular-nums; }
 .board-note { font-size: 13px; color: var(--orange); margin: 0 0 8px 4px; }
 .board-count { margin: 0 0 8px 16px; font-size: 13px; color: var(--label-2); min-height: 1.2em; }

@@ -141,6 +141,14 @@ function setRegion(r) {
 
 const fmt = (n) => n.toLocaleString('ro-RO');
 
+// Data și ora unui scor, în fusul orar al jucătorului: „15.12.2026, 14:07” (ora în format 24h)
+const pad2 = (n) => String(n).padStart(2, '0');
+function scoreWhen(iso) {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  return `${d.toLocaleDateString('ro-RO')}, ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+}
+
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
 }
@@ -539,7 +547,7 @@ function renderBoard(container, rows, highlightId, local) {
           <span class="pos">${i + 1}</span>
           <span class="who">
             <span class="name">${escapeHtml(r.name)}</span>
-            <span class="meta">${Number(r.correct) || 0}/${Number(r.total ?? r.correct) || 0} țări · ${escapeHtml(new Date(r.date).toLocaleDateString('ro-RO'))}</span>
+            <span class="meta">${Number(r.correct) || 0}/${Number(r.total ?? r.correct) || 0} țări · <span class="when">${escapeHtml(scoreWhen(r.date))}</span></span>
           </span>
           <span class="pts">${fmt(Number(r.score) || 0)}</span>
         </li>`,
