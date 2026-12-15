@@ -2,8 +2,8 @@ import { createHash } from 'node:crypto';
 import { defineConfig } from 'vite';
 
 // Content-Security-Policy pentru site-ul publicat (GitHub Pages nu poate trimite headere,
-// deci o punem în pagină). Scripturile pot veni doar de pe site; cererile, doar spre site
-// și spre Worker-ul de clasament (VITE_API_URL).
+// deci o punem în pagină). Scripturile pot veni doar de pe site și de la Cloudflare Web
+// Analytics; cererile, doar spre site, spre Web Analytics și spre Worker-ul de clasament (VITE_API_URL).
 // Hash-urile scripturilor inline (completate de single-file, folosite în CSP)
 const inlineScriptHashes = [];
 
@@ -21,10 +21,10 @@ function contentSecurityPolicy() {
       }
       const csp = [
         "default-src 'self'",
-        `script-src 'self'${inlineScriptHashes.map((h) => ` ${h}`).join('')}`,
+        `script-src 'self' https://static.cloudflareinsights.com${inlineScriptHashes.map((h) => ` ${h}`).join('')}`,
         "style-src 'self' 'unsafe-inline'",
         "img-src 'self' data:",
-        `connect-src 'self'${api}`,
+        `connect-src 'self' https://cloudflareinsights.com${api}`,
         "font-src 'self'",
         "object-src 'none'",
         "base-uri 'self'",
