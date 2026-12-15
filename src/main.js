@@ -385,15 +385,18 @@ function answer(key) {
   }
 }
 
-// Fereastra de greșeală: rămâne deschisă până apeși X (sau Esc); cronometrul stă pe loc
+// Fereastra de greșeală: rămâne deschisă până dai click/atingi oriunde pe ecran (sau apeși
+// Enter, Spațiu ori Esc); cât e deschisă, cronometrul stă pe loc
 const mistake = { box: $('mistake'), onClose: null };
+const isTouch = () => window.matchMedia('(pointer: coarse)').matches;
 function showMistake(title, text, onClose) {
   ui.toast.classList.remove('show');
   $('mistake-title').textContent = title;
   $('mistake-text').textContent = text;
+  $('mistake-hint').textContent = `${isTouch() ? 'Atinge' : 'Dă click'} oriunde pentru a continua`;
   mistake.onClose = onClose;
   mistake.box.hidden = false;
-  $('mistake-close').focus({ preventScroll: true });
+  $('mistake-box').focus({ preventScroll: true });
 }
 function closeMistake({ silent = false } = {}) {
   if (mistake.box.hidden) return;
@@ -402,9 +405,16 @@ function closeMistake({ silent = false } = {}) {
   mistake.onClose = null;
   if (!silent) done?.();
 }
-$('mistake-close').addEventListener('click', () => closeMistake());
+// Stratul acoperă tot ecranul, așa că clickul care închide fereastra nu ajunge la hartă
+mistake.box.addEventListener('click', (e) => {
+  e.preventDefault();
+  e.stopPropagation();
+  closeMistake();
+});
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && !mistake.box.hidden) closeMistake();
+  if (mistake.box.hidden || !['Escape', 'Enter', ' '].includes(e.key)) return;
+  e.preventDefault();
+  closeMistake();
 });
 
 // Arată țara corectă: harta o aduce în centru și țara clipește. La „Sari peste” harta revine

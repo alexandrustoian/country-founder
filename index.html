@@ -72,15 +72,15 @@
         <div class="toast material" id="toast" role="status" aria-live="polite">
           <svg class="sym toast-icon"><use id="toast-icon" href="#i-check" /></svg><span id="toast-text"></span>
         </div>
-        <!-- Fereastra de greșeală: rămâne deschisă până o închizi; cât e deschisă, cronometrul stă pe loc -->
-        <div class="mistake material" id="mistake" role="alertdialog" aria-modal="false" aria-labelledby="mistake-title" aria-describedby="mistake-text" hidden>
-          <button class="icon-btn mistake-close" id="mistake-close" type="button" aria-label="Închide" title="Închide (Esc)">
-            <svg class="sym"><use href="#i-xmark" /></svg>
-          </button>
-          <svg class="sym mistake-icon" aria-hidden="true"><use href="#i-xmark" /></svg>
-          <p class="mistake-title" id="mistake-title"></p>
-          <p class="mistake-text" id="mistake-text"></p>
-          <p class="mistake-note">Cronometrul e oprit.</p>
+        <!-- Fereastra de greșeală: un strat peste tot ecranul; se închide cu un click/atingere oriunde.
+             Cât e deschisă, cronometrul stă pe loc, iar clickul care o închide nu ajunge la hartă. -->
+        <div class="mistake-layer" id="mistake" hidden>
+          <div class="mistake material" id="mistake-box" role="alertdialog" aria-labelledby="mistake-title" aria-describedby="mistake-text" tabindex="-1">
+            <svg class="sym mistake-icon" aria-hidden="true"><use href="#i-xmark" /></svg>
+            <p class="mistake-title" id="mistake-title"></p>
+            <p class="mistake-text" id="mistake-text"></p>
+            <p class="mistake-note"><span>Cronometrul e oprit.</span> <strong id="mistake-hint">Atinge oriunde pentru a continua</strong></p>
+          </div>
         </div>
         <div class="hover-name" id="hover-name"></div>
       </main>
