@@ -1,6 +1,6 @@
 // Setările jocului: lungimea unei sesiuni și formula de punctaj.
 // Fișierul e folosit și de server, ca să verifice scorurile trimise.
-import { CAPITALS } from './capitals.js';
+import { CAPITALS, OTHER_CAPITALS } from './capitals.js';
 
 // Câte țări are o sesiune, dacă regiunea nu spune altfel (vezi `questions` în REGIONS)
 export const QUESTIONS_PER_GAME = 20;
@@ -46,7 +46,8 @@ export const MODES = {
 };
 export const DEFAULT_MODE = 'countries';
 export const isMode = (m) => typeof m === 'string' && Object.hasOwn(MODES, m);
-export const capitalOf = (code) => CAPITALS[code];
+// Capitala unei țări (și a celor scoase din întrebări, pentru mesaje)
+export const capitalOf = (code) => CAPITALS[code] ?? OTHER_CAPITALS[code];
 
 // Fiecare mod are clasamentul lui. Cheia clasamentului e continentul (ex. „europe”) la
 // modul „Țara” și „capitale:europe” la modul „Capitală”.

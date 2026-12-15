@@ -363,7 +363,7 @@ function answer(key) {
   if (game.wrong >= MAX_WRONG) {
     reveal({ auto: false });
     showMistake(
-      `Aceasta e ${withCapital(clicked, game.mode)}.`,
+      chosenText(clicked, game.mode),
       `Uite unde e ${withCapital(target, game.mode)}.`,
       () => {
         wrongNodes.classed('wrong', false);
@@ -373,7 +373,7 @@ function answer(key) {
   } else {
     const left = MAX_WRONG - game.wrong;
     showMistake(
-      `Aceasta e ${withCapital(clicked, game.mode)}.`,
+      chosenText(clicked, game.mode),
       `Mai încearcă! ${left === 1 ? 'Mai ai o încercare.' : `Mai ai ${left} încercări.`}`,
       () => {
         wrongNodes.classed('wrong', false);
@@ -383,6 +383,12 @@ function answer(key) {
       },
     );
   }
+}
+
+// Ce a ales jucătorul: „Ai ales Austria, care are capitala Viena.” la modul „Capitală”
+function chosenText(c, m) {
+  const cap = capitalOf(c.code);
+  return m === 'capitals' && cap ? `Ai ales ${c.ro}, care are capitala ${cap}.` : `Aceasta e ${c.ro}.`;
 }
 
 // Fereastra de greșeală: rămâne deschisă până dai click/atingi oriunde pe ecran (sau apeși
