@@ -247,6 +247,7 @@ async function startGame() {
   }
   if (game) game.finished = true; // la „Repornește”: jocul vechi se oprește
   ui.toast.classList.remove('show');
+  closeMistake({ silent: true });
   game = {
     id,
     region,
@@ -283,6 +284,7 @@ function nextQuestion() {
   ui.progressFill.style.width = `${(game.index / game.queue.length) * 100}%`;
   // La prima țară cronometrul pornește abia la prima atingere/click pe o țară (vezi mai jos)
   game.startedAt = game.index === 0 ? null : performance.now();
+  game.pausedAt = null;
   updateValue();
 }
 
@@ -291,7 +293,20 @@ function startClock() {
 }
 
 // Timpul de răspuns, la sutimi (exact cum îl primește serverul); 0 cât timp cronometrul așteaptă
-const elapsed = () => (game.startedAt === null ? 0 : Math.round((performance.now() - game.startedAt) / 10) / 100);
+// Cât timp e deschisă fereastra de greșeală, cronometrul stă pe loc (vezi pauseClock / resumeClock)
+const elapsed = () => {
+  if (game.startedAt === null) return 0;
+  const now = game.pausedAt ?? performance.now();
+  return Math.round((now - game.startedAt) / 10) / 100;
+};
+function pauseClock() {
+  if (game.startedAt !== null && game.pausedAt == null) game.pausedAt = performance.now();
+}
+function resumeClock() {
+  if (game.pausedAt == null) return;
+  game.startedAt += performance.now() - game.pausedAt; // timpul de pauză nu se pune la socoteală
+  game.pausedAt = null;
+}
 // Serverul nu acceptă răspunsuri corecte mai rapide de 0,25 s
 const MIN_ANSWER_SECONDS = 0.25;
 
@@ -339,33 +354,75 @@ function answer(key) {
   }
   if (game.correct.has(key)) return; // click pe o țară deja ghicită: nu contează
   game.wrong++;
-  const n = nodesFor(key).classed('wrong', true);
-  setTimeout(() => n.classed('wrong', false), 500);
+  updateValue(); // timpul și valoarea, înainte de pauză
+  pauseClock();
+  game.locked = true;
+  const g = game;
+  const wrongNodes = nodesFor(key).classed('wrong', true); // țara greșită rămâne roșie până închizi fereastra
   const clicked = byKey.get(key);
-  updateValue();
   if (game.wrong >= MAX_WRONG) {
-    toast(`Aceasta e ${withCapital(clicked, game.mode)}. Uite unde e ${withCapital(target, game.mode)}.`, 'bad', REVEAL_MS);
-    reveal();
+    reveal({ auto: false });
+    showMistake(
+      `Aceasta e ${withCapital(clicked, game.mode)}.`,
+      `Uite unde e ${withCapital(target, game.mode)}.`,
+      () => {
+        wrongNodes.classed('wrong', false);
+        if (game === g && !g.finished) endReveal(g);
+      },
+    );
   } else {
-    toast(`Aceasta e ${withCapital(clicked, game.mode)}. Mai încearcă!`, 'bad');
+    const left = MAX_WRONG - game.wrong;
+    showMistake(
+      `Aceasta e ${withCapital(clicked, game.mode)}.`,
+      `Mai încearcă! ${left === 1 ? 'Mai ai o încercare.' : `Mai ai ${left} încercări.`}`,
+      () => {
+        wrongNodes.classed('wrong', false);
+        if (game !== g || g.finished) return;
+        resumeClock();
+        g.locked = false;
+      },
+    );
   }
 }
 
-// Arată țara corectă: harta o aduce în centru, țara clipește, apoi harta revine la tot continentul
+// Fereastra de greșeală: rămâne deschisă până apeși X (sau Esc); cronometrul stă pe loc
+const mistake = { box: $('mistake'), onClose: null };
+function showMistake(title, text, onClose) {
+  ui.toast.classList.remove('show');
+  $('mistake-title').textContent = title;
+  $('mistake-text').textContent = text;
+  mistake.onClose = onClose;
+  mistake.box.hidden = false;
+  $('mistake-close').focus({ preventScroll: true });
+}
+function closeMistake({ silent = false } = {}) {
+  if (mistake.box.hidden) return;
+  mistake.box.hidden = true;
+  const done = mistake.onClose;
+  mistake.onClose = null;
+  if (!silent) done?.();
+}
+$('mistake-close').addEventListener('click', () => closeMistake());
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !mistake.box.hidden) closeMistake();
+});
+
+// Arată țara corectă: harta o aduce în centru și țara clipește. La „Sari peste” harta revine
+// singură la tot continentul; după 3 greșeli, abia când închizi fereastra de greșeală.
 const REVEAL_MS = 2600;
-function reveal() {
+function reveal({ auto = true } = {}) {
   const target = game.queue[game.index];
   const g = game;
   game.locked = true;
   game.answers.push({ code: target.code, found: false, wrong: game.wrong });
   focusCountry(target.key);
-  const n = nodesFor(target.key).classed('reveal', true);
-  setTimeout(() => {
-    n.classed('reveal', false);
-    if (game !== g || g.finished) return; // între timp jocul a fost oprit sau repornit
-    animate(600).call(zoomBehavior.transform, homeTransform());
-    nextQuestion();
-  }, REVEAL_MS);
+  nodesFor(target.key).classed('reveal', true);
+  if (auto) setTimeout(() => game === g && !g.finished && endReveal(g), REVEAL_MS);
+}
+function endReveal(g) {
+  nodesFor(g.queue[g.index].key).classed('reveal', false);
+  animate(600).call(zoomBehavior.transform, homeTransform());
+  nextQuestion();
 }
 
 $('btn-skip').addEventListener('click', () => {
@@ -596,6 +653,7 @@ function saveName(name) {
 function toMenu() {
   if (game) game.finished = true;
   ui.toast.classList.remove('show');
+  closeMistake({ silent: true });
   game = null;
   drawMap(region);
   renderMenu();
