@@ -121,8 +121,13 @@ function setMode(m) {
     /* stocarea poate fi indisponibilă */
   }
 }
-// „Ungaria – Budapesta” la modul „Capitală”, doar „Ungaria” la modul „Țara”
-const withCapital = (c, m) => (m === 'capitals' && capitalOf(c.code) ? `${c.ro} – ${capitalOf(c.code)}` : c.ro);
+// La modul „Capitală”: „Ungaria, care are capitala Budapesta” în mesaje și „Ungaria, capitala
+// Budapesta” în etichete scurte (numele la hover, lista de la final). La modul „Țara”: doar „Ungaria”.
+const withCapital = (c, m, short = false) => {
+  const cap = m === 'capitals' && capitalOf(c.code);
+  if (!cap) return c.ro;
+  return short ? `${c.ro}, capitala ${cap}` : `${c.ro}, care are capitala ${cap}`;
+};
 const boardLabel = (r, m) => `${REGIONS[r].label}${m === 'capitals' ? ' · capitale' : ''}`;
 
 function setRegion(r) {
@@ -452,7 +457,7 @@ root.on('mousemove', (event) => {
   const el = event.target.closest('.correct');
   if (!el) return ui.hoverName.classList.remove('show');
   const wrap = ui.hoverName.parentElement.getBoundingClientRect();
-  ui.hoverName.textContent = withCapital(byKey.get(el.getAttribute('data-key')), game?.mode ?? mode);
+  ui.hoverName.textContent = withCapital(byKey.get(el.getAttribute('data-key')), game?.mode ?? mode, true);
   ui.hoverName.style.left = `${event.clientX - wrap.left}px`;
   ui.hoverName.style.top = `${event.clientY - wrap.top}px`;
   ui.hoverName.classList.add('show');
@@ -482,7 +487,7 @@ function finishGame() {
   const times = hits.map((a) => a.seconds);
   $('end-avg').textContent = times.length ? `${(times.reduce((x, y) => x + y, 0) / times.length).toFixed(1)}s` : '–';
   $('end-missed').innerHTML = missed.length
-    ? `<b>De exersat:</b> ${missed.map((c) => escapeHtml(withCapital(c, game.mode))).join(', ')}`
+    ? `<b>De exersat:</b> ${missed.map((c) => escapeHtml(withCapital(c, game.mode, true))).join('; ')}`
     : '<b>Perfect!</b> Ai găsit toate țările.';
   $('end-rank').textContent = '';
   $('save-error').textContent = '';
