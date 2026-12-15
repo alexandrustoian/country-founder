@@ -185,3 +185,25 @@ export const CAPITALS = {
   ZM: 'Lusaka',
   ZW: 'Harare',
 };
+
+// Capitalele țărilor de mai sus, scoase din întrebări. Sunt folosite doar în mesaje, de exemplu
+// când jucătorul dă click pe Algeria: „Ai ales Algeria, care are capitala Alger.”
+export const OTHER_CAPITALS = {
+  AD: 'Andorra la Vella',
+  BR: 'Brasília',
+  DJ: 'Djibouti',
+  DZ: 'Alger',
+  GT: 'Ciudad de Guatemala',
+  GW: 'Bissau',
+  KW: 'Kuweit',
+  LU: 'Luxemburg',
+  MC: 'Monaco',
+  MX: 'Ciudad de México',
+  PA: 'Ciudad de Panamá',
+  SG: 'Singapore',
+  SM: 'San Marino',
+  ST: 'São Tomé',
+  SV: 'San Salvador',
+  TN: 'Tunis',
+  VA: 'Vatican',
+};
