@@ -2382,7 +2382,7 @@ var DEFAULTS = {
   GITHUB_BRANCH: "main",
   LEADERBOARD_PATH: "clasament.json",
   STATS_PATH: "statistici.json",
-  ALLOWED_ORIGINS: "https://alexandrustoian.github.io"
+  ALLOWED_ORIGINS: "https://pauzadejoc.ro,https://www.pauzadejoc.ro,https://alexandrustoian.github.io"
 }, SESSION_TTL_MS = 7200 * 1e3, MAX_PER_REGION = 200, TOP_DEFAULT = 10, TOP_MAX = 50, setting = (env, key) => env && env[key] || DEFAULTS[key], enc = new TextEncoder(), dec = new TextDecoder();
 function b64urlEncode(bytes) {
   let bin = "";

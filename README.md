@@ -65,7 +65,7 @@ npm run data       # regenerează src/data/countries.json (nume, regiuni, dificu
 ## Publicare pe GitHub Pages
 
 La fiecare push pe ramura `main`, GitHub Actions construiește jocul și îl publică la
-**https://alexandrustoian.github.io/country-founder/** (configurarea e în `.github/workflows/pages.yml`).
+**https://pauzadejoc.ro/country-founder/** (configurarea e în `.github/workflows/pages.yml`). Domeniul pauzadejoc.ro e setat în repository-ul [alexandrustoian.github.io](https://github.com/alexandrustoian/alexandrustoian.github.io), iar jocul îl moștenește automat; vechea adresă alexandrustoian.github.io/country-founder/ trimite tot aici.
 
 Pe GitHub Pages nu rulează serverul Node.js. Fără alte setări, clasamentul e local, iar fiecare jucător își vede scorurile salvate în browserul lui. Pentru un clasament online comun, vezi secțiunea următoare (Cloudflare Worker).
 
@@ -116,7 +116,7 @@ Jocul (GitHub Pages) → Worker Cloudflare (ține cheia GitHub secretă, verific
 
 Gata: jocul de pe GitHub Pages salvează scorurile online, iar „Clasament” arată top 10.
 
-Setări opționale ale Worker-ului (ca variabile simple): `GITHUB_REPO`, `GITHUB_BRANCH`, `LEADERBOARD_PATH`, `STATS_PATH`, `ALLOWED_ORIGINS`, plus secretul `SESSION_SECRET`. Valorile implicite sunt `alexandrustoian/country-founder-clasament`, ramura `main` și site-ul `https://alexandrustoian.github.io`.
+Setări opționale ale Worker-ului (ca variabile simple): `GITHUB_REPO`, `GITHUB_BRANCH`, `LEADERBOARD_PATH`, `STATS_PATH`, `ALLOWED_ORIGINS`, plus secretul `SESSION_SECRET`. Valorile implicite sunt `alexandrustoian/country-founder-clasament`, ramura `main` și site-urile `https://pauzadejoc.ro`, `https://www.pauzadejoc.ro` și `https://alexandrustoian.github.io`.
 
 ## Structura proiectului
 

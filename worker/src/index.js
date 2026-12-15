@@ -31,7 +31,7 @@ const DEFAULTS = {
   GITHUB_BRANCH: 'main',
   LEADERBOARD_PATH: 'clasament.json',
   STATS_PATH: 'statistici.json',
-  ALLOWED_ORIGINS: 'https://alexandrustoian.github.io',
+  ALLOWED_ORIGINS: 'https://pauzadejoc.ro,https://www.pauzadejoc.ro,https://alexandrustoian.github.io',
 };
 const SESSION_TTL_MS = 2 * 60 * 60 * 1000; // o sesiune de joc expiră după 2 ore
 // În fișier păstrăm cele mai bune 200 de scoruri pe continent: API-ul GitHub citește
