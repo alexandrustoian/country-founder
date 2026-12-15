@@ -65,7 +65,7 @@ npm run data       # regenerează src/data/countries.json (nume, regiuni, dificu
 ## Publicare pe GitHub Pages
 
 La fiecare push pe ramura `main`, GitHub Actions construiește jocul și îl publică la
-**https://pauzadejoc.ro/country-founder/** (configurarea e în `.github/workflows/pages.yml`). Domeniul pauzadejoc.ro e setat în repository-ul [alexandrustoian.github.io](https://github.com/alexandrustoian/alexandrustoian.github.io), iar jocul îl moștenește automat; vechea adresă alexandrustoian.github.io/country-founder/ trimite tot aici.
+**https://pauzadejoc.ro/** (configurarea e în `.github/workflows/pages.yml`; domeniul e setat în Settings → Pages → Custom domain). Vechea adresă pauzadejoc.ro/country-founder/ trimite tot aici.
 
 Pe GitHub Pages nu rulează serverul Node.js. Fără alte setări, clasamentul e local, iar fiecare jucător își vede scorurile salvate în browserul lui. Pentru un clasament online comun, vezi secțiunea următoare (Cloudflare Worker).
 

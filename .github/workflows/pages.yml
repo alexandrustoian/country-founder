@@ -1,5 +1,5 @@
 # Publică jocul pe GitHub Pages la fiecare push pe ramura main.
-# Site: https://alexandrustoian.github.io/country-founder/
+# Site: https://pauzadejoc.ro/ (domeniul e setat în Settings -> Pages -> Custom domain)
 # Pe GitHub Pages nu rulează serverul, deci clasamentul e local (salvat în browser).
 name: Publicare pe GitHub Pages
 
@@ -35,7 +35,8 @@ jobs:
       - name: Construiește site-ul
         run: npm run build
         env:
-          BASE_PATH: /${{ github.event.repository.name }}/
+          # Jocul stă direct pe domeniu (pauzadejoc.ro), nu într-un subfolder
+          BASE_PATH: /
           # Adresa Worker-ului Cloudflare pentru clasamentul online. Se setează în
           # Settings -> Secrets and variables -> Actions -> Variables, cu numele API_URL.
           # Dacă lipsește, jocul folosește un clasament local (în browser).
