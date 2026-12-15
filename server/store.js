@@ -1,5 +1,5 @@
 // Clasamentul se păstrează într-un singur fișier JSON pe server (implicit
-// data/clasament.json), cu câte o listă pentru fiecare continent, ordonată de la
+// data/clasament.json), cu câte o listă pentru fiecare continent și mod de joc, ordonată de la
 // cel mai bun scor. Fișierul e scris frumos (indentat), ca să poată fi deschis și
 // citit ușor, sau corectat de mână (de ex. ca să ștergi un nume nepotrivit).
 //
@@ -11,7 +11,8 @@
 //   "europe": [
 //     { "name": "Alex", "score": 41500, "correct": 29, "total": 30, "date": "2026-12-11T17:02:00.000Z", "id": "…" }
 //   ],
-//   "asia": []
+//   "asia": [],
+//   "capitale:europe": []   (modul „Capitală”)
 // }
 import { readFile, writeFile, rename, mkdir } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
@@ -62,20 +63,20 @@ export async function createScoreStore(file, regions) {
 
   return {
     file,
-    async top(n, region) {
+    async top(n, key) {
       const board = await load();
-      return { top: board[region].slice(0, n).map(publicRow), total: board[region].length };
+      return { top: board[key].slice(0, n).map(publicRow), total: board[key].length };
     },
     add(entry) {
       return serial(async () => {
         const board = await load();
-        const { region, ...rest } = entry;
+        const { region: _region, board: key = _region, ...rest } = entry;
         const row = { ...rest, date: new Date().toISOString(), id: randomUUID() };
-        const rows = [...board[region], row].sort(byScore);
+        const rows = [...board[key], row].sort(byScore);
         const rank = rows.indexOf(row) + 1;
-        board[region] = rows.slice(0, MAX_PER_REGION);
+        board[key] = rows.slice(0, MAX_PER_REGION);
         await save(board);
-        return { row, rank, total: board[region].length, board: board[region] };
+        return { row, rank, total: board[key].length, board: board[key] };
       });
     },
   };

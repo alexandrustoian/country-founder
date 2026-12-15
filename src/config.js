@@ -1,5 +1,6 @@
 // Setările jocului: lungimea unei sesiuni și formula de punctaj.
 // Fișierul e folosit și de server, ca să verifice scorurile trimise.
+import { CAPITALS } from './capitals.js';
 
 // Câte țări are o sesiune, dacă regiunea nu spune altfel (vezi `questions` în REGIONS)
 export const QUESTIONS_PER_GAME = 20;
@@ -38,10 +39,34 @@ export const REGIONS = {
 };
 export const DEFAULT_REGION = 'europe';
 
-// Țările care se joacă într-o regiune: cele din regiune care nu sunt prea mici pe harta ei
-export const poolFor = (countries, regionId) =>
-  countries.filter((c) =>
-    regionId === 'world' ? !c.tinyOnWorld : c.region === regionId && !c.tinyOnContinent,
+// Modurile de joc: întrebarea e numele țării sau numele capitalei ei
+export const MODES = {
+  countries: { label: 'Numele țării' },
+  capitals: { label: 'Capitală' },
+};
+export const DEFAULT_MODE = 'countries';
+export const isMode = (m) => typeof m === 'string' && Object.hasOwn(MODES, m);
+export const capitalOf = (code) => CAPITALS[code];
+
+// Fiecare mod are clasamentul lui. Cheia clasamentului e continentul (ex. „europe”) la
+// modul „Țara” și „capitale:europe” la modul „Capitală”.
+export const boardKey = (mode, region) => (mode === 'capitals' ? `capitale:${region}` : region);
+export const BOARDS = Object.fromEntries(
+  Object.keys(MODES).flatMap((mode) =>
+    Object.entries(REGIONS).map(([region, r]) => [
+      boardKey(mode, region),
+      { mode, region, label: mode === 'capitals' ? `${r.label} · capitale` : r.label },
+    ]),
+  ),
+);
+
+// Țările care se joacă într-o regiune: cele din regiune care nu sunt prea mici pe harta ei.
+// La modul „Capitală” rămân doar țările care au capitala trecută în src/capitals.js.
+export const poolFor = (countries, regionId, mode = DEFAULT_MODE) =>
+  countries.filter(
+    (c) =>
+      (regionId === 'world' ? !c.tinyOnWorld : c.region === regionId && !c.tinyOnContinent) &&
+      (mode !== 'capitals' || Boolean(CAPITALS[c.code])),
   );
 
 // Numărul de întrebări pentru o regiune (niciodată mai multe decât țările din joc)
