@@ -220,6 +220,8 @@ async function startGame() {
     starting = false;
     startButtons.forEach((b) => (b.disabled = false));
   }
+  if (game) game.finished = true; // la „Repornește”: jocul vechi se oprește
+  ui.toast.classList.remove('show');
   game = {
     id,
     region,
@@ -253,12 +255,19 @@ function nextQuestion() {
   ui.prompt.textContent = c.ro;
   ui.progress.textContent = `${game.index + 1}/${game.queue.length}`;
   ui.progressFill.style.width = `${(game.index / game.queue.length) * 100}%`;
-  game.startedAt = performance.now();
+  // La prima țară cronometrul pornește abia la prima atingere/click pe o țară (vezi mai jos)
+  game.startedAt = game.index === 0 ? null : performance.now();
   updateValue();
 }
 
-// Timpul de răspuns, la sutimi (exact cum îl primește serverul)
-const elapsed = () => Math.round((performance.now() - game.startedAt) / 10) / 100;
+function startClock() {
+  if (game && game.startedAt === null) game.startedAt = performance.now();
+}
+
+// Timpul de răspuns, la sutimi (exact cum îl primește serverul); 0 cât timp cronometrul așteaptă
+const elapsed = () => (game.startedAt === null ? 0 : Math.round((performance.now() - game.startedAt) / 10) / 100);
+// Serverul nu acceptă răspunsuri corecte mai rapide de 0,25 s
+const MIN_ANSWER_SECONDS = 0.25;
 
 // Cronometrul din bara de joc: timpul și valoarea țării, care scade cu fiecare clipă
 function tick() {
@@ -274,16 +283,22 @@ function updateValue() {
   ui.value.textContent = `+${fmt(pointsFor(t, game.wrong))}`;
 }
 
+// Prima atingere/click pe o țară (chiar și pentru a muta harta) pornește cronometrul
+root.on('pointerdown', (event) => {
+  if (event.target.closest('.playable') && game && !game.finished) startClock();
+});
+
 root.on('click', (event) => {
   const el = event.target.closest('.playable');
   if (!el || !game || game.locked || game.finished) return;
+  startClock();
   answer(el.getAttribute('data-key'));
 });
 
 function answer(key) {
   const target = game.queue[game.index];
   if (key === target.key) {
-    const t = elapsed();
+    const t = Math.max(elapsed(), MIN_ANSWER_SECONDS);
     const pts = pointsFor(t, game.wrong);
     game.score += pts;
     game.correct.add(key);
@@ -292,7 +307,8 @@ function answer(key) {
     nodesFor(key).classed('correct', true);
     toast(`Corect! +${fmt(pts)}`, 'good');
     game.locked = true;
-    setTimeout(nextQuestion, 450);
+    const g = game;
+    setTimeout(() => game === g && !g.finished && nextQuestion(), 450);
     return;
   }
   if (game.correct.has(key)) return; // click pe o țară deja ghicită: nu contează
@@ -313,13 +329,14 @@ function answer(key) {
 const REVEAL_MS = 2600;
 function reveal() {
   const target = game.queue[game.index];
+  const g = game;
   game.locked = true;
   game.answers.push({ code: target.code, found: false, wrong: game.wrong });
   focusCountry(target.key);
   const n = nodesFor(target.key).classed('reveal', true);
   setTimeout(() => {
     n.classed('reveal', false);
-    if (!game || game.finished) return;
+    if (game !== g || g.finished) return; // între timp jocul a fost oprit sau repornit
     animate(600).call(zoomBehavior.transform, homeTransform());
     nextQuestion();
   }, REVEAL_MS);
@@ -544,6 +561,7 @@ $('btn-start').addEventListener('click', startGame);
 $('btn-again').addEventListener('click', startGame);
 $('btn-menu').addEventListener('click', toMenu);
 $('btn-quit').addEventListener('click', toMenu);
+$('btn-restart').addEventListener('click', () => game && !game.finished && startGame());
 $('btn-board').addEventListener('click', () => openBoard(region));
 $('btn-board-back').addEventListener('click', toMenu);
 $('btn-board-play').addEventListener('click', () => {
