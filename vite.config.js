@@ -78,7 +78,7 @@ function singleFile() {
 }
 
 export default defineConfig({
-  // Pe GitHub Pages site-ul stă într-un subfolder (/country-founder/); vezi .github/workflows/pages.yml
+  // Pe GitHub Pages jocul stă direct pe domeniu (pauzadejoc.ro); vezi .github/workflows/pages.yml
   base: process.env.BASE_PATH || '/',
   plugins: [singleFile(), contentSecurityPolicy()],
   // Harta lumii (world-atlas) e inclusă în pachet, de aici dimensiunea mai mare
