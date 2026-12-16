@@ -364,7 +364,7 @@
   "key": "156",
   "region": "asia",
   "ro": "China",
-  "en": "People's Republic of China",
+  "en": "China",
   "tinyOnContinent": false,
   "tinyOnWorld": false,
   "difficulty": 1
@@ -394,7 +394,7 @@
   "key": "384",
   "region": "africa",
   "ro": "Coasta de Fildeș",
-  "en": "Cote d'Ivoire",
+  "en": "Côte d'Ivoire (Ivory Coast)",
   "tinyOnContinent": false,
   "tinyOnWorld": false,
   "difficulty": 2
@@ -644,7 +644,7 @@
   "key": "270",
   "region": "africa",
   "ro": "Gambia",
-  "en": "Republic of The Gambia",
+  "en": "The Gambia",
   "tinyOnContinent": true,
   "tinyOnWorld": true,
   "difficulty": 3
@@ -1054,7 +1054,7 @@
   "key": "807",
   "region": "europe",
   "ro": "Macedonia de Nord",
-  "en": "The Republic of North Macedonia",
+  "en": "North Macedonia",
   "tinyOnContinent": false,
   "tinyOnWorld": false,
   "difficulty": 3
@@ -1544,7 +1544,7 @@
   "key": "678",
   "region": "africa",
   "ro": "Sao Tomé și Príncipe",
-  "en": "Sao Tome and Principe",
+  "en": "São Tomé and Príncipe",
   "tinyOnContinent": true,
   "tinyOnWorld": true,
   "difficulty": 3
@@ -1814,7 +1814,7 @@
   "key": "792",
   "region": "asia",
   "ro": "Turcia",
-  "en": "Türkiye",
+  "en": "Turkey",
   "tinyOnContinent": false,
   "tinyOnWorld": false,
   "difficulty": 1

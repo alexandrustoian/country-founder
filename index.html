@@ -32,7 +32,7 @@
 
     <div id="app">
       <main class="map-wrap">
-        <svg id="map" role="img" aria-label="Harta lumii"></svg>
+        <svg id="map" role="img" aria-label="Harta lumii" data-i18n-attr="aria-label:map.label"></svg>
 
         <!-- Bara de joc: panou flotant translucid -->
         <header class="hud material" id="hud" hidden>
@@ -44,31 +44,31 @@
               </div>
             </div>
             <div class="hud-actions">
-              <button class="pill-btn" id="btn-skip" type="button" title="Arată răspunsul și treci mai departe (0 puncte)">
-                <svg class="sym"><use href="#i-forward" /></svg><span>Sari peste</span>
+              <button class="pill-btn" id="btn-skip" type="button" title="Arată răspunsul și treci mai departe (0 puncte)" data-i18n-attr="title:hud.skipTitle">
+                <svg class="sym"><use href="#i-forward" /></svg><span data-i18n="hud.skip">Sari peste</span>
               </button>
-              <button class="icon-btn" id="btn-restart" type="button" aria-label="Repornește jocul" title="Repornește jocul">
+              <button class="icon-btn" id="btn-restart" type="button" aria-label="Repornește jocul" title="Repornește jocul" data-i18n-attr="aria-label:hud.restart;title:hud.restart">
                 <svg class="sym"><use href="#i-restart" /></svg>
               </button>
-              <button class="icon-btn" id="btn-quit" type="button" aria-label="Înapoi la meniu" title="Înapoi la meniu">
+              <button class="icon-btn" id="btn-quit" type="button" aria-label="Înapoi la meniu" title="Înapoi la meniu" data-i18n-attr="aria-label:hud.quit;title:hud.quit">
                 <svg class="sym"><use href="#i-xmark" /></svg>
               </button>
             </div>
           </div>
           <div class="hud-stats">
-            <div class="stat"><span class="caption">Întrebare</span><span class="value" id="stat-progress">0/0</span></div>
-            <div class="stat"><span class="caption">Timp</span><span class="value" id="stat-time">0.0s</span></div>
-            <div class="stat"><span class="caption">Valoare</span><span class="value tint-orange" id="stat-value">+1000</span></div>
-            <div class="stat"><span class="caption">Scor</span><span class="value tint-blue" id="stat-score">0</span></div>
+            <div class="stat"><span class="caption" data-i18n="hud.question">Întrebare</span><span class="value" id="stat-progress">0/0</span></div>
+            <div class="stat"><span class="caption" data-i18n="hud.time">Timp</span><span class="value" id="stat-time">0.0s</span></div>
+            <div class="stat"><span class="caption" data-i18n="hud.value">Valoare</span><span class="value tint-orange" id="stat-value">+1000</span></div>
+            <div class="stat"><span class="caption" data-i18n="hud.score">Scor</span><span class="value tint-blue" id="stat-score">0</span></div>
           </div>
           <div class="progress" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
         </header>
 
         <!-- Controale de zoom, grupate ca în Apple Maps -->
         <div class="zoom-controls material" aria-label="Zoom">
-          <button id="zoom-in" type="button" aria-label="Mărește"><svg class="sym"><use href="#i-plus" /></svg></button>
-          <button id="zoom-out" type="button" aria-label="Micșorează"><svg class="sym"><use href="#i-minus" /></svg></button>
-          <button id="zoom-reset" type="button" aria-label="Arată toată harta"><svg class="sym"><use href="#i-location" /></svg></button>
+          <button id="zoom-in" type="button" aria-label="Mărește" data-i18n-attr="aria-label:zoom.in"><svg class="sym"><use href="#i-plus" /></svg></button>
+          <button id="zoom-out" type="button" aria-label="Micșorează" data-i18n-attr="aria-label:zoom.out"><svg class="sym"><use href="#i-minus" /></svg></button>
+          <button id="zoom-reset" type="button" aria-label="Arată toată harta" data-i18n-attr="aria-label:zoom.reset"><svg class="sym"><use href="#i-location" /></svg></button>
         </div>
 
         <div class="toast material" id="toast" role="status" aria-live="polite">
@@ -77,11 +77,11 @@
         <!-- Fereastra de greșeală: un strat peste tot ecranul; se închide cu un click/atingere oriunde.
              Cât e deschisă, cronometrul stă pe loc, iar clickul care o închide nu ajunge la hartă. -->
         <div class="mistake-layer" id="mistake" hidden>
-          <div class="mistake material" id="mistake-box" role="alertdialog" aria-label="Răspuns greșit" aria-describedby="mistake-title mistake-text" tabindex="-1">
-            <p class="mistake-label">Răspuns greșit</p>
+          <div class="mistake material" id="mistake-box" role="alertdialog" aria-label="Răspuns greșit" data-i18n-attr="aria-label:mistake.aria" aria-describedby="mistake-title mistake-text" tabindex="-1">
+            <p class="mistake-label" data-i18n="mistake.label">Răspuns greșit</p>
             <p class="mistake-title" id="mistake-title"></p>
             <p class="mistake-text" id="mistake-text"></p>
-            <p class="mistake-note"><span>Cronometrul e oprit.</span> <strong id="mistake-hint">Atinge oriunde pentru a continua</strong></p>
+            <p class="mistake-note"><span data-i18n="mistake.paused">Cronometrul e oprit.</span> <strong id="mistake-hint">Atinge oriunde pentru a continua</strong></p>
           </div>
         </div>
         <div class="hover-name" id="hover-name"></div>
@@ -90,35 +90,38 @@
       <!-- Ecran de start -->
       <section class="overlay" id="screen-start">
         <div class="sheet">
-          <h1 class="title-left">Găsește țara</h1>
-          <p class="subtitle left">Recunoaște țările de pe hartă doar după granițe.</p>
+          <div class="sheet-top">
+            <h1 class="title-left" data-i18n="start.title">Găsește țara</h1>
+            <div class="lang-picker" id="lang-picker" role="group" aria-label="Limba" data-i18n-attr="aria-label:lang.label"></div>
+          </div>
+          <p class="subtitle left" data-i18n="start.subtitle">Recunoaște țările de pe hartă doar după granițe.</p>
 
           <!-- Modul de joc: întrebarea e numele țării sau numele capitalei -->
-          <p class="caption mode-caption" id="mode-caption">Găsește țara după</p>
+          <p class="caption mode-caption" id="mode-caption" data-i18n="start.modeCaption">Găsește țara după</p>
           <div class="mode-picker" id="mode-picker" role="group" aria-labelledby="mode-caption"></div>
 
           <!-- Alegerea continentului: buton cu meniu derulant (ca pop-up button din iOS/macOS) -->
           <div class="popup" id="region-popup">
             <button class="popup-row" id="region-button" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="region-menu">
-              <span class="popup-label">Continent</span>
+              <span class="popup-label" data-i18n="start.continent">Continent</span>
               <span class="popup-value" id="region-value">Europa</span>
               <svg class="sym popup-chevrons" aria-hidden="true"><use href="#i-chevrons" /></svg>
             </button>
-            <div class="popup-menu material" id="region-menu" role="listbox" aria-label="Continent" hidden></div>
+            <div class="popup-menu material" id="region-menu" role="listbox" aria-label="Continent" data-i18n-attr="aria-label:start.continent" hidden></div>
           </div>
 
           <div class="buttons">
-            <button class="btn btn-filled" id="btn-start" type="button">Începe jocul</button>
-            <button class="btn btn-gray" id="btn-board" type="button">Clasament</button>
+            <button class="btn btn-filled" id="btn-start" type="button" data-i18n="start.play">Începe jocul</button>
+            <button class="btn btn-gray" id="btn-board" type="button" data-i18n="start.board">Clasament</button>
           </div>
 
           <div class="how">
-            <p class="section-title">Cum se joacă</p>
+            <p class="section-title" data-i18n="start.how">Cum se joacă</p>
             <ul class="how-list">
-              <li>Primești numele unei țări (sau, la modul „Capitală”, numele capitalei ei) și dai click pe țară pe hartă. Țările găsite devin verzi.</li>
-              <li>Fiecare țară valorează până la 1.000 de puncte. Punctele scad cu fiecare clipă, până la 100 la 15 secunde, deci răspunde repede.</li>
-              <li>Fiecare greșeală scade 1/3 din punctele țării. După 3 greșeli, țara îți este arătată și nu primești puncte.</li>
-              <li>Mărește harta cu rotița mouse-ului, cu două degete sau cu butoanele + și −.</li>
+              <li data-i18n="start.how1">Primești numele unei țări (sau, la modul „Capitală”, numele capitalei ei) și dai click pe țară pe hartă. Țările găsite devin verzi.</li>
+              <li data-i18n="start.how2">Fiecare țară valorează până la 1.000 de puncte. Punctele scad cu fiecare clipă, până la 100 la 15 secunde, deci răspunde repede.</li>
+              <li data-i18n="start.how3">Fiecare greșeală scade 1/3 din punctele țării. După 3 greșeli, țara îți este arătată și nu primești puncte.</li>
+              <li data-i18n="start.how4">Mărește harta cu rotița mouse-ului, cu două degete sau cu butoanele + și −.</li>
             </ul>
           </div>
         </div>
@@ -127,24 +130,24 @@
       <!-- Ecran final -->
       <section class="overlay" id="screen-end" hidden>
         <div class="sheet">
-          <p class="caption center">Joc terminat</p>
+          <p class="caption center" data-i18n="end.over">Joc terminat</p>
           <p class="final-score" id="end-score">0</p>
-          <p class="center secondary">puncte</p>
+          <p class="center secondary" data-i18n="end.points">puncte</p>
 
           <div class="stat-grid">
-            <div><span id="end-correct">0</span><small>ghicite</small></div>
-            <div><span id="end-accuracy">0%</span><small>din prima</small></div>
-            <div><span id="end-mistakes">0</span><small>greșeli</small></div>
-            <div><span id="end-avg">0s</span><small>timp mediu</small></div>
+            <div><span id="end-correct">0</span><small data-i18n="end.found">ghicite</small></div>
+            <div><span id="end-accuracy">0%</span><small data-i18n="end.firstTry">din prima</small></div>
+            <div><span id="end-mistakes">0</span><small data-i18n="end.mistakes">greșeli</small></div>
+            <div><span id="end-avg">0s</span><small data-i18n="end.avg">timp mediu</small></div>
           </div>
 
           <div class="missed" id="end-missed"></div>
 
           <form class="save-form" id="save-form" autocomplete="on">
-            <label for="player-name" class="caption">Numele tău pentru clasament</label>
+            <label for="player-name" class="caption" data-i18n="end.nameLabel">Numele tău pentru clasament</label>
             <div class="save-row">
-              <input id="player-name" name="nickname" maxlength="20" placeholder="ex. Alex" required />
-              <button class="btn btn-filled btn-compact" id="btn-save" type="submit">Salvează</button>
+              <input id="player-name" name="nickname" maxlength="20" placeholder="ex. Alex" data-i18n-attr="placeholder:end.namePlaceholder" required />
+              <button class="btn btn-filled btn-compact" id="btn-save" type="submit" data-i18n="end.save">Salvează</button>
             </div>
             <p class="save-error" id="save-error" role="alert"></p>
           </form>
@@ -152,8 +155,8 @@
           <div id="end-board"></div>
 
           <div class="buttons">
-            <button class="btn btn-filled" id="btn-again" type="button"><svg class="sym"><use href="#i-play" /></svg>Joacă din nou</button>
-            <button class="btn btn-gray" id="btn-menu" type="button">Meniu</button>
+            <button class="btn btn-filled" id="btn-again" type="button"><svg class="sym"><use href="#i-play" /></svg><span data-i18n="end.again">Joacă din nou</span></button>
+            <button class="btn btn-gray" id="btn-menu" type="button" data-i18n="end.menu">Meniu</button>
           </div>
         </div>
       </section>
@@ -162,16 +165,16 @@
       <section class="overlay" id="screen-board" hidden>
         <div class="sheet">
           <div class="sheet-nav">
-            <button class="link-btn" id="btn-board-back" type="button"><svg class="sym"><use href="#i-back" /></svg>Înapoi</button>
+            <button class="link-btn" id="btn-board-back" type="button"><svg class="sym"><use href="#i-back" /></svg><span data-i18n="board.back">Înapoi</span></button>
           </div>
-          <h1 class="title-left">Clasament</h1>
-          <p class="subtitle left">Top 10 pentru fiecare continent.</p>
-          <div class="mode-picker" id="board-modes" role="group" aria-label="Mod de joc"></div>
+          <h1 class="title-left" data-i18n="board.title">Clasament</h1>
+          <p class="subtitle left" data-i18n="board.subtitle">Top 10 pentru fiecare continent.</p>
+          <div class="mode-picker" id="board-modes" role="group" aria-label="Mod de joc" data-i18n-attr="aria-label:board.modeAria"></div>
           <div class="segmented" id="board-regions"></div>
           <p class="board-count" id="board-count" aria-live="polite"></p>
           <div id="board-list"></div>
           <div class="buttons">
-            <button class="btn btn-filled" id="btn-board-play" type="button"><svg class="sym"><use href="#i-play" /></svg>Joacă</button>
+            <button class="btn btn-filled" id="btn-board-play" type="button"><svg class="sym"><use href="#i-play" /></svg><span data-i18n="board.play">Joacă</span></button>
           </div>
         </div>
       </section>

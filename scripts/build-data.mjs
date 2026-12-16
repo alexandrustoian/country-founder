@@ -59,6 +59,12 @@ const NAME_OVERRIDES = {
     TW: 'Taiwan',
     BN: 'Brunei',
     CZ: 'Czechia',
+    CN: 'China',
+    GM: 'The Gambia',
+    MK: 'North Macedonia',
+    CI: "Côte d'Ivoire (Ivory Coast)",
+    ST: 'São Tomé and Príncipe',
+    TR: 'Turkey',
   },
 };
 
