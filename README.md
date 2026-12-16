@@ -127,7 +127,10 @@ index.html              pagina jocului
 src/main.js             harta (D3), logica jocului, ecranele
 src/config.js           continentele, modurile de joc, numărul de țări și formula de punctaj
 src/capitals.js         capitalele țărilor, în română și engleză (modul „Capitală”)
-src/i18n.js             traducerile (română / engleză) și butonul de limbă
+src/i18n.js             traducerile (română / engleză), butonul de limbă și ?lang=en
+public/robots.txt       reguli pentru motoarele de căutare
+public/sitemap.xml      lista paginilor (RO și EN), pentru Search Console
+public/og-image.jpg     imaginea de previzualizare a linkului
 src/geo.js              proiecțiile hărții și pragul pentru țări prea mici
 src/leaderboard.js      comunicarea cu API-ul de clasament
 src/style.css           stilurile
@@ -141,6 +144,17 @@ src/moderation.js       filtrul de nume nepotrivite (română și engleză)
 worker/src/index.js     Worker-ul Cloudflare (clasament online pentru GitHub Pages)
 worker/worker.js        Worker-ul într-un singur fișier, gata de lipit în Cloudflare
 ```
+
+## Motoare de căutare (Google, Bing)
+
+Site-ul are `public/robots.txt` (indexarea e permisă) și `public/sitemap.xml`, cu cele două variante ale paginii: română (`https://pauzadejoc.ro/`) și engleză (`https://pauzadejoc.ro/?lang=en`). `index.html` are adresa oficială (canonical), legăturile `hreflang` între limbi și etichete Open Graph pentru previzualizarea linkului, cu imaginea `public/og-image.jpg` (1200×630). În engleză, `src/i18n.js` schimbă titlul, descrierea, canonical și Open Graph. Butonul RO / EN schimbă și adresa din bara browserului, așa că un link copiat se deschide în aceeași limbă.
+
+Înregistrarea la motoarele de căutare se face o singură dată, manual:
+
+1. **Google Search Console** (search.google.com/search-console): adaugă proprietatea de tip *Domeniu* `pauzadejoc.ro` și verifică-o cu înregistrarea TXT în DNS. Apoi, la *Sitemapuri*, trimite `sitemap.xml`, iar la *Inspecția adresei URL* cere indexarea pentru `https://pauzadejoc.ro/`.
+2. **Bing Webmaster Tools** (bing.com/webmasters): importă site-ul din Search Console. Bing alimentează și DuckDuckGo, Yahoo și Ecosia.
+
+Când se schimbă mult conținutul, actualizează `lastmod` din `sitemap.xml`.
 
 ## Securitate
 

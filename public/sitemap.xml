@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Paginile site-ului, pentru Google Search Console și Bing Webmaster Tools.
+     Jocul are aceeași pagină în două limbi: română (/) și engleză (/?lang=en). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://pauzadejoc.ro/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://pauzadejoc.ro/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pauzadejoc.ro/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pauzadejoc.ro/" />
+  </url>
+  <url>
+    <loc>https://pauzadejoc.ro/?lang=en</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://pauzadejoc.ro/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pauzadejoc.ro/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pauzadejoc.ro/" />
+  </url>
+</urlset>

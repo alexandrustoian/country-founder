@@ -180,8 +180,23 @@ const STRINGS = {
   },
 };
 
-export let lang = loadLang();
+// Limba din adresă: pauzadejoc.ro/?lang=en deschide jocul în engleză (adresa pe care o
+// indexează motoarele de căutare pentru varianta în engleză). Fără ?lang, se folosește
+// alegerea ținută minte în browser, apoi româna.
+function langFromUrl() {
+  try {
+    const l = new URLSearchParams(location.search).get('lang');
+    return l && Object.hasOwn(LANGS, l) ? l : null;
+  } catch {
+    return null;
+  }
+}
 function loadLang() {
+  const fromUrl = langFromUrl();
+  if (fromUrl) {
+    remember(fromUrl);
+    return fromUrl;
+  }
   try {
     const l = localStorage.getItem(STORE_KEY);
     return l && Object.hasOwn(LANGS, l) ? l : DEFAULT_LANG;
@@ -189,14 +204,34 @@ function loadLang() {
     return DEFAULT_LANG;
   }
 }
-export function setLang(l) {
-  if (!Object.hasOwn(LANGS, l)) return;
-  lang = l;
+function remember(l) {
   try {
     localStorage.setItem(STORE_KEY, l);
   } catch {
     /* stocarea poate fi indisponibilă */
   }
+}
+export let lang = loadLang();
+
+// Adresa din bara browserului urmează limba: ?lang=en în engleză, fără parametru în română.
+// Așa, un link copiat deschide jocul în aceeași limbă.
+const SITE = 'https://pauzadejoc.ro/';
+const pageUrl = (l) => (l === DEFAULT_LANG ? SITE : `${SITE}?lang=${l}`);
+function syncUrl() {
+  try {
+    const url = new URL(location.href);
+    if (lang === DEFAULT_LANG) url.searchParams.delete('lang');
+    else url.searchParams.set('lang', lang);
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
+  } catch {
+    /* fără history API */
+  }
+}
+export function setLang(l) {
+  if (!Object.hasOwn(LANGS, l)) return;
+  lang = l;
+  remember(l);
+  syncUrl();
 }
 
 // t('game.correct', { pts: 120 }) → „Corect! +120”
@@ -252,9 +287,17 @@ export const capitalName = (code) => {
 
 // Înlocuiește textele fixe din pagină (elementele cu data-i18n / data-i18n-attr)
 export function applyStatic(doc = document) {
+  syncUrl();
   doc.documentElement.lang = lang;
   doc.title = t('doc.title');
-  doc.querySelector('meta[name="description"]')?.setAttribute('content', t('doc.description'));
+  const meta = (sel, value) => doc.querySelector(sel)?.setAttribute(sel.startsWith('link') ? 'href' : 'content', value);
+  meta('meta[name="description"]', t('doc.description'));
+  meta('link[rel="canonical"]', pageUrl(lang));
+  meta('meta[property="og:url"]', pageUrl(lang));
+  meta('meta[property="og:title"]', t('doc.title'));
+  meta('meta[property="og:description"]', t('doc.description'));
+  meta('meta[property="og:locale"]', lang === 'en' ? 'en_GB' : 'ro_RO');
+  meta('meta[property="og:locale:alternate"]', lang === 'en' ? 'ro_RO' : 'en_GB');
   doc.querySelectorAll('[data-i18n]').forEach((el) => {
     el.textContent = t(el.dataset.i18n);
   });
