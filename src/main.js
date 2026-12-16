@@ -199,11 +199,11 @@ function focusCountry(key) {
   }
   const fit = 0.26 / Math.max((x1 - x0) / WIDTH, (y1 - y0) / HEIGHT, 0.004);
   const k = Math.max(home.k, Math.min(8, fit)); // maxim ×8, ca să rămână vecinii în imagine
-  const t = zoomIdentity
+  const target = zoomIdentity
     .translate(WIDTH / 2, HEIGHT * 0.68)
     .scale(k)
     .translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
-  animate(750).call(zoomBehavior.transform, t);
+  animate(750).call(zoomBehavior.transform, target);
 }
 
 // Numărătoare animată pentru scorul final
@@ -336,9 +336,9 @@ function tick() {
 
 // Cât valorează țara curentă (scade la fiecare greșeală)
 function updateValue() {
-  const t = elapsed();
-  ui.time.textContent = `${t.toFixed(1)}s`;
-  ui.value.textContent = `+${fmt(pointsFor(t, game.wrong))}`;
+  const secs = elapsed();
+  ui.time.textContent = `${secs.toFixed(1)}s`;
+  ui.value.textContent = `+${fmt(pointsFor(secs, game.wrong))}`;
 }
 
 // Prima atingere/click pe o țară (chiar și pentru a muta harta) pornește cronometrul
@@ -356,11 +356,12 @@ root.on('click', (event) => {
 function answer(key) {
   const target = game.queue[game.index];
   if (key === target.key) {
-    const t = Math.max(elapsed(), MIN_ANSWER_SECONDS);
-    const pts = pointsFor(t, game.wrong);
+    // „secs”, nu „t”: t(...) e funcția de traducere
+    const secs = Math.max(elapsed(), MIN_ANSWER_SECONDS);
+    const pts = pointsFor(secs, game.wrong);
     game.score += pts;
     game.correct.add(key);
-    game.answers.push({ code: target.code, found: true, wrong: game.wrong, seconds: t });
+    game.answers.push({ code: target.code, found: true, wrong: game.wrong, seconds: secs });
     ui.score.textContent = fmt(game.score);
     nodesFor(key).classed('correct', true);
     toast(t('game.correct', { pts: fmt(pts) }), 'good');
