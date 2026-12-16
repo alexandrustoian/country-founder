@@ -233,6 +233,21 @@ button { font: inherit; color: inherit; }
 
 h1 { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; text-align: center; }
 .title-left { text-align: left; }
+
+/* Titlul ecranului de start, cu butonul de limbă (RO / EN) în dreapta */
+.sheet-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.lang-picker {
+  flex: none; display: flex; gap: 2px; margin-top: 4px; padding: 2px; border-radius: 9px; background: var(--fill);
+}
+.lang-picker button {
+  min-width: 40px; min-height: 30px; padding: 0 8px; border: 0; border-radius: 7px; background: transparent;
+  color: var(--label-2); font-size: 13px; font-weight: 600; letter-spacing: 0.02em; cursor: pointer;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+.lang-picker button[aria-pressed='true'] {
+  background: light-dark(#ffffff, #636366); color: var(--label);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.14), 0 0 0 0.5px rgb(0 0 0 / 0.04);
+}
 .subtitle { margin: 8px 0 20px; color: var(--label-2); text-align: center; font-size: 16px; }
 .subtitle.left { text-align: left; }
 .subtitle b { color: var(--label); }

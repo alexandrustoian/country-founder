@@ -6,6 +6,8 @@ Quiz de geografie cu harta lumii. Pe hartă se văd doar granițele țărilor. J
 
 Jocul are două **moduri**, alese pe ecranul de start: **Numele țării** (primești numele țării) și **Capitală** (primești numele capitalei și cauți țara ei). Capitalele, în română, sunt în `src/capitals.js`. Țările la care capitala are aproape același nume ca țara (de exemplu Kuweit, Panama sau Mexic) nu apar în modul „Capitală”. Fiecare mod are clasamentul lui: în fișierul de clasament, modul „Capitală” folosește chei ca `capitale:europe`.
 
+Jocul e în **română** (implicit) sau **engleză**, cu butonul **RO / EN** din colțul ecranului de start; alegerea e ținută minte în browser. Toate textele, numele țărilor și ale capitalelor se schimbă odată cu limba. Traducerile sunt în `src/i18n.js`, numele țărilor în engleză în `src/data/countries.json` (câmpul `en`), iar capitalele în engleză în `src/capitals.js` (`CAPITALS_EN_DIFF`). Clasamentele sunt aceleași pentru ambele limbi.
+
 Statele prea mici ca să fie nimerite cu click pe harta continentului nu intră în joc (de exemplu, Vaticanul, Monaco, Singapore sau insulele mici din Caraibe și Pacific). Pragul se calculează separat pentru fiecare hartă: Slovenia intră în jocul pe Europa, dar nu și în „Toată lumea”, unde e prea mică. Pragurile sunt în `src/geo.js`, iar `npm run data` afișează lista țărilor excluse.
 
 Țări pe sesiune: Europa, Asia, Africa și Toată lumea 20, America de Nord 15, America de Sud 10, Oceania 5 (setarea `questions` din `src/config.js`).
@@ -124,7 +126,8 @@ Setări opționale ale Worker-ului (ca variabile simple): `GITHUB_REPO`, `GITHUB
 index.html              pagina jocului
 src/main.js             harta (D3), logica jocului, ecranele
 src/config.js           continentele, modurile de joc, numărul de țări și formula de punctaj
-src/capitals.js         capitalele țărilor, în română (modul „Capitală”)
+src/capitals.js         capitalele țărilor, în română și engleză (modul „Capitală”)
+src/i18n.js             traducerile (română / engleză) și butonul de limbă
 src/geo.js              proiecțiile hărții și pragul pentru țări prea mici
 src/leaderboard.js      comunicarea cu API-ul de clasament
 src/style.css           stilurile

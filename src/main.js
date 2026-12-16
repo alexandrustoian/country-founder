@@ -5,11 +5,12 @@ import { feature } from 'topojson-client';
 import topo from 'world-atlas/countries-50m.json';
 import COUNTRIES from './data/countries.json';
 import {
-  MAX_WRONG, pointsFor, NAME_MAX_LENGTH, REGIONS, DEFAULT_REGION, MODES, DEFAULT_MODE, capitalOf, questionsFor, poolFor,
+  MAX_WRONG, pointsFor, NAME_MAX_LENGTH, REGIONS, DEFAULT_REGION, MODES, DEFAULT_MODE, questionsFor, poolFor,
 } from './config.js';
 import { WIDTH, HEIGHT, PAD, featureKey, pathFor } from './geo.js';
 import { fetchLeaderboard, submitScore, createGame, reportFinished } from './leaderboard.js';
 import { isInappropriateName } from './moderation.js';
+import { LANGS, lang, setLang, t, locale, countryName, capitalName, applyStatic, serverMessage } from './i18n.js';
 import './style.css';
 
 // ---------------------------------------------------------------------------
@@ -123,12 +124,15 @@ function setMode(m) {
 }
 // La modul „Capitală”: „Ungaria, care are capitala Budapesta” în mesaje și „Ungaria, capitala
 // Budapesta” în etichete scurte (numele la hover, lista de la final). La modul „Țara”: doar „Ungaria”.
+// Numele țării și al capitalei sunt în limba aleasă (vezi src/i18n.js).
 const withCapital = (c, m, short = false) => {
-  const cap = m === 'capitals' && capitalOf(c.code);
-  if (!cap) return c.ro;
-  return short ? `${c.ro}, capitala ${cap}` : `${c.ro}, care are capitala ${cap}`;
+  const cap = m === 'capitals' && capitalName(c.code);
+  const country = countryName(c);
+  if (!cap) return country;
+  return t(short ? 'game.withCapitalShort' : 'game.withCapital', { country, capital: cap });
 };
-const boardLabel = (r, m) => `${REGIONS[r].label}${m === 'capitals' ? ' · capitale' : ''}`;
+const regionLabel = (r) => t(`region.${r}`);
+const boardLabel = (r, m) => `${regionLabel(r)}${m === 'capitals' ? t('board.capitalsSuffix') : ''}`;
 
 function setRegion(r) {
   region = r;
@@ -139,14 +143,14 @@ function setRegion(r) {
   }
 }
 
-const fmt = (n) => n.toLocaleString('ro-RO');
+const fmt = (n) => n.toLocaleString(locale());
 
 // Data și ora unui scor, în fusul orar al jucătorului: „15.12.2026, 14:07” (ora în format 24h)
 const pad2 = (n) => String(n).padStart(2, '0');
 function scoreWhen(iso) {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return '';
-  return `${d.toLocaleDateString('ro-RO')}, ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+  return `${d.toLocaleDateString(locale())}, ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
 }
 
 function escapeHtml(s) {
@@ -247,12 +251,12 @@ async function startGame() {
     if (session) {
       id = session.id;
       queue = session.codes.map((code) => BY_CODE.get(code));
-      if (queue.some((c) => !c)) throw new Error('Răspuns neașteptat de la server.');
+      if (queue.some((c) => !c)) throw new Error(t('game.badServer'));
     } else {
       queue = shuffle(pool.slice()).slice(0, questionsFor(region, pool.length)); // fără server: clasament local
     }
   } catch (err) {
-    toast(err.message || 'Jocul nu a putut porni. Încearcă din nou.', 'bad');
+    toast(serverMessage(err.message) || t('game.startFailed'), 'bad');
     return;
   } finally {
     starting = false;
@@ -279,7 +283,7 @@ async function startGame() {
   drawMap(region);
   playableNodes().classed('playable', true);
   ui.score.textContent = '0';
-  ui.hudCaption.textContent = `${REGIONS[region].label} · ${playMode === 'capitals' ? 'Capitală' : 'Găsește'}`;
+  ui.hudCaption.textContent = `${regionLabel(region)} · ${t(playMode === 'capitals' ? 'hud.capital' : 'hud.find')}`;
   show(null);
   svg.call(zoomBehavior.transform, homeTransform());
   nextQuestion();
@@ -292,7 +296,7 @@ function nextQuestion() {
   const c = game.queue[game.index];
   game.wrong = 0;
   game.locked = false;
-  ui.prompt.textContent = game.mode === 'capitals' ? capitalOf(c.code) : c.ro;
+  ui.prompt.textContent = game.mode === 'capitals' ? capitalName(c.code) : countryName(c);
   ui.progress.textContent = `${game.index + 1}/${game.queue.length}`;
   ui.progressFill.style.width = `${(game.index / game.queue.length) * 100}%`;
   // La prima țară cronometrul pornește abia la prima atingere/click pe o țară (vezi mai jos)
@@ -359,7 +363,7 @@ function answer(key) {
     game.answers.push({ code: target.code, found: true, wrong: game.wrong, seconds: t });
     ui.score.textContent = fmt(game.score);
     nodesFor(key).classed('correct', true);
-    toast(`Corect! +${fmt(pts)}`, 'good');
+    toast(t('game.correct', { pts: fmt(pts) }), 'good');
     game.locked = true;
     const g = game;
     setTimeout(() => game === g && !g.finished && nextQuestion(), 450);
@@ -377,7 +381,7 @@ function answer(key) {
     reveal({ auto: false });
     showMistake(
       chosenText(clicked, game.mode),
-      `Uite unde e ${withCapital(target, game.mode)}.`,
+      t('game.hereIs', { name: withCapital(target, game.mode) }),
       () => {
         wrongNodes.classed('wrong', false);
         if (game === g && !g.finished) endReveal(g);
@@ -387,7 +391,7 @@ function answer(key) {
     const left = MAX_WRONG - game.wrong;
     showMistake(
       chosenText(clicked, game.mode),
-      `Mai încearcă! ${left === 1 ? 'Mai ai o încercare.' : `Mai ai ${left} încercări.`}`,
+      left === 1 ? t('game.tryAgain1') : t('game.tryAgainN', { n: left }),
       () => {
         wrongNodes.classed('wrong', false);
         if (game !== g || g.finished) return;
@@ -400,8 +404,9 @@ function answer(key) {
 
 // Ce a ales jucătorul: „Ai ales Austria, care are capitala Viena.” la modul „Capitală”
 function chosenText(c, m) {
-  const cap = capitalOf(c.code);
-  return m === 'capitals' && cap ? `Ai ales ${c.ro}, care are capitala ${cap}.` : `Aceasta e ${c.ro}.`;
+  return m === 'capitals' && capitalName(c.code)
+    ? t('game.youChose', { name: withCapital(c, m) })
+    : t('game.thisIs', { name: countryName(c) });
 }
 
 // Fereastra de greșeală: rămâne deschisă până dai click/atingi oriunde pe ecran (sau apeși
@@ -412,7 +417,7 @@ function showMistake(title, text, onClose) {
   ui.toast.classList.remove('show');
   $('mistake-title').textContent = title;
   $('mistake-text').textContent = text;
-  $('mistake-hint').textContent = `${isTouch() ? 'Atinge' : 'Dă click'} oriunde pentru a continua`;
+  $('mistake-hint').textContent = t(isTouch() ? 'mistake.hintTouch' : 'mistake.hintClick');
   mistake.onClose = onClose;
   mistake.box.hidden = false;
   $('mistake-box').focus({ preventScroll: true });
@@ -456,7 +461,7 @@ function endReveal(g) {
 
 $('btn-skip').addEventListener('click', () => {
   if (!game || game.locked || game.finished) return;
-  toast(`Uite unde e ${withCapital(game.queue[game.index], game.mode)}.`, 'info', REVEAL_MS);
+  toast(t('game.hereIs', { name: withCapital(game.queue[game.index], game.mode) }), 'info', REVEAL_MS);
   reveal();
 });
 
@@ -495,8 +500,8 @@ function finishGame() {
   const times = hits.map((a) => a.seconds);
   $('end-avg').textContent = times.length ? `${(times.reduce((x, y) => x + y, 0) / times.length).toFixed(1)}s` : '–';
   $('end-missed').innerHTML = missed.length
-    ? `<b>De exersat:</b> ${missed.map((c) => escapeHtml(withCapital(c, game.mode, true))).join('; ')}`
-    : '<b>Perfect!</b> Ai găsit toate țările.';
+    ? `<b>${escapeHtml(t('end.practice'))}</b> ${missed.map((c) => escapeHtml(withCapital(c, game.mode, true))).join('; ')}`
+    : t('end.perfect');
   $('end-rank').textContent = '';
   $('save-error').textContent = '';
   $('save-form').hidden = false;
@@ -514,7 +519,7 @@ $('save-form').addEventListener('submit', async (e) => {
   if (!name) return $('player-name').focus();
   // Verificare imediată (serverul verifică oricum din nou)
   if (isInappropriateName(name)) {
-    $('save-error').textContent = 'Numele nu este potrivit pentru clasament. Alege alt nume.';
+    $('save-error').textContent = t('end.badName');
     return $('player-name').select();
   }
   $('save-error').textContent = '';
@@ -524,19 +529,23 @@ $('save-form').addEventListener('submit', async (e) => {
     const res = await submitScore({ gameId: game.id, name, score: game.score, answers: game.answers, region: game.region, mode: game.mode });
     game.submitted = true;
     $('save-form').hidden = true;
-    $('end-rank').textContent =
-      `Ești pe locul ${res.rank} din ${res.total} în ${boardLabel(game.region, game.mode)}${res.local ? ' (clasament local)' : ''}.`;
+    $('end-rank').textContent = t('end.rank', {
+      rank: res.rank,
+      total: res.total,
+      board: boardLabel(game.region, game.mode),
+      local: res.local ? t('end.rankLocal') : '',
+    });
     renderBoard($('end-board'), res.top, res.id, res.local);
   } catch (err) {
     $('btn-save').disabled = false;
-    $('save-error').textContent = err.message || 'Scorul nu a putut fi salvat.';
+    $('save-error').textContent = serverMessage(err.message) || t('end.saveFailed');
   }
 });
 
 function renderBoard(container, rows, highlightId, local) {
-  const note = local ? '<p class="board-note">Clasament local, salvat doar în acest browser.</p>' : '';
+  const note = local ? `<p class="board-note">${escapeHtml(t('board.localNote'))}</p>` : '';
   if (!rows.length) {
-    container.innerHTML = note + '<p class="empty">Încă nu e niciun scor. Fii primul!</p>';
+    container.innerHTML = note + `<p class="empty">${escapeHtml(t('board.empty'))}</p>`;
     return;
   }
   container.innerHTML =
@@ -547,7 +556,7 @@ function renderBoard(container, rows, highlightId, local) {
           <span class="pos">${i + 1}</span>
           <span class="who">
             <span class="name">${escapeHtml(r.name)}</span>
-            <span class="meta">${Number(r.correct) || 0}/${Number(r.total ?? r.correct) || 0} țări · <span class="when">${escapeHtml(scoreWhen(r.date))}</span></span>
+            <span class="meta">${Number(r.correct) || 0}/${Number(r.total ?? r.correct) || 0} ${escapeHtml(t('board.countries'))} · <span class="when">${escapeHtml(scoreWhen(r.date))}</span></span>
           </span>
           <span class="pts">${fmt(Number(r.score) || 0)}</span>
         </li>`,
@@ -566,7 +575,7 @@ async function openBoard(r = region, m = mode) {
   $('board-regions').querySelector('[aria-pressed="true"]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
   const box = $('board-list');
   const count = $('board-count');
-  box.innerHTML = '<p class="empty">Se încarcă…</p>';
+  box.innerHTML = `<p class="empty">${escapeHtml(t('board.loading'))}</p>`;
   count.textContent = '';
   try {
     const res = await fetchLeaderboard(r, m);
@@ -574,12 +583,13 @@ async function openBoard(r = region, m = mode) {
     count.textContent = gamesLabel(Number(res.total) || 0);
     renderBoard(box, res.top, null, res.local);
   } catch {
-    box.innerHTML = '<p class="empty">Clasamentul nu a putut fi încărcat.</p>';
+    box.innerHTML = `<p class="empty">${escapeHtml(t('board.failed'))}</p>`;
   }
 }
 
-// „1 joc terminat”, „5 jocuri terminate”, „20 de jocuri terminate”
+// „1 joc terminat”, „5 jocuri terminate”, „20 de jocuri terminate” (în engleză: „1 game played”, „5 games played”)
 function gamesLabel(n) {
+  if (lang === 'en') return n === 1 ? '1 game played' : `${fmt(n)} games played`;
   if (n === 1) return '1 joc terminat';
   const de = n === 0 || n % 100 < 20 ? '' : 'de ';
   return `${fmt(n)} ${de}jocuri terminate`;
@@ -589,8 +599,8 @@ function gamesLabel(n) {
 function renderModePicker(container, selected, onPick) {
   container.innerHTML = Object.entries(MODES)
     .map(
-      ([id, m]) =>
-        `<button type="button" data-mode="${id}" aria-pressed="${id === selected}">${escapeHtml(m.label)}</button>`,
+      ([id]) =>
+        `<button type="button" data-mode="${id}" aria-pressed="${id === selected}">${escapeHtml(t(`mode.${id}`))}</button>`,
     )
     .join('');
   container.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => onPick(b.dataset.mode)));
@@ -600,8 +610,8 @@ function renderModePicker(container, selected, onPick) {
 function renderRegionPicker(container, selected, onPick) {
   container.innerHTML = Object.entries(REGIONS)
     .map(
-      ([id, r]) =>
-        `<button type="button" class="region-btn" data-region="${id}" aria-pressed="${id === selected}"><span>${escapeHtml(r.label)}</span></button>`,
+      ([id]) =>
+        `<button type="button" class="region-btn" data-region="${id}" aria-pressed="${id === selected}"><span>${escapeHtml(regionLabel(id))}</span></button>`,
     )
     .join('');
   container.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => onPick(b.dataset.region)));
@@ -616,15 +626,33 @@ function renderMenu() {
     setMode(id);
     renderMenu();
   });
-  $('region-value').textContent = REGIONS[region].label;
+  renderLangPicker();
+  $('region-value').textContent = regionLabel(region);
   regionMenu.innerHTML = Object.entries(REGIONS)
     .map(
-      ([id, r]) => `<button type="button" class="popup-item" role="option" data-region="${id}" aria-selected="${id === region}">
+      ([id]) => `<button type="button" class="popup-item" role="option" data-region="${id}" aria-selected="${id === region}">
         <svg class="sym popup-check" aria-hidden="true"><use href="#i-check" /></svg>
-        <span>${escapeHtml(r.label)}</span>
+        <span>${escapeHtml(regionLabel(id))}</span>
       </button>`,
     )
     .join('');
+}
+
+// Butonul de limbă (RO / EN) din colțul ecranului de start
+function renderLangPicker() {
+  const box = $('lang-picker');
+  box.innerHTML = Object.entries(LANGS)
+    .map(([id, label]) => `<button type="button" data-lang="${id}" lang="${id}" aria-pressed="${id === lang}">${label}</button>`)
+    .join('');
+  box.querySelectorAll('button').forEach((b) =>
+    b.addEventListener('click', () => {
+      if (b.dataset.lang === lang) return;
+      setLang(b.dataset.lang);
+      applyStatic();
+      renderMenu();
+      $('lang-picker').querySelector(`[data-lang="${lang}"]`)?.focus();
+    }),
+  );
 }
 
 function openRegionMenu() {
@@ -701,6 +729,7 @@ $('btn-board-play').addEventListener('click', () => {
   setMode(boardMode);
   startGame();
 });
+applyStatic();
 drawMap(region);
 renderMenu();
 show(ui.start);
