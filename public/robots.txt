@@ -1,0 +1,5 @@
+# Toate motoarele de căutare pot indexa site-ul
+User-agent: *
+Allow: /
+
+Sitemap: https://pauzadejoc.ro/sitemap.xml
