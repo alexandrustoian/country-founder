@@ -386,13 +386,25 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function cancelIntro() {
   intro.token++;
+  intro.onDone = null;
   intro.box.getAnimations({ subtree: true }).forEach((a) => a.cancel());
   intro.box.hidden = true;
   ui.prompt.style.visibility = '';
 }
 
+// Termină animația pe loc (de ex. la un click pe hartă cât numele e încă în centru):
+// numele sare direct în bara de sus și cronometrul pornește acum
+function finishIntro() {
+  const done = intro.onDone;
+  if (!done) return false;
+  cancelIntro();
+  done();
+  return true;
+}
+
 async function playIntro(text, caption, onDone) {
   cancelIntro();
+  intro.onDone = onDone;
   const token = intro.token;
   const alive = () => token === intro.token;
   // Numele din bara de sus e pus de la început (ascuns), ca să știm unde trebuie să ajungă
@@ -442,11 +454,7 @@ async function playIntro(text, caption, onDone) {
       return; // animația a fost oprită (joc nou sau înapoi la meniu)
     }
   }
-  if (!alive()) return;
-  ui.prompt.style.visibility = '';
-  intro.box.getAnimations({ subtree: true }).forEach((a) => a.cancel());
-  intro.box.hidden = true;
-  onDone();
+  if (alive()) finishIntro();
 }
 
 // Timpul de răspuns, la sutimi (exact cum îl primește serverul); 0 cât timp cronometrul așteaptă
@@ -486,7 +494,11 @@ function updateValue() {
 // atingere (prima doar „trece cu mouse-ul” peste țară și o face gri).
 function tryAnswer(target) {
   const el = target?.closest?.('.playable');
-  if (!el || !game || game.locked || game.finished) return;
+  if (!el || !game || game.finished) return;
+  // Un click cât numele e încă în mijlocul ecranului contează: animația se termină pe loc,
+  // iar răspunsul are timpul minim (cronometrul pornea oricum abia după animație)
+  finishIntro();
+  if (game.locked) return;
   answer(el.getAttribute('data-key'));
 }
 
@@ -632,7 +644,9 @@ function endReveal(g) {
 }
 
 $('btn-skip').addEventListener('click', () => {
-  if (!game || game.locked || game.finished) return;
+  if (!game || game.finished) return;
+  finishIntro();
+  if (game.locked) return;
   toast(t('game.hereIs', { name: withCapital(game.queue[game.index], game.mode) }), 'info', REVEAL_MS);
   reveal();
 });
