@@ -10,6 +10,7 @@ import {
 import { WIDTH, HEIGHT, featureKey, pathFor } from './geo.js';
 import { fetchLeaderboard, submitScore, createGame, reportFinished } from './leaderboard.js';
 import { isInappropriateName } from './moderation.js';
+import { TRIVIA } from './trivia.js';
 import { LANGS, lang, setLang, t, locale, countryName, capitalName, applyStatic, serverMessage } from './i18n.js';
 import './style.css';
 
@@ -194,7 +195,23 @@ const withCapital = (c, m, short = false) => {
   return t(short ? 'game.withCapitalShort' : 'game.withCapital', { country, capital: cap });
 };
 const regionLabel = (r) => t(`region.${r}`);
-const boardLabel = (r, m) => `${regionLabel(r)}${m === 'capitals' ? t('board.capitalsSuffix') : ''}`;
+const BOARD_SUFFIX_KEY = { capitals: 'board.capitalsSuffix', trivia: 'board.triviaSuffix' };
+const boardLabel = (r, m) => `${regionLabel(r)}${BOARD_SUFFIX_KEY[m] ? t(BOARD_SUFFIX_KEY[m]) : ''}`;
+// Eticheta mică de deasupra întrebării: „Găsește”, „Capitală” sau „Trivia”
+const MODE_CAPTION_KEY = { countries: 'hud.find', capitals: 'hud.capital', trivia: 'hud.trivia' };
+const modeCaption = (m) => t(MODE_CAPTION_KEY[m] ?? 'hud.find');
+
+// Textul întrebării: numele țării, numele capitalei sau o întrebare de trivia aleasă la
+// întâmplare dintre cele ale țării (în limba aleasă)
+function questionText(c, m) {
+  if (m === 'capitals') return capitalName(c.code);
+  if (m === 'trivia' && TRIVIA[c.code]) {
+    const list = TRIVIA[c.code];
+    const [ro, en] = list[Math.floor(Math.random() * list.length)];
+    return lang === 'en' ? en : ro;
+  }
+  return countryName(c);
+}
 
 function setRegion(r) {
   region = r;
@@ -345,7 +362,8 @@ async function startGame() {
     submitted: false,
   };
   ui.score.textContent = '0';
-  ui.hudCaption.textContent = `${regionLabel(region)} · ${t(playMode === 'capitals' ? 'hud.capital' : 'hud.find')}`;
+  ui.hudCaption.textContent = `${regionLabel(region)} · ${modeCaption(playMode)}`;
+  ui.hud.dataset.mode = playMode; // întrebările de trivia sunt mai lungi: alt font (vezi style.css)
   show(null); // întâi bara de joc, ca harta să fie potrivită în spațiul de sub ea
   drawMap(region);
   playableNodes().classed('playable', true);
@@ -367,8 +385,8 @@ function nextQuestion() {
   game.pausedAt = null;
   updateValue();
   const g = game;
-  const name = game.mode === 'capitals' ? capitalName(c.code) : countryName(c);
-  playIntro(name, t(game.mode === 'capitals' ? 'hud.capital' : 'hud.find'), () => {
+  const name = questionText(c, game.mode);
+  playIntro(name, modeCaption(game.mode), game.mode === 'trivia', () => {
     if (game !== g || g.finished) return;
     g.startedAt = performance.now();
     g.locked = false;
@@ -381,6 +399,7 @@ function nextQuestion() {
 const intro = { box: $('intro'), name: $('intro-name'), caption: $('intro-caption'), scrim: $('intro-scrim'), token: 0 };
 const INTRO_IN_MS = 260;
 const INTRO_HOLD_MS = 750;
+const INTRO_HOLD_LONG_MS = 1500;
 const INTRO_FLY_MS = 480;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -402,7 +421,7 @@ function finishIntro() {
   return true;
 }
 
-async function playIntro(text, caption, onDone) {
+async function playIntro(text, caption, long, onDone) {
   cancelIntro();
   intro.onDone = onDone;
   const token = intro.token;
@@ -412,18 +431,32 @@ async function playIntro(text, caption, onDone) {
   ui.prompt.style.visibility = 'hidden';
   intro.caption.textContent = caption;
   intro.name.textContent = text;
+  intro.name.classList.toggle('long', long);
   intro.box.hidden = false;
-  // Numele mare încape pe o singură linie: micșorăm literele la numele lungi
-  let size = Math.min(52, Math.max(30, window.innerWidth / 9));
-  intro.name.style.fontSize = `${size}px`;
-  const maxWidth = intro.box.clientWidth * 0.9;
-  while (intro.name.scrollWidth > maxWidth && size > 18) {
-    size -= 2;
+  let size;
+  if (long) {
+    // Întrebarea de trivia: pe mai multe rânduri, cât să ocupe cel mult jumătate din ecran
+    size = Math.min(36, Math.max(24, window.innerWidth / 14));
     intro.name.style.fontSize = `${size}px`;
+    while (intro.name.scrollHeight > intro.box.clientHeight * 0.45 && size > 16) {
+      size -= 2;
+      intro.name.style.fontSize = `${size}px`;
+    }
+  } else {
+    // Numele mare încape pe o singură linie: micșorăm literele la numele lungi
+    size = Math.min(52, Math.max(30, window.innerWidth / 9));
+    intro.name.style.fontSize = `${size}px`;
+    const maxWidth = intro.box.clientWidth * 0.9;
+    while (intro.name.scrollWidth > maxWidth && size > 18) {
+      size -= 2;
+      intro.name.style.fontSize = `${size}px`;
+    }
   }
+  // O întrebare se citește mai greu decât un nume: stă puțin mai mult în centru
+  const hold = long ? INTRO_HOLD_LONG_MS : INTRO_HOLD_MS;
 
   if (reduceMotion()) {
-    await wait(INTRO_HOLD_MS);
+    await wait(hold);
   } else {
     const appear = { duration: INTRO_IN_MS, easing: 'cubic-bezier(0.2, 0.9, 0.3, 1.2)' };
     intro.name.animate(
@@ -435,17 +468,24 @@ async function playIntro(text, caption, onDone) {
     );
     intro.caption.animate([{ opacity: 0 }, { opacity: 1 }], { duration: INTRO_IN_MS });
     intro.scrim.animate([{ opacity: 0 }, { opacity: 1 }], { duration: INTRO_IN_MS });
-    await wait(INTRO_IN_MS + INTRO_HOLD_MS);
+    await wait(INTRO_IN_MS + hold);
     if (!alive()) return;
     // Zborul: de la numele mare din centru până la locul lui din bara de sus
     const from = intro.name.getBoundingClientRect();
     const to = ui.prompt.getBoundingClientRect();
     const scale = parseFloat(getComputedStyle(ui.prompt).fontSize) / size;
     const fly = { duration: INTRO_FLY_MS, easing: 'cubic-bezier(0.55, 0, 0.25, 1)', fill: 'forwards' };
+    const moved = `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${scale})`;
+    // Întrebarea lungă se împarte altfel pe rânduri sus, deci se estompează în timp ce zboară,
+    // iar textul din bară apare treptat în locul ei
     const flight = intro.name.animate(
-      [{ transform: 'none' }, { transform: `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${scale})` }],
+      long ? [{ transform: 'none', opacity: 1 }, { transform: moved, opacity: 0 }] : [{ transform: 'none' }, { transform: moved }],
       fly,
     );
+    if (long) {
+      ui.prompt.style.visibility = '';
+      ui.prompt.animate([{ opacity: 0 }, { opacity: 0, offset: 0.4 }, { opacity: 1 }], { duration: INTRO_FLY_MS });
+    }
     intro.caption.animate([{ opacity: 1 }, { opacity: 0 }], { ...fly, duration: INTRO_FLY_MS / 2 });
     intro.scrim.animate([{ opacity: 1 }, { opacity: 0 }], fly);
     try {

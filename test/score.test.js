@@ -172,3 +172,36 @@ test('modul „Capitală”: fără țări cu capitala la fel ca numele, destule
   assert.equal(boardKey('countries', 'asia'), 'asia');
   assert.equal(boardKey('capitals', 'asia'), 'capitale:asia');
 });
+
+test('modul „Trivia”: întrebări în română și engleză, fără răspunsul în întrebare, destule țări', async () => {
+  const { poolOf } = await import('../src/validation.js');
+  const { TRIVIA } = await import('../src/trivia.js');
+  const { REGIONS, questionsFor, boardKey } = await import('../src/config.js');
+  const COUNTRIES = (await import('../src/data/countries.json', { with: { type: 'json' } })).default;
+  const byCode = new Map(COUNTRIES.map((c) => [c.code, c]));
+  const { countryName, setLang } = await import('../src/i18n.js');
+  for (const [code, list] of Object.entries(TRIVIA)) {
+    const c = byCode.get(code);
+    assert.ok(c, `cod necunoscut: ${code}`);
+    assert.ok(list.length > 0, code);
+    for (const q of list) {
+      assert.equal(q.length, 2, code);
+      for (const [i, lang] of [[0, 'ro'], [1, 'en']]) {
+        setLang(lang);
+        const name = countryName(c).toLowerCase();
+        assert.ok(q[i].endsWith('?'), `${code}: ${q[i]}`);
+        assert.ok(!q[i].toLowerCase().includes(name), `${code} (${lang}) dă răspunsul: ${q[i]}`);
+      }
+    }
+  }
+  setLang('ro');
+  // Fiecare continent are destule întrebări (în afară de Oceania, unde sunt puține țări)
+  const minimum = { europe: 20, asia: 20, africa: 20, northAmerica: 10, southAmerica: 10, oceania: 3, world: 20 };
+  for (const r of Object.keys(REGIONS)) {
+    const pool = poolOf(r, 'trivia');
+    assert.ok(pool.length >= minimum[r], `${r}: ${pool.length}`);
+    assert.ok(pool.every((c) => TRIVIA[c.code]), r);
+    assert.ok(questionsFor(r, pool.length) <= pool.length);
+  }
+  assert.equal(boardKey('trivia', 'asia'), 'trivia:asia');
+});
