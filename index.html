@@ -90,6 +90,13 @@
           <button id="zoom-reset" type="button" aria-label="Arată toată harta" data-i18n-attr="aria-label:zoom.reset"><svg class="sym"><use href="#i-location" /></svg></button>
         </div>
 
+        <!-- Întrebarea nouă: numele apare mare în mijloc, apoi zboară în bara de sus (vezi playIntro) -->
+        <div class="intro" id="intro" aria-hidden="true" hidden>
+          <div class="intro-scrim" id="intro-scrim"></div>
+          <span class="intro-caption" id="intro-caption"></span>
+          <strong class="intro-name" id="intro-name"></strong>
+        </div>
+
         <div class="toast material" id="toast" role="status" aria-live="polite">
           <svg class="sym toast-icon"><use id="toast-icon" href="#i-check" /></svg><span id="toast-text"></span>
         </div>

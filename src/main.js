@@ -7,7 +7,7 @@ import COUNTRIES from './data/countries.json';
 import {
   MAX_WRONG, pointsFor, NAME_MAX_LENGTH, REGIONS, DEFAULT_REGION, MODES, DEFAULT_MODE, questionsFor, poolFor,
 } from './config.js';
-import { WIDTH, HEIGHT, PAD, featureKey, pathFor } from './geo.js';
+import { WIDTH, HEIGHT, featureKey, pathFor } from './geo.js';
 import { fetchLeaderboard, submitScore, createGame, reportFinished } from './leaderboard.js';
 import { isInappropriateName } from './moderation.js';
 import { LANGS, lang, setLang, t, locale, countryName, capitalName, applyStatic, serverMessage } from './i18n.js';
@@ -25,13 +25,62 @@ const $ = (id) => document.getElementById(id);
 const svg = select('#map').attr('viewBox', `0 0 ${WIDTH} ${HEIGHT}`);
 const root = svg.append('g');
 
+// Harta se desenează la mărimea reală a ecranului: continentul ales umple tot spațiul liber
+// de sub bara de joc, oricât de îngust (telefon în portret) sau de lat ar fi ecranul.
+// Așa toate țările continentului se văd de la început, fără zoom.
+let view = { w: WIDTH, h: HEIGHT };
+let lastHudBottom = 0; // ultima înălțime măsurată a barei de joc (cât e ascunsă, n-o putem măsura)
+function measureView() {
+  const node = svg.node();
+  const w = node.clientWidth || WIDTH;
+  const h = node.clientHeight || HEIGHT;
+  const hud = $('hud');
+  if (!hud.hidden && hud.offsetHeight) lastHudBottom = hud.offsetTop + hud.offsetHeight;
+  const narrow = w < 640;
+  const hudBottom = lastHudBottom || (narrow ? 130 : 150);
+  const pad = {
+    top: hudBottom + 10,
+    // Pe ecranele late lăsăm loc în dreapta pentru butoanele de zoom
+    right: narrow ? 10 : 70,
+    bottom: narrow ? 14 : 20,
+    left: narrow ? 10 : 20,
+  };
+  return { w, h, pad };
+}
+
+// Ce încadrăm pe ecran: doar țările din joc ale continentului, nu tot dreptunghiul lui
+// (colțurile dreptunghiului ies mult în afară și micșorează harta). Din țările cu teritorii
+// departe (Franța cu Guyana, Țările de Jos cu insulele din Caraibe) păstrăm doar bucățile
+// aflate în zona continentului.
+function fitShape(regionId, playable) {
+  if (regionId === 'world') return undefined;
+  const bbox = REGIONS[regionId].bbox;
+  const inside = ([lon, lat]) => !bbox || (lon >= bbox[0] && lon <= bbox[2] && lat >= bbox[1] && lat <= bbox[3]);
+  const polygons = [];
+  for (const f of features) {
+    if (!playable.has(featureKey(f))) continue;
+    const g = f.geometry;
+    const parts = g.type === 'MultiPolygon' ? g.coordinates : g.type === 'Polygon' ? [g.coordinates] : [];
+    for (const p of parts) {
+      const ring = p[0];
+      const c = ring.reduce(([a, b], [x, y]) => [a + x / ring.length, b + y / ring.length], [0, 0]);
+      if (inside(c)) polygons.push(p);
+    }
+  }
+  return polygons.length ? { type: 'MultiPolygon', coordinates: polygons } : undefined;
+}
+
 // Desenează harta pentru un continent. Se poate da click doar pe țările din joc:
 // cele din afara continentului și cele prea mici rămân estompate.
 let mapPath; // proiecția hărții desenate acum (folosită ca să centrăm o țară)
 function drawMap(regionId) {
-  const path = pathFor(regionId, features, regionOf);
-  mapPath = path;
+  const { w, h, pad } = measureView();
+  view = { w, h };
+  svg.attr('viewBox', `0 0 ${w} ${h}`);
+  zoomBehavior.translateExtent([[-150, -150], [w + 150, h + 150]]);
   const playable = new Set(pools[regionId].map((c) => c.key));
+  const path = pathFor(regionId, features, regionOf, { width: w, height: h, pad, fitTo: fitShape(regionId, playable) });
+  mapPath = path;
   root.selectAll('*').remove();
   root.append('path').attr('class', 'sphere').attr('d', path({ type: 'Sphere' }));
   root
@@ -44,6 +93,26 @@ function drawMap(regionId) {
     .attr('d', path);
   svg.call(zoomBehavior.transform, homeTransform());
 }
+
+// Când se schimbă mărimea ecranului (telefonul întors, fereastra redimensionată) harta se
+// redesenează, păstrând țările deja găsite. Bara de adrese a browserului de pe telefon, care
+// apare și dispare la derulare, schimbă puțin înălțimea: atunci harta rămâne cum e.
+let resizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    const node = svg.node();
+    const w = node.clientWidth;
+    const h = node.clientHeight;
+    if (!w || !h || (w === view.w && Math.abs(h - view.h) < view.h * 0.15)) return;
+    const shown = game ? game.region : region;
+    drawMap(shown);
+    if (game && !game.finished) {
+      playableNodes().classed('playable', true);
+      for (const key of game.correct) nodesFor(key).classed('correct', true);
+    }
+  }, 200);
+});
 
 const nodesFor = (key) => root.selectAll(`[data-key="${CSS.escape(String(key))}"]`);
 const playableNodes = () => root.selectAll('.country:not(.other)');
@@ -61,16 +130,9 @@ $('zoom-in').addEventListener('click', () => svg.transition().duration(250).call
 $('zoom-out').addEventListener('click', () => svg.transition().duration(250).call(zoomBehavior.scaleBy, 1 / 1.8));
 $('zoom-reset').addEventListener('click', () => svg.transition().duration(400).call(zoomBehavior.transform, homeTransform()));
 
-// Pe ecrane înguste (telefon în portret) harta pornește mărită, ca să umple mai mult din ecran
+// Poziția de pornire: harta nemărită, pentru că e deja potrivită pe mărimea ecranului
 function homeTransform() {
-  const { clientWidth: cw, clientHeight: ch } = svg.node();
-  if (!cw || !ch) return zoomIdentity;
-  const s = Math.min(cw / WIDTH, ch / HEIGHT);
-  const k = Math.max(1, Math.min(2.6, (0.6 * ch) / (HEIGHT * s)));
-  if (k === 1) return zoomIdentity;
-  const cx = (PAD.left + WIDTH - PAD.right) / 2;
-  const cy = (PAD.top + HEIGHT - PAD.bottom) / 2;
-  return zoomIdentity.translate(WIDTH / 2, HEIGHT / 2).scale(k).translate(-cx, -cy);
+  return zoomIdentity;
 }
 
 // ---------------------------------------------------------------------------
@@ -193,14 +255,15 @@ function focusCountry(key) {
   const [[x0, y0], [x1, y1]] = mapPath.bounds(shape);
   const home = homeTransform();
   // O țară uriașă (de ex. Rusia) se vede deja întreagă: harta rămâne pe loc
-  if (!Number.isFinite(x0 + y0 + x1 + y1) || x1 - x0 > WIDTH * 0.7 || y1 - y0 > HEIGHT * 0.7) {
+  const { w, h } = view;
+  if (!Number.isFinite(x0 + y0 + x1 + y1) || x1 - x0 > w * 0.7 || y1 - y0 > h * 0.7) {
     animate(600).call(zoomBehavior.transform, home);
     return;
   }
-  const fit = 0.26 / Math.max((x1 - x0) / WIDTH, (y1 - y0) / HEIGHT, 0.004);
+  const fit = 0.26 / Math.max((x1 - x0) / w, (y1 - y0) / h, 0.004);
   const k = Math.max(home.k, Math.min(8, fit)); // maxim ×8, ca să rămână vecinii în imagine
   const target = zoomIdentity
-    .translate(WIDTH / 2, HEIGHT * 0.68)
+    .translate(w / 2, h * 0.68)
     .scale(k)
     .translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
   animate(750).call(zoomBehavior.transform, target);
@@ -263,6 +326,7 @@ async function startGame() {
     startButtons.forEach((b) => (b.disabled = false));
   }
   if (game) game.finished = true; // la „Repornește”: jocul vechi se oprește
+  cancelIntro();
   ui.toast.classList.remove('show');
   closeMistake({ silent: true });
   game = {
@@ -280,12 +344,11 @@ async function startGame() {
     finished: false,
     submitted: false,
   };
-  drawMap(region);
-  playableNodes().classed('playable', true);
   ui.score.textContent = '0';
   ui.hudCaption.textContent = `${regionLabel(region)} · ${t(playMode === 'capitals' ? 'hud.capital' : 'hud.find')}`;
-  show(null);
-  svg.call(zoomBehavior.transform, homeTransform());
+  show(null); // întâi bara de joc, ca harta să fie potrivită în spațiul de sub ea
+  drawMap(region);
+  playableNodes().classed('playable', true);
   nextQuestion();
   requestAnimationFrame(tick);
 }
@@ -295,18 +358,95 @@ function nextQuestion() {
   if (game.index >= game.queue.length) return finishGame();
   const c = game.queue[game.index];
   game.wrong = 0;
-  game.locked = false;
-  ui.prompt.textContent = game.mode === 'capitals' ? capitalName(c.code) : countryName(c);
   ui.progress.textContent = `${game.index + 1}/${game.queue.length}`;
   ui.progressFill.style.width = `${(game.index / game.queue.length) * 100}%`;
-  // La prima țară cronometrul pornește abia la prima atingere/click pe o țară (vezi mai jos)
-  game.startedAt = game.index === 0 ? null : performance.now();
+  // Cât timp numele e în mijlocul ecranului, cronometrul stă pe 0 și clickurile pe hartă nu
+  // contează (harta se poate totuși muta și mări). Cronometrul pornește când numele a ajuns sus.
+  game.locked = true;
+  game.startedAt = null;
   game.pausedAt = null;
   updateValue();
+  const g = game;
+  const name = game.mode === 'capitals' ? capitalName(c.code) : countryName(c);
+  playIntro(name, t(game.mode === 'capitals' ? 'hud.capital' : 'hud.find'), () => {
+    if (game !== g || g.finished) return;
+    g.startedAt = performance.now();
+    g.locked = false;
+  });
 }
 
-function startClock() {
-  if (game && game.startedAt === null) game.startedAt = performance.now();
+// ---------------------------------------------------------------------------
+// Întrebarea apare întâi mare, în mijlocul ecranului, apoi zboară în bara de sus
+// ---------------------------------------------------------------------------
+const intro = { box: $('intro'), name: $('intro-name'), caption: $('intro-caption'), scrim: $('intro-scrim'), token: 0 };
+const INTRO_IN_MS = 260;
+const INTRO_HOLD_MS = 750;
+const INTRO_FLY_MS = 480;
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function cancelIntro() {
+  intro.token++;
+  intro.box.getAnimations({ subtree: true }).forEach((a) => a.cancel());
+  intro.box.hidden = true;
+  ui.prompt.style.visibility = '';
+}
+
+async function playIntro(text, caption, onDone) {
+  cancelIntro();
+  const token = intro.token;
+  const alive = () => token === intro.token;
+  // Numele din bara de sus e pus de la început (ascuns), ca să știm unde trebuie să ajungă
+  ui.prompt.textContent = text;
+  ui.prompt.style.visibility = 'hidden';
+  intro.caption.textContent = caption;
+  intro.name.textContent = text;
+  intro.box.hidden = false;
+  // Numele mare încape pe o singură linie: micșorăm literele la numele lungi
+  let size = Math.min(52, Math.max(30, window.innerWidth / 9));
+  intro.name.style.fontSize = `${size}px`;
+  const maxWidth = intro.box.clientWidth * 0.9;
+  while (intro.name.scrollWidth > maxWidth && size > 18) {
+    size -= 2;
+    intro.name.style.fontSize = `${size}px`;
+  }
+
+  if (reduceMotion()) {
+    await wait(INTRO_HOLD_MS);
+  } else {
+    const appear = { duration: INTRO_IN_MS, easing: 'cubic-bezier(0.2, 0.9, 0.3, 1.2)' };
+    intro.name.animate(
+      [
+        { opacity: 0, transform: 'scale(0.8)', transformOrigin: '50% 50%' },
+        { opacity: 1, transform: 'scale(1)', transformOrigin: '50% 50%' },
+      ],
+      appear,
+    );
+    intro.caption.animate([{ opacity: 0 }, { opacity: 1 }], { duration: INTRO_IN_MS });
+    intro.scrim.animate([{ opacity: 0 }, { opacity: 1 }], { duration: INTRO_IN_MS });
+    await wait(INTRO_IN_MS + INTRO_HOLD_MS);
+    if (!alive()) return;
+    // Zborul: de la numele mare din centru până la locul lui din bara de sus
+    const from = intro.name.getBoundingClientRect();
+    const to = ui.prompt.getBoundingClientRect();
+    const scale = parseFloat(getComputedStyle(ui.prompt).fontSize) / size;
+    const fly = { duration: INTRO_FLY_MS, easing: 'cubic-bezier(0.55, 0, 0.25, 1)', fill: 'forwards' };
+    const flight = intro.name.animate(
+      [{ transform: 'none' }, { transform: `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${scale})` }],
+      fly,
+    );
+    intro.caption.animate([{ opacity: 1 }, { opacity: 0 }], { ...fly, duration: INTRO_FLY_MS / 2 });
+    intro.scrim.animate([{ opacity: 1 }, { opacity: 0 }], fly);
+    try {
+      await flight.finished;
+    } catch {
+      return; // animația a fost oprită (joc nou sau înapoi la meniu)
+    }
+  }
+  if (!alive()) return;
+  ui.prompt.style.visibility = '';
+  intro.box.getAnimations({ subtree: true }).forEach((a) => a.cancel());
+  intro.box.hidden = true;
+  onDone();
 }
 
 // Timpul de răspuns, la sutimi (exact cum îl primește serverul); 0 cât timp cronometrul așteaptă
@@ -341,15 +481,9 @@ function updateValue() {
   ui.value.textContent = `+${fmt(pointsFor(secs, game.wrong))}`;
 }
 
-// Prima atingere/click pe o țară (chiar și pentru a muta harta) pornește cronometrul
-root.on('pointerdown', (event) => {
-  if (event.target.closest('.playable') && game && !game.finished) startClock();
-});
-
 root.on('click', (event) => {
   const el = event.target.closest('.playable');
   if (!el || !game || game.locked || game.finished) return;
-  startClock();
   answer(el.getAttribute('data-key'));
 });
 
@@ -710,6 +844,7 @@ function saveName(name) {
 
 function toMenu() {
   if (game) game.finished = true;
+  cancelIntro();
   ui.toast.classList.remove('show');
   closeMistake({ silent: true });
   game = null;

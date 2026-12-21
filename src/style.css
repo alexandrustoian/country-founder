@@ -139,6 +139,25 @@ button { font: inherit; color: inherit; }
 .progress-fill { height: 100%; width: 0; background: var(--blue); border-radius: 0 3px 3px 0; transition: width 0.4s var(--ease); }
 
 
+/* ---------- Întrebarea nouă, mare în mijlocul ecranului ---------- */
+/* Nu prinde clickurile: harta se poate muta și mări cât timp numele e în centru */
+.intro {
+  position: absolute; inset: 0; z-index: 4; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+}
+.intro[hidden] { display: none; }
+.intro-scrim {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 45% at center, color-mix(in srgb, var(--bg) 85%, transparent) 0%, color-mix(in srgb, var(--bg) 40%, transparent) 55%, transparent 100%);
+}
+.intro-caption, .intro-name { position: relative; }
+.intro-caption { font-size: 15px; font-weight: 600; color: var(--label-2); text-transform: uppercase; letter-spacing: 0.06em; }
+/* Aceleași litere ca numele din bara de sus (#prompt-name), ca trecerea dintre ele să nu se vadă */
+.intro-name {
+  font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; white-space: nowrap;
+  color: var(--label); transform-origin: 0 0; will-change: transform;
+}
+
 /* ---------- Zoom ---------- */
 .zoom-controls {
   position: absolute; z-index: 2; right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom));
@@ -403,4 +422,29 @@ h1 { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -0.025em; lin
   .sheet { padding: 22px 18px 18px; border-radius: 24px; }
   h1 { font-size: 30px; }
   .final-score { font-size: 54px; }
+}
+
+/* ---------- Telefon ținut orizontal ---------- */
+/* Ecranul e jos, deci bara de joc stă pe un singur rând: întrebarea, statisticile și butoanele
+   unele lângă altele. Așa harta are aproape toată înălțimea. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .hud {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; column-gap: 10px;
+    top: max(6px, env(safe-area-inset-top)); width: min(calc(100% - 16px), 920px);
+    padding: 6px 12px 0; border-radius: 16px;
+  }
+  .hud-top { display: contents; }
+  .hud-prompt { grid-column: 1; grid-row: 1; min-width: 0; }
+  .hud-prompt .caption { font-size: 10px; }
+  .prompt-line { min-width: 0; flex-wrap: nowrap; }
+  #prompt-name { font-size: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hud-stats { grid-column: 2; grid-row: 1; grid-template-columns: repeat(4, auto); margin: 0; padding: 2px 0; border-top: 0; }
+  .stat { padding: 0 10px; }
+  .stat .value { font-size: 15px; }
+  .stat .caption { font-size: 9px; }
+  .hud-actions { grid-column: 3; grid-row: 1; gap: 6px; }
+  .pill-btn span { display: none; }
+  .pill-btn { width: 32px; height: 32px; padding: 0; justify-content: center; }
+  .icon-btn { width: 32px; height: 32px; }
+  .progress { grid-column: 1 / -1; grid-row: 2; margin: 6px -12px 0; }
 }
