@@ -423,3 +423,28 @@ h1 { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -0.025em; lin
   h1 { font-size: 30px; }
   .final-score { font-size: 54px; }
 }
+
+/* ---------- Telefon ținut orizontal ---------- */
+/* Ecranul e jos, deci bara de joc stă pe un singur rând: întrebarea, statisticile și butoanele
+   unele lângă altele. Așa harta are aproape toată înălțimea. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .hud {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; column-gap: 10px;
+    top: max(6px, env(safe-area-inset-top)); width: min(calc(100% - 16px), 920px);
+    padding: 6px 12px 0; border-radius: 16px;
+  }
+  .hud-top { display: contents; }
+  .hud-prompt { grid-column: 1; grid-row: 1; min-width: 0; }
+  .hud-prompt .caption { font-size: 10px; }
+  .prompt-line { min-width: 0; flex-wrap: nowrap; }
+  #prompt-name { font-size: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hud-stats { grid-column: 2; grid-row: 1; grid-template-columns: repeat(4, auto); margin: 0; padding: 2px 0; border-top: 0; }
+  .stat { padding: 0 10px; }
+  .stat .value { font-size: 15px; }
+  .stat .caption { font-size: 9px; }
+  .hud-actions { grid-column: 3; grid-row: 1; gap: 6px; }
+  .pill-btn span { display: none; }
+  .pill-btn { width: 32px; height: 32px; padding: 0; justify-content: center; }
+  .icon-btn { width: 32px; height: 32px; }
+  .progress { grid-column: 1 / -1; grid-row: 2; margin: 6px -12px 0; }
+}
