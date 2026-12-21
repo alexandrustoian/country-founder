@@ -2348,7 +2348,8 @@ var trivia_default = {
     ["Carol al III-lea este regele c\u0103rei \u021B\u0103ri?", "Charles III is king of which country?"],
     ["\xCEn ce \u021Bar\u0103 s-a deschis prima linie de metrou din lume, \xEEn 1863?", "In which country did the world\u2019s first underground railway open, in 1863?"],
     ["Din ce \u021Bar\u0103 era fizicianul Stephen Hawking?", "Which country was the physicist Stephen Hawking from?"],
-    ["Din ce \u021Bar\u0103 era Alexander Fleming, care a descoperit penicilina?", "Which country was Alexander Fleming, who discovered penicillin, from?"]
+    ["Din ce \u021Bar\u0103 era Alexander Fleming, care a descoperit penicilina?", "Which country was Alexander Fleming, who discovered penicillin, from?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 lira sterlin\u0103?", "Which country\u2019s currency is the pound sterling?"]
   ],
   DE: [
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 Poarta Brandenburg?", "In which country is the Brandenburg Gate?"],
@@ -2422,7 +2423,8 @@ var trivia_default = {
     ["\xCEn ce \u021Bar\u0103 circul\u0103 trenul panoramic Glacier Express?", "In which country does the Glacier Express panoramic train run?"],
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 sta\u021Biunea Zermatt, unde nu au voie ma\u0219ini?", "In which country is the car-free resort of Zermatt?"],
     ["\xCEn ce \u021Bar\u0103 se \u021Bine Forumul Economic Mondial de la Davos?", "In which country is the World Economic Forum in Davos held?"],
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 cascada Rheinfall, una dintre cele mai mari cascade din Europa?", "In which country is the Rhine Falls, one of the largest waterfalls in Europe?"]
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 cascada Rheinfall, una dintre cele mai mari cascade din Europa?", "In which country is the Rhine Falls, one of the largest waterfalls in Europe?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 francul, cu cuv\xE2ntul \u201EHelvetia\u201D scris pe monede?", "Which country\u2019s currency is the franc, with the word \u201CHelvetia\u201D on its coins?"]
   ],
   GR: [
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 Acropola?", "In which country is the Acropolis?"],
@@ -2617,7 +2619,8 @@ var trivia_default = {
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul vechi din Var\u0219ovia, reconstruit dup\u0103 r\u0103zboi?", "In which country is the Old Town of Warsaw, rebuilt after the war?"],
     ["Din ce \u021Bar\u0103 este tenismena Iga \u015Awi\u0105tek?", "Which country is the tennis player Iga \u015Awi\u0105tek from?"],
     ["Din ce \u021Bar\u0103 este Andrzej Sapkowski, autorul c\u0103r\u021Bilor \u201EThe Witcher\u201D?", "Which country is Andrzej Sapkowski, author of \u201CThe Witcher\u201D books, from?"],
-    ["Din ce \u021Bar\u0103 era poeta Wis\u0142awa Szymborska, laureat\u0103 a Premiului Nobel?", "Which country was the poet Wis\u0142awa Szymborska, Nobel Prize laureate, from?"]
+    ["Din ce \u021Bar\u0103 era poeta Wis\u0142awa Szymborska, laureat\u0103 a Premiului Nobel?", "Which country was the poet Wis\u0142awa Szymborska, Nobel Prize laureate, from?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 zlotul?", "Which country\u2019s currency is the z\u0142oty?"]
   ],
   CZ: [
     ["Din ce \u021Bar\u0103 vine berea Pilsner, dup\u0103 ora\u0219ul Plze\u0148?", "Which country does Pilsner beer, named after the city of Plze\u0148, come from?"],
@@ -2652,10 +2655,12 @@ var trivia_default = {
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 Podul cu Lan\u021Buri, peste Dun\u0103re?", "In which country is the Chain Bridge over the Danube?"],
     ["Din ce \u021Bar\u0103 provine vinul de Tokaj?", "Which country does Tokaji wine come from?"],
     ["Din ce \u021Bar\u0103 este \xEEnot\u0103toarea Katinka Hossz\xFA, \u201EDoamna de Fier\u201D?", "Which country is the swimmer Katinka Hossz\xFA, \u201Cthe Iron Lady\u201D, from?"],
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Castelul Vajdahunyad, din parcul ora\u0219ului Budapesta?", "In which country is Vajdahunyad Castle, in Budapest\u2019s City Park?"]
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Castelul Vajdahunyad, din parcul ora\u0219ului Budapesta?", "In which country is Vajdahunyad Castle, in Budapest\u2019s City Park?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 forintul?", "Which country\u2019s currency is the forint?"]
   ],
   RO: [
-    ["\xCEn ce \u021Bar\u0103 a domnit Mihai Viteazul?", "In which country did Michael the Brave rule?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Cetatea Alba Carolina, din Alba Iulia?", "In which country is the Alba Carolina Citadel, in Alba Iulia?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 M\u0103n\u0103stirea Curtea de Arge\u0219, din legenda Me\u0219terului Manole?", "In which country is the Curtea de Arge\u0219 Monastery, from the legend of Master Manole?"],
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 Castelul Bran, cunoscut drept \u201ECastelul lui Dracula\u201D?", "In which country is Bran Castle, known as \u201CDracula\u2019s Castle\u201D?"],
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 cea mai mare parte a Deltei Dun\u0103rii?", "In which country is most of the Danube Delta?"],
     ["Din ce \u021Bar\u0103 este gimnasta Nadia Com\u0103neci, prima care a primit nota 10 la Olimpiad\u0103?", "Which country is the gymnast Nadia Com\u0103neci, the first to score a perfect 10 at the Olympics, from?"],
@@ -2681,7 +2686,9 @@ var trivia_default = {
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 cascada Big\u0103r?", "In which country is the Big\u0103r waterfall?"],
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 chipul lui Decebal sculptat \xEEn st\xE2nc\u0103, la Cazanele Dun\u0103rii?", "In which country is the face of Decebalus carved in rock, at the Danube Gorges?"],
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 Arcul de Triumf din Bucure\u0219ti?", "In which country is the Arch of Triumph in Bucharest?"],
-    ["Pe teritoriul c\u0103rei \u021B\u0103ri de azi se afla Dacia, regatul lui Decebal?", "On the territory of which present-day country was Dacia, the kingdom of Decebalus?"]
+    ["Pe teritoriul c\u0103rei \u021B\u0103ri de azi se afla Dacia, regatul lui Decebal?", "On the territory of which present-day country was Dacia, the kingdom of Decebalus?"],
+    ["Ce \u021Bar\u0103 din Uniunea European\u0103 are ca moned\u0103 na\u021Bional\u0103 leul?", "Which European Union country has the leu as its national currency?"],
+    ["Ce \u021Bar\u0103 are pe bancnota de 500 de lei portretul poetului Mihai Eminescu?", "Which country has the poet Mihai Eminescu on its 500-lei banknote?"]
   ],
   BG: [
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 M\u0103n\u0103stirea Rila?", "In which country is the Rila Monastery?"],
@@ -2717,7 +2724,8 @@ var trivia_default = {
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 Muntele Elbrus, cel mai \xEEnalt munte din Europa?", "In which country is Mount Elbrus, the highest mountain in Europe?"],
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 Mausoleul lui Lenin?", "In which country is Lenin\u2019s Mausoleum?"],
     ["Din ce \u021Bar\u0103 era Valentina Tere\u0219kova, prima femeie care a zburat \xEEn spa\u021Biu?", "Which country was Valentina Tereshkova, the first woman in space, from?"],
-    ["Pentru familia imperial\u0103 a c\u0103rei \u021B\u0103ri a f\u0103cut bijutierul Faberg\xE9 faimoasele ou\u0103 de aur?", "For which country\u2019s imperial family did the jeweller Faberg\xE9 make his famous golden eggs?"]
+    ["Pentru familia imperial\u0103 a c\u0103rei \u021B\u0103ri a f\u0103cut bijutierul Faberg\xE9 faimoasele ou\u0103 de aur?", "For which country\u2019s imperial family did the jeweller Faberg\xE9 make his famous golden eggs?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 rubla \u0219i e cea mai mare \u021Bar\u0103 din lume?", "Which country has the rouble as its currency and is the largest country in the world?"]
   ],
   UA: [
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 centrala nuclear\u0103 de la Cernob\xEEl?", "In which country is the Chernobyl nuclear power plant?"],
@@ -2727,7 +2735,8 @@ var trivia_default = {
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 m\u0103n\u0103stirea Lavra Pe\u0219terilor din Kiev?", "In which country is the Kyiv Monastery of the Caves?"],
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 Catedrala Sf\xE2nta Sofia, din Kiev?", "In which country is St Sophia\u2019s Cathedral, in Kyiv?"],
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul Lviv, cu centrul lui vechi?", "In which country is the city of Lviv, with its old town?"],
-    ["Din ce \u021Bar\u0103 este Serghei Bubka, campionul la s\u0103ritura cu pr\u0103jina?", "Which country is Sergey Bubka, the pole vault champion, from?"]
+    ["Din ce \u021Bar\u0103 este Serghei Bubka, campionul la s\u0103ritura cu pr\u0103jina?", "Which country is Sergey Bubka, the pole vault champion, from?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 hrivna?", "Which country\u2019s currency is the hryvnia?"]
   ],
   HR: [
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul medieval Dubrovnik?", "In which country is the medieval city of Dubrovnik?"],
@@ -2761,14 +2770,16 @@ var trivia_default = {
   BA: [
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 Podul Vechi din Mostar?", "In which country is the Old Bridge of Mostar?"],
     ["\xCEn ce \u021Bar\u0103 a fost asasinat arhiducele Franz Ferdinand \xEEn 1914, la Sarajevo?", "In which country was Archduke Franz Ferdinand assassinated in 1914, in Sarajevo?"],
-    ["Din ce \u021Bar\u0103 este fotbalistul Edin D\u017Eeko?", "Which country is the footballer Edin D\u017Eeko from?"]
+    ["Din ce \u021Bar\u0103 este fotbalistul Edin D\u017Eeko?", "Which country is the footballer Edin D\u017Eeko from?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 marca convertibil\u0103?", "Which country\u2019s currency is the convertible mark?"]
   ],
   AL: [
     ["Skanderbeg este eroul na\u021Bional al c\u0103rei \u021B\u0103ri?", "Skanderbeg is the national hero of which country?"],
     ["Din ce \u021Bar\u0103 era scriitorul Ismail Kadare?", "Which country was the writer Ismail Kadare from?"],
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul antic Butrint?", "In which country is the ancient city of Butrint?"],
     ["Ce \u021Bar\u0103 are sute de mii de bunc\u0103re de beton, construite \xEEn timpul comunismului?", "Which country has hundreds of thousands of concrete bunkers, built under communism?"],
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Berat, \u201Eora\u0219ul celor o mie de ferestre\u201D?", "In which country is Berat, \u201Cthe city of a thousand windows\u201D?"]
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Berat, \u201Eora\u0219ul celor o mie de ferestre\u201D?", "In which country is Berat, \u201Cthe city of a thousand windows\u201D?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 lekul?", "Which country\u2019s currency is the lek?"]
   ],
   ME: [
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 Golful Kotor?", "In which country is the Bay of Kotor?"],
@@ -2787,7 +2798,8 @@ var trivia_default = {
   MD: [
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 Mile\u0219tii Mici, cea mai mare colec\u021Bie de vinuri din lume?", "In which country is Mile\u0219tii Mici, the largest wine collection in the world?"],
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 complexul Orheiul Vechi, cu m\u0103n\u0103stirea s\u0103pat\u0103 \xEEn st\xE2nc\u0103?", "In which country is Old Orhei, with its monastery carved into the rock?"],
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 cramele subterane de la Cricova?", "In which country are the underground wine cellars of Cricova?"]
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 cramele subterane de la Cricova?", "In which country are the underground wine cellars of Cricova?"],
+    ["Ce \u021Bar\u0103 din afara Uniunii Europene are tot leul ca moned\u0103 na\u021Bional\u0103?", "Which country outside the European Union also has the leu as its national currency?"]
   ],
   BY: [
     ["Din ce \u021Bar\u0103 este tenismena Victoria Azarenka?", "Which country is the tennis player Victoria Azarenka from?"],
@@ -2831,7 +2843,8 @@ var trivia_default = {
     ["Din ce \u021Bar\u0103 provine rasa de c\xE2ini pechinez?", "Which country does the Pekingese dog breed come from?"],
     ["Din ce \u021Bar\u0103 provine ra\u021Ba laqueat\u0103 \u201EPeking\u201D?", "Which country does Peking duck come from?"],
     ["Vazele din por\u021Belan Ming sunt din ce \u021Bar\u0103?", "Which country are Ming porcelain vases from?"],
-    ["Din ce \u021Bar\u0103 este tenismena Li Na, prima din Asia care a c\xE2\u0219tigat un turneu de Mare \u0218lem?", "Which country is the tennis player Li Na, the first Asian to win a Grand Slam singles title, from?"]
+    ["Din ce \u021Bar\u0103 este tenismena Li Na, prima din Asia care a c\xE2\u0219tigat un turneu de Mare \u0218lem?", "Which country is the tennis player Li Na, the first Asian to win a Grand Slam singles title, from?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 yuanul (renminbi)?", "Which country\u2019s currency is the yuan (renminbi)?"]
   ],
   JP: [
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 Muntele Fuji?", "In which country is Mount Fuji?"],
@@ -2864,7 +2877,8 @@ var trivia_default = {
     ["Din ce \u021Bar\u0103 sunt seriile de benzi desenate manga \u201ENaruto\u201D \u0219i \u201EOne Piece\u201D?", "Which country are the manga series \u201CNaruto\u201D and \u201COne Piece\u201D from?"],
     ["Din ce \u021Bar\u0103 era Hachiko, c\xE2inele care \u0219i-a a\u0219teptat st\u0103p\xE2nul la gar\u0103 zece ani?", "Which country was Hachiko, the dog who waited for his owner at a station for ten years, from?"],
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul Nara, cu c\u0103prioarele care se plimb\u0103 libere printre oameni?", "In which country is Nara, where deer roam freely among people?"],
-    ["Din ce \u021Bar\u0103 provine condimentul verde iute wasabi?", "Which country does the hot green condiment wasabi come from?"]
+    ["Din ce \u021Bar\u0103 provine condimentul verde iute wasabi?", "Which country does the hot green condiment wasabi come from?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 yenul?", "Which country\u2019s currency is the yen?"]
   ],
   IN: [
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 Taj Mahal?", "In which country is the Taj Mahal?"],
@@ -2889,7 +2903,8 @@ var trivia_default = {
     ["\xCEn ce \u021Bar\u0103 e s\u0103rb\u0103torit cel mai mult Holi, festivalul \xEEn care oamenii se stropesc cu pudre colorate?", "In which country is Holi, the festival where people throw coloured powder, most widely celebrated?"],
     ["Din ce \u021Bar\u0103 este juc\u0103torul de cricket Virat Kohli?", "Which country is the cricketer Virat Kohli from?"],
     ["Din ce \u021Bar\u0103 era Ravi Shankar, maestrul instrumentului sitar?", "Which country was Ravi Shankar, the master of the sitar, from?"],
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 pe\u0219terile Ajanta, cu picturi budiste vechi de 2.000 de ani?", "In which country are the Ajanta caves, with 2,000-year-old Buddhist paintings?"]
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 pe\u0219terile Ajanta, cu picturi budiste vechi de 2.000 de ani?", "In which country are the Ajanta caves, with 2,000-year-old Buddhist paintings?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 rupia, cu chipul lui Mahatma Gandhi pe toate bancnotele?", "Which country\u2019s currency is the rupee, with Mahatma Gandhi on every banknote?"]
   ],
   TR: [
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 Hagia Sofia?", "In which country is the Hagia Sophia?"],
@@ -2908,7 +2923,8 @@ var trivia_default = {
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 Turnul Galata, din Istanbul?", "In which country is the Galata Tower, in Istanbul?"],
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 sta\u021Biunea Antalya, la Marea Mediteran\u0103?", "In which country is the resort of Antalya, on the Mediterranean?"],
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 Muntele Nemrut, cu capetele uria\u0219e de piatr\u0103 de pe v\xE2rf?", "In which country is Mount Nemrut, with the giant stone heads on its summit?"],
-    ["Din ce \u021Bar\u0103 este scriitorul Orhan Pamuk, laureat al Premiului Nobel?", "Which country is the writer Orhan Pamuk, Nobel Prize laureate, from?"]
+    ["Din ce \u021Bar\u0103 este scriitorul Orhan Pamuk, laureat al Premiului Nobel?", "Which country is the writer Orhan Pamuk, Nobel Prize laureate, from?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 lira \u0219i se \xEEntinde pe dou\u0103 continente, Europa \u0219i Asia?", "Which country has the lira as its currency and spans two continents, Europe and Asia?"]
   ],
   KR: [
     ["Din ce \u021Bar\u0103 este forma\u021Bia K-pop BTS?", "Which country is the K-pop band BTS from?"],
@@ -2931,7 +2947,8 @@ var trivia_default = {
   MN: [
     ["\xCEn ce \u021Bar\u0103 de azi s-a n\u0103scut Ginghis Han?", "In which present-day country was Genghis Khan born?"],
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 cea mai rece capital\u0103 din lume, Ulan Bator?", "In which country is the coldest capital in the world, Ulaanbaatar?"],
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 statuia uria\u0219\u0103 din o\u021Bel a lui Ginghis Han c\u0103lare?", "In which country is the giant steel statue of Genghis Khan on horseback?"]
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 statuia uria\u0219\u0103 din o\u021Bel a lui Ginghis Han c\u0103lare?", "In which country is the giant steel statue of Genghis Khan on horseback?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 tugrikul?", "Which country\u2019s currency is the t\xF6gr\xF6g (tugrik)?"]
   ],
   TH: [
     ["Ce \u021Bar\u0103 se numea \xEEn trecut Siam?", "Which country used to be called Siam?"],
@@ -2942,7 +2959,8 @@ var trivia_default = {
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 templul Wat Arun, pe malul r\xE2ului?", "In which country is Wat Arun, the riverside temple?"],
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul Chiang Mai, cu sute de temple?", "In which country is the city of Chiang Mai, with its hundreds of temples?"],
     ["Din ce \u021Bar\u0103 provine supa iute tom yum?", "Which country does the spicy tom yum soup come from?"],
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 \u201EInsula James Bond\u201D, o st\xE2nc\u0103 ascu\u021Bit\u0103 ie\u0219it\u0103 din mare?", "In which country is \u201CJames Bond Island\u201D, a sharp rock rising from the sea?"]
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 \u201EInsula James Bond\u201D, o st\xE2nc\u0103 ascu\u021Bit\u0103 ie\u0219it\u0103 din mare?", "In which country is \u201CJames Bond Island\u201D, a sharp rock rising from the sea?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 bahtul?", "Which country\u2019s currency is the baht?"]
   ],
   VN: [
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 Golful Ha Long?", "In which country is Ha Long Bay?"],
@@ -2951,11 +2969,13 @@ var trivia_default = {
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul vechi Hoi An, cu lampioanele lui?", "In which country is the old town of Hoi An, with its lanterns?"],
     ["Ho Chi Minh a fost liderul c\u0103rei \u021B\u0103ri?", "Ho Chi Minh was the leader of which country?"],
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 Podul de Aur, \u021Binut de dou\u0103 m\xE2ini uria\u0219e de piatr\u0103?", "In which country is the Golden Bridge, held up by two giant stone hands?"],
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 terasele de orez de la Sapa?", "In which country are the rice terraces of Sapa?"]
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 terasele de orez de la Sapa?", "In which country are the rice terraces of Sapa?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 dongul?", "Which country\u2019s currency is the dong?"]
   ],
   KH: [
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 templul Angkor Wat?", "In which country is the Angkor Wat temple?"],
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 templul Bayon, cu fe\u021Bele uria\u0219e sculptate \xEEn piatr\u0103?", "In which country is the Bayon temple, with giant faces carved in stone?"]
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 templul Bayon, cu fe\u021Bele uria\u0219e sculptate \xEEn piatr\u0103?", "In which country is the Bayon temple, with giant faces carved in stone?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 rielul?", "Which country\u2019s currency is the riel?"]
   ],
   ID: [
     ["Din ce \u021Bar\u0103 face parte insula Bali?", "Which country is the island of Bali part of?"],
@@ -2974,7 +2994,8 @@ var trivia_default = {
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 Pe\u0219terile Batu, cu statuia aurie uria\u0219\u0103 de la intrare?", "In which country are the Batu Caves, with the giant golden statue at the entrance?"],
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 insula Langkawi?", "In which country is the island of Langkawi?"],
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul istoric Malacca?", "In which country is the historic city of Malacca?"],
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Muntele Kinabalu?", "In which country is Mount Kinabalu?"]
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Muntele Kinabalu?", "In which country is Mount Kinabalu?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 ringgitul?", "Which country\u2019s currency is the ringgit?"]
   ],
   PH: [
     ["Din ce \u021Bar\u0103 este boxerul Manny Pacquiao?", "Which country is the boxer Manny Pacquiao from?"],
@@ -3009,7 +3030,8 @@ var trivia_default = {
   IL: [
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul Tel Aviv?", "In which country is the city of Tel Aviv?"],
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 fort\u0103rea\u021Ba Masada, pe v\xE2rful unei st\xE2nci din de\u0219ert?", "In which country is the Masada fortress, on top of a desert rock?"],
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Gr\u0103dinile Bah\xE1\u2019\xED, \xEEn terase, din Haifa?", "In which country are the terraced Bah\xE1\u2019\xED Gardens, in Haifa?"]
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Gr\u0103dinile Bah\xE1\u2019\xED, \xEEn terase, din Haifa?", "In which country are the terraced Bah\xE1\u2019\xED Gardens, in Haifa?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 shekelul?", "Which country\u2019s currency is the shekel?"]
   ],
   IR: [
     ["Ce \u021Bar\u0103 se numea \xEEn trecut Persia?", "Which country used to be called Persia?"],
@@ -3036,7 +3058,8 @@ var trivia_default = {
   KZ: [
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 cosmodromul Baikonur, de unde a zburat Iuri Gagarin?", "In which country is the Baikonur Cosmodrome, where Yuri Gagarin launched from?"],
     ["Care e cea mai mare \u021Bar\u0103 din lume f\u0103r\u0103 ie\u0219ire la ocean?", "Which is the largest landlocked country in the world?"],
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 turnul Baiterek, cu o sfer\u0103 aurie \xEEn v\xE2rf, din Astana?", "In which country is the Baiterek tower, with a golden sphere on top, in Astana?"]
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 turnul Baiterek, cu o sfer\u0103 aurie \xEEn v\xE2rf, din Astana?", "In which country is the Baiterek tower, with a golden sphere on top, in Astana?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 tenge?", "Which country\u2019s currency is the tenge?"]
   ],
   UZ: [
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul Samarkand, de pe Drumul M\u0103t\u0103sii?", "In which country is Samarkand, the Silk Road city?"],
@@ -3068,17 +3091,20 @@ var trivia_default = {
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 Moscheea Badshahi, din Lahore?", "In which country is the Badshahi Mosque, in Lahore?"]
   ],
   BD: [
-    ["Din ce \u021Bar\u0103 este Muhammad Yunus, laureatul Nobel care a inventat microcreditele pentru s\u0103raci?", "Which country is Muhammad Yunus, the Nobel laureate who pioneered microloans for the poor, from?"]
+    ["Din ce \u021Bar\u0103 este Muhammad Yunus, laureatul Nobel care a inventat microcreditele pentru s\u0103raci?", "Which country is Muhammad Yunus, the Nobel laureate who pioneered microloans for the poor, from?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 taka?", "Which country\u2019s currency is the taka?"]
   ],
   AF: [
     ["\xCEn ce \u021Bar\u0103 se aflau statuile uria\u0219e ale lui Buddha de la Bamiyan, distruse \xEEn 2001?", "In which country were the giant Buddhas of Bamiyan, destroyed in 2001?"]
   ],
   GE: [
     ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Stalin, \xEEn ora\u0219ul Gori?", "In which country was Stalin born, in the town of Gori?"],
-    ["\xCEn ce \u021Bar\u0103 se face vin de 8.000 de ani, \xEEn vase de lut \xEEngropate, numite qvevri?", "In which country has wine been made for 8,000 years in buried clay jars called qvevri?"]
+    ["\xCEn ce \u021Bar\u0103 se face vin de 8.000 de ani, \xEEn vase de lut \xEEngropate, numite qvevri?", "In which country has wine been made for 8,000 years in buried clay jars called qvevri?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 lari?", "Which country\u2019s currency is the lari?"]
   ],
   AM: [
-    ["Care \u021Bar\u0103 a fost prima din lume care a adoptat cre\u0219tinismul ca religie de stat, \xEEn anul 301?", "Which country was the first in the world to adopt Christianity as a state religion, in the year 301?"]
+    ["Care \u021Bar\u0103 a fost prima din lume care a adoptat cre\u0219tinismul ca religie de stat, \xEEn anul 301?", "Which country was the first in the world to adopt Christianity as a state religion, in the year 301?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 dramul?", "Which country\u2019s currency is the dram?"]
   ],
   AZ: [
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 Flame Towers, trei zg\xE2rie-nori \xEEn form\u0103 de fl\u0103c\u0103ri, la Baku?", "In which country are the Flame Towers, three flame-shaped skyscrapers in Baku?"]
@@ -3095,10 +3121,12 @@ var trivia_default = {
   ],
   MM: [
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 Pagoda Shwedagon, acoperit\u0103 cu aur?", "In which country is the Shwedagon Pagoda, covered in gold?"],
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul Bagan, cu peste 2.000 de temple vechi?", "In which country is Bagan, with over 2,000 ancient temples?"]
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul Bagan, cu peste 2.000 de temple vechi?", "In which country is Bagan, with over 2,000 ancient temples?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 kyatul?", "Which country\u2019s currency is the kyat?"]
   ],
   LA: [
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul Luang Prabang, cu templele \u0219i c\u0103lug\u0103rii lui?", "In which country is the town of Luang Prabang, with its temples and monks?"]
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul Luang Prabang, cu templele \u0219i c\u0103lug\u0103rii lui?", "In which country is the town of Luang Prabang, with its temples and monks?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 kipul?", "Which country\u2019s currency is the kip?"]
   ],
   TM: [
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 \u201EPoarta Iadului\u201D, un crater de gaz care arde din 1971?", "In which country is the \u201CGate to Hell\u201D, a gas crater that has been burning since 1971?"]
@@ -3189,7 +3217,8 @@ var trivia_default = {
     ["\xCEn ce \u021Bar\u0103 tr\u0103iesc pinguinii de pe plaja Boulders?", "In which country do the penguins of Boulders Beach live?"],
     ["Ce \u021Bar\u0103 are trei capitale: Pretoria, Cape Town \u0219i Bloemfontein?", "Which country has three capitals: Pretoria, Cape Town and Bloemfontein?"],
     ["Din ce \u021Bar\u0103 este comediantul Trevor Noah?", "Which country is the comedian Trevor Noah from?"],
-    ["Ce \u021Bar\u0103 a c\xE2\u0219tigat Cupa Mondial\u0103 de rugby din 1995, cu Nelson Mandela \xEEn tribun\u0103?", "Which country won the 1995 Rugby World Cup, with Nelson Mandela in the stands?"]
+    ["Ce \u021Bar\u0103 a c\xE2\u0219tigat Cupa Mondial\u0103 de rugby din 1995, cu Nelson Mandela \xEEn tribun\u0103?", "Which country won the 1995 Rugby World Cup, with Nelson Mandela in the stands?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 randul?", "Which country\u2019s currency is the rand?"]
   ],
   KE: [
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 rezerva\u021Bia Masai Mara, faimoas\u0103 pentru safari?", "In which country is the Maasai Mara reserve, famous for safaris?"],
@@ -3234,7 +3263,8 @@ var trivia_default = {
     ["\xCEn ce \u021Bar\u0103 se fac filmele de la \u201ENollywood\u201D?", "In which country are \u201CNollywood\u201D films made?"],
     ["Din ce \u021Bar\u0103 era scriitorul Chinua Achebe?", "Which country was the writer Chinua Achebe from?"],
     ["Din ce \u021Bar\u0103 este fotbalistul Jay-Jay Okocha?", "Which country is the footballer Jay-Jay Okocha from?"],
-    ["Din ce \u021Bar\u0103 este c\xE2nt\u0103re\u021Bul Burna Boy?", "Which country is the singer Burna Boy from?"]
+    ["Din ce \u021Bar\u0103 este c\xE2nt\u0103re\u021Bul Burna Boy?", "Which country is the singer Burna Boy from?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 naira?", "Which country\u2019s currency is the naira?"]
   ],
   ET: [
     ["\xCEn ce \u021Bar\u0103 \xEE\u0219i are originea cafeaua?", "In which country did coffee originate?"],
@@ -3245,19 +3275,22 @@ var trivia_default = {
     ["Din ce \u021Bar\u0103 este alerg\u0103torul Haile Gebrselassie?", "Which country is the runner Haile Gebrselassie from?"],
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 obeliscurile vechi de la Aksum?", "In which country are the ancient obelisks of Aksum?"],
     ["Haile Selassie a fost \xEEmp\u0103ratul c\u0103rei \u021B\u0103ri?", "Haile Selassie was emperor of which country?"],
-    ["Ce \u021Bar\u0103 folose\u0219te un calendar cu 13 luni?", "Which country uses a calendar with 13 months?"]
+    ["Ce \u021Bar\u0103 folose\u0219te un calendar cu 13 luni?", "Which country uses a calendar with 13 months?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 birrul?", "Which country\u2019s currency is the birr?"]
   ],
   MG: [
     ["Pe ce insul\u0103-\u021Bar\u0103 tr\u0103iesc lemurii \xEEn s\u0103lb\u0103ticie?", "On which island country do lemurs live in the wild?"],
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 Aleea Baobabilor?", "In which country is the Avenue of the Baobabs?"],
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 Tsingy, \u201Ep\u0103durea de piatr\u0103\u201D cu v\xE2rfuri ascu\u021Bite?", "In which country is the Tsingy, the \u201Cstone forest\u201D of sharp pinnacles?"],
-    ["Care \u021Bar\u0103 e cel mai mare produc\u0103tor de vanilie din lume?", "Which country is the world\u2019s largest producer of vanilla?"]
+    ["Care \u021Bar\u0103 e cel mai mare produc\u0103tor de vanilie din lume?", "Which country is the world\u2019s largest producer of vanilla?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 ariary?", "Which country\u2019s currency is the ariary?"]
   ],
   GH: [
     ["Ce \u021Bar\u0103 african\u0103 se numea \xEEn trecut Coasta de Aur?", "Which African country used to be called the Gold Coast?"],
     ["Din ce \u021Bar\u0103 era Kofi Annan, fost secretar general al ONU?", "Which country was Kofi Annan, former UN Secretary-General, from?"],
     ["Din ce \u021Bar\u0103 este fotbalistul Michael Essien?", "Which country is the footballer Michael Essien from?"],
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Castelul Cape Coast, fost fort pentru comer\u021Bul cu sclavi?", "In which country is Cape Coast Castle, a former slave-trade fort?"]
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Castelul Cape Coast, fost fort pentru comer\u021Bul cu sclavi?", "In which country is Cape Coast Castle, a former slave-trade fort?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 cedi?", "Which country\u2019s currency is the cedi?"]
   ],
   SN: [
     ["\xCEn capitala c\u0103rei \u021B\u0103ri, Dakar, se termina faimosul raliu Paris\u2013Dakar?", "In which country\u2019s capital, Dakar, did the famous Paris\u2013Dakar Rally end?"],
@@ -3288,7 +3321,8 @@ var trivia_default = {
   ],
   BW: [
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 Delta Okavango?", "In which country is the Okavango Delta?"],
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Parcul Na\u021Bional Chobe, cu zeci de mii de elefan\u021Bi?", "In which country is Chobe National Park, with its tens of thousands of elephants?"]
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Parcul Na\u021Bional Chobe, cu zeci de mii de elefan\u021Bi?", "In which country is Chobe National Park, with its tens of thousands of elephants?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 pula?", "Which country\u2019s currency is the pula?"]
   ],
   ML: [
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul legendar Timbuktu?", "In which country is the legendary city of Timbuktu?"],
@@ -3359,7 +3393,8 @@ var trivia_default = {
     ["Din ce \u021Bar\u0103 era inventatorul Thomas Edison?", "Which country was the inventor Thomas Edison from?"],
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 Route 66, drumul legendar dintre Chicago \u0219i Los Angeles?", "In which country is Route 66, the legendary road between Chicago and Los Angeles?"],
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 Silicon Valley, \u201Evalea\u201D firmelor de tehnologie?", "In which country is Silicon Valley, home of the tech companies?"],
-    ["George Washington a fost primul pre\u0219edinte al c\u0103rei \u021B\u0103ri?", "George Washington was the first president of which country?"]
+    ["George Washington a fost primul pre\u0219edinte al c\u0103rei \u021B\u0103ri?", "George Washington was the first president of which country?"],
+    ["Pe bancnota de un dolar a c\u0103rei \u021B\u0103ri apare George Washington?", "On which country\u2019s one-dollar bill does George Washington appear?"]
   ],
   CA: [
     ["Ce \u021Bar\u0103 are o frunz\u0103 de ar\u021Bar pe drapel?", "Which country has a maple leaf on its flag?"],
@@ -3377,7 +3412,8 @@ var trivia_default = {
     ["Din ce \u021Bar\u0103 este Anne, feti\u021Ba ro\u0219cat\u0103 din cartea \u201EAnne of Green Gables\u201D?", "Which country is Anne, the red-haired girl from \u201CAnne of Green Gables\u201D, from?"],
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 Churchill, \u201Ecapitala ur\u0219ilor polari\u201D?", "In which country is Churchill, \u201Cthe polar bear capital of the world\u201D?"],
     ["Din ce \u021Bar\u0103 provine m\xE2ncarea poutine, cartofi pr\u0103ji\u021Bi cu br\xE2nz\u0103 \u0219i sos?", "Which country does poutine, fries with cheese curds and gravy, come from?"],
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 provincia Qu\xE9bec, unde se vorbe\u0219te franceza?", "In which country is the province of Quebec, where French is spoken?"]
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 provincia Qu\xE9bec, unde se vorbe\u0219te franceza?", "In which country is the province of Quebec, where French is spoken?"],
+    ["Moneda de un dolar a c\u0103rei \u021B\u0103ri se nume\u0219te \u201Eloonie\u201D, dup\u0103 pas\u0103rea de pe ea?", "Which country\u2019s one-dollar coin is called the \u201Cloonie\u201D, after the bird on it?"]
   ],
   MX: [
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 piramida maya\u0219\u0103 Chich\xE9n Itz\xE1?", "In which country is the Mayan pyramid of Chich\xE9n Itz\xE1?"],
@@ -3414,11 +3450,13 @@ var trivia_default = {
     ["Ce \u021Bar\u0103 tropical\u0103 a avut o echip\u0103 de bob la Olimpiada de iarn\u0103 din 1988, cea din filmul \u201ECool Runnings\u201D?", "Which tropical country had a bobsleigh team at the 1988 Winter Olympics, the one from the film \u201CCool Runnings\u201D?"]
   ],
   PA: [
-    ["Prin ce \u021Bar\u0103 trece canalul care leag\u0103 Oceanul Atlantic de Oceanul Pacific?", "Which country does the canal linking the Atlantic and Pacific Oceans cross?"]
+    ["Prin ce \u021Bar\u0103 trece canalul care leag\u0103 Oceanul Atlantic de Oceanul Pacific?", "Which country does the canal linking the Atlantic and Pacific Oceans cross?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 balboa, al\u0103turi de dolarul american?", "Which country\u2019s currency is the balboa, alongside the US dollar?"]
   ],
   HT: [
     ["Care \u021Bar\u0103 a devenit, \xEEn 1804, prima republic\u0103 condus\u0103 de fo\u0219ti sclavi?", "Which country became, in 1804, the first republic led by former slaves?"],
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Citadela Laferri\xE8re, o fort\u0103rea\u021B\u0103 uria\u0219\u0103 pe v\xE2rful unui munte?", "In which country is the Citadelle Laferri\xE8re, a giant fortress on a mountaintop?"]
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Citadela Laferri\xE8re, o fort\u0103rea\u021B\u0103 uria\u0219\u0103 pe v\xE2rful unui munte?", "In which country is the Citadelle Laferri\xE8re, a giant fortress on a mountaintop?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 gourde?", "Which country\u2019s currency is the gourde?"]
   ],
   DO: [
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 sta\u021Biunea Punta Cana?", "In which country is the Punta Cana resort?"],
@@ -3427,11 +3465,13 @@ var trivia_default = {
   ],
   CR: [
     ["Care \u021Bar\u0103 din America Central\u0103 nu mai are armat\u0103 din 1948?", "Which Central American country has had no army since 1948?"],
-    ["\xCEn ce \u021Bar\u0103 \xEE\u0219i spun oamenii \u201EPura vida!\u201D ca salut?", "In which country do people say \u201CPura vida!\u201D as a greeting?"]
+    ["\xCEn ce \u021Bar\u0103 \xEE\u0219i spun oamenii \u201EPura vida!\u201D ca salut?", "In which country do people say \u201CPura vida!\u201D as a greeting?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 col\xF3nul?", "Which country\u2019s currency is the col\xF3n?"]
   ],
   GT: [
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 ruinele maya\u0219e de la Tikal?", "In which country are the Mayan ruins of Tikal?"],
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Lacul Atitl\xE1n, \xEEnconjurat de vulcani?", "In which country is Lake Atitl\xE1n, surrounded by volcanoes?"]
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Lacul Atitl\xE1n, \xEEnconjurat de vulcani?", "In which country is Lake Atitl\xE1n, surrounded by volcanoes?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 quetzalul, numit dup\u0103 o pas\u0103re?", "Which country\u2019s currency is the quetzal, named after a bird?"]
   ],
   BZ: [
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 Marea Gaur\u0103 Albastr\u0103, o groap\u0103 uria\u0219\u0103 \xEEn mare?", "In which country is the Great Blue Hole, a giant sinkhole in the sea?"]
@@ -3440,10 +3480,12 @@ var trivia_default = {
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 plaja cu porcii care \xEEnoat\u0103, \xEEn insulele Exuma?", "In which country is the beach with swimming pigs, in the Exuma islands?"]
   ],
   HN: [
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ruinele maya\u0219e de la Cop\xE1n?", "In which country are the Mayan ruins of Cop\xE1n?"]
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ruinele maya\u0219e de la Cop\xE1n?", "In which country are the Mayan ruins of Cop\xE1n?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 lempira?", "Which country\u2019s currency is the lempira?"]
   ],
   NI: [
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 insula Ometepe, format\u0103 din doi vulcani \xEEntr-un lac?", "In which country is Ometepe Island, formed by two volcanoes in a lake?"]
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 insula Ometepe, format\u0103 din doi vulcani \xEEntr-un lac?", "In which country is Ometepe Island, formed by two volcanoes in a lake?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 c\xF3rdoba?", "Which country\u2019s currency is the c\xF3rdoba?"]
   ],
   SV: [
     ["Care e cea mai mic\u0103 \u021Bar\u0103 ca suprafa\u021B\u0103 din America Central\u0103 continental\u0103?", "Which is the smallest country by area in mainland Central America?"]
@@ -3469,7 +3511,8 @@ var trivia_default = {
     ["Din ce \u021Bar\u0103 este scriitorul Paulo Coelho, autorul c\u0103r\u021Bii \u201EAlchimistul\u201D?", "Which country is the writer Paulo Coelho, author of \u201CThe Alchemist\u201D, from?"],
     ["Din ce \u021Bar\u0103 provine capoeira, un amestec de lupt\u0103 \u0219i dans?", "Which country does capoeira, a mix of martial art and dance, come from?"],
     ["Ce \u021Bar\u0103 a c\xE2\u0219tigat Campionatul Mondial de fotbal de cele mai multe ori, de cinci ori?", "Which country has won the FIFA World Cup the most times, five times?"],
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Len\xE7\xF3is Maranhenses, dunele albe cu lacuri albastre \xEEntre ele?", "In which country are the Len\xE7\xF3is Maranhenses, white dunes with blue lagoons between them?"]
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Len\xE7\xF3is Maranhenses, dunele albe cu lacuri albastre \xEEntre ele?", "In which country are the Len\xE7\xF3is Maranhenses, white dunes with blue lagoons between them?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 realul?", "Which country\u2019s currency is the real?"]
   ],
   AR: [
     ["Din ce \u021Bar\u0103 este fotbalistul Lionel Messi?", "Which country is the footballer Lionel Messi from?"],
@@ -3494,7 +3537,8 @@ var trivia_default = {
     ["Din ce \u021Bar\u0103 vine ursule\u021Bul Paddington, potrivit pove\u0219tii?", "Which country does Paddington Bear come from, according to the story?"],
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 Muntele Curcubeu (Vinicunca), cu dungi colorate?", "In which country is Rainbow Mountain (Vinicunca), with its coloured stripes?"],
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 oaza Huacachina, \xEEnconjurat\u0103 de dune?", "In which country is the Huacachina oasis, surrounded by dunes?"],
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 zidurile inca\u0219e de la Sacsayhuam\xE1n?", "In which country are the Inca walls of Sacsayhuam\xE1n?"]
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 zidurile inca\u0219e de la Sacsayhuam\xE1n?", "In which country are the Inca walls of Sacsayhuam\xE1n?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 solul?", "Which country\u2019s currency is the sol?"]
   ],
   CL: [
     ["Din ce \u021Bar\u0103 face parte Insula Pa\u0219telui, cu statuile Moai?", "Which country does Easter Island, with its Moai statues, belong to?"],
@@ -3518,7 +3562,8 @@ var trivia_default = {
   ],
   VE: [
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 Salto \xC1ngel, cea mai \xEEnalt\u0103 cascad\u0103 din lume?", "In which country is Angel Falls, the highest waterfall in the world?"],
-    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Sim\xF3n Bol\xEDvar, eliberatorul Americii de Sud?", "In which country was Sim\xF3n Bol\xEDvar, the liberator of South America, born?"]
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Sim\xF3n Bol\xEDvar, eliberatorul Americii de Sud?", "In which country was Sim\xF3n Bol\xEDvar, the liberator of South America, born?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 bol\xEDvarul?", "Which country\u2019s currency is the bol\xEDvar?"]
   ],
   EC: [
     ["Din ce \u021Bar\u0103 fac parte Insulele Gal\xE1pagos?", "Which country do the Gal\xE1pagos Islands belong to?"],
@@ -3543,10 +3588,17 @@ var trivia_default = {
     ["Care \u021Bar\u0103 din America de Sud are ca limb\u0103 oficial\u0103 neerlandeza?", "Which South American country has Dutch as its official language?"]
   ],
   PY: [
-    ["Care \u021Bar\u0103 din America de Sud nu are ie\u0219ire la mare, \xEEn afar\u0103 de Bolivia?", "Apart from Bolivia, which South American country is landlocked?"]
+    ["Care \u021Bar\u0103 din America de Sud nu are ie\u0219ire la mare, \xEEn afar\u0103 de Bolivia?", "Apart from Bolivia, which South American country is landlocked?"],
+    ["Ce \u021Bar\u0103 are ca moned\u0103 guaran\xEDul?", "Which country\u2019s currency is the guaran\xED?"]
   ],
   BJ: [
     ["\xCEn ce \u021Bar\u0103 se afl\u0103 Ganvi\xE9, satul construit pe piloni deasupra unui lac?", "In which country is Ganvi\xE9, the village built on stilts above a lake?"]
+  ],
+  AO: [
+    ["Ce \u021Bar\u0103 are ca moned\u0103 kwanza?", "Which country\u2019s currency is the kwanza?"]
+  ],
+  MZ: [
+    ["Ce \u021Bar\u0103 are ca moned\u0103 meticalul?", "Which country\u2019s currency is the metical?"]
   ]
 };
 
