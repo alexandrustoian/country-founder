@@ -139,6 +139,25 @@ button { font: inherit; color: inherit; }
 .progress-fill { height: 100%; width: 0; background: var(--blue); border-radius: 0 3px 3px 0; transition: width 0.4s var(--ease); }
 
 
+/* ---------- Întrebarea nouă, mare în mijlocul ecranului ---------- */
+/* Nu prinde clickurile: harta se poate muta și mări cât timp numele e în centru */
+.intro {
+  position: absolute; inset: 0; z-index: 4; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+}
+.intro[hidden] { display: none; }
+.intro-scrim {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 45% at center, color-mix(in srgb, var(--bg) 85%, transparent) 0%, color-mix(in srgb, var(--bg) 40%, transparent) 55%, transparent 100%);
+}
+.intro-caption, .intro-name { position: relative; }
+.intro-caption { font-size: 15px; font-weight: 600; color: var(--label-2); text-transform: uppercase; letter-spacing: 0.06em; }
+/* Aceleași litere ca numele din bara de sus (#prompt-name), ca trecerea dintre ele să nu se vadă */
+.intro-name {
+  font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; white-space: nowrap;
+  color: var(--label); transform-origin: 0 0; will-change: transform;
+}
+
 /* ---------- Zoom ---------- */
 .zoom-controls {
   position: absolute; z-index: 2; right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom));

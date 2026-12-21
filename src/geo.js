@@ -32,16 +32,22 @@ function regionShape(regionId, features, regionOf) {
 // Lumea: proiecția Equal Earth. Un continent: proiecție azimutală centrată pe el,
 // ca formele țărilor să nu fie deformate.
 // `regionOf(feature)` întoarce continentul unei țări (sau undefined).
-export function pathFor(regionId, features, regionOf) {
-  const extent = [[PAD.left, PAD.top], [WIDTH - PAD.right, HEIGHT - PAD.bottom]];
+// `view` (opțional) = mărimea reală a ecranului: { width, height, pad }. Jocul îl dă ca harta
+// să umple ecranul (telefon în portret, monitor lat); scriptul de date folosește harta 1000×600.
+export function pathFor(regionId, features, regionOf, view) {
+  const w = view?.width ?? WIDTH;
+  const h = view?.height ?? HEIGHT;
+  const pad = view?.pad ?? PAD;
+  const extent = [[pad.left, pad.top], [w - pad.right, h - pad.bottom]];
   if (regionId === 'world') {
     // Harta lumii folosește aproape toată lățimea; doar Arcticul ajunge sub bara de joc
-    return geoPath(geoEqualEarth().fitExtent([[10, 70], [WIDTH - 10, HEIGHT - 10]], { type: 'Sphere' }));
+    const worldExtent = view ? [[pad.left, pad.top * 0.6], [w - pad.left, h - pad.bottom]] : [[10, 70], [WIDTH - 10, HEIGHT - 10]];
+    return geoPath(geoEqualEarth().fitExtent(worldExtent, { type: 'Sphere' }));
   }
   const [lon, lat] = REGIONS[regionId].center;
   const projection = geoAzimuthalEqualArea()
     .rotate([-lon, -lat])
     .clipAngle(100)
-    .fitExtent(extent, regionShape(regionId, features, regionOf));
+    .fitExtent(extent, view?.fitTo ?? regionShape(regionId, features, regionOf));
   return geoPath(projection);
 }
