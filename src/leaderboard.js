@@ -65,7 +65,7 @@ export async function fetchLeaderboard(region, mode = 'countries') {
     if (!sameMode(res, mode)) throw new ApiUnavailable();
     return { ...res, local: false };
   } catch (err) {
-    if (!(err instanceof ApiUnavailable)) throw err;
+    if (!(err instanceof ApiUnavailable) && err.message !== UNKNOWN_MODE) throw err;
     const rows = readLocal(region, mode);
     return { top: localTop(rows), total: rows.length, local: true };
   }
