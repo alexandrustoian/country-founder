@@ -481,10 +481,45 @@ function updateValue() {
   ui.value.textContent = `+${fmt(pointsFor(secs, game.wrong))}`;
 }
 
-root.on('click', (event) => {
-  const el = event.target.closest('.playable');
+// Răspunsul: cu mouse-ul la click; pe telefon/tabletă direct la ridicarea degetului.
+// Pe telefon nu ne bazăm pe „click”: Safari pe iPhone îl trimite uneori abia la a doua
+// atingere (prima doar „trece cu mouse-ul” peste țară și o face gri).
+function tryAnswer(target) {
+  const el = target?.closest?.('.playable');
   if (!el || !game || game.locked || game.finished) return;
   answer(el.getAttribute('data-key'));
+}
+
+const TAP_MAX_MOVE = 10; // px: dacă degetul s-a mișcat mai mult, harta a fost trasă, nu atinsă
+const TAP_MAX_MS = 700;
+const touches = new Map(); // degetele de pe ecran: id → { x, y, at }
+let multiTouch = false; // două degete = zoom, nu răspuns
+let ignoreClickUntil = 0;
+root.on('pointerdown', (event) => {
+  if (event.pointerType === 'mouse') return;
+  touches.set(event.pointerId, { x: event.clientX, y: event.clientY, at: event.timeStamp });
+  if (touches.size > 1) multiTouch = true;
+});
+root.on('pointerup', (event) => {
+  if (event.pointerType === 'mouse') return;
+  const start = touches.get(event.pointerId);
+  touches.delete(event.pointerId);
+  const wasMulti = multiTouch;
+  if (touches.size === 0) multiTouch = false;
+  if (!start || wasMulti) return;
+  const moved = Math.hypot(event.clientX - start.x, event.clientY - start.y);
+  if (moved > TAP_MAX_MOVE || event.timeStamp - start.at > TAP_MAX_MS) return;
+  ignoreClickUntil = performance.now() + 800; // „click”-ul care vine după atingere nu mai contează
+  // Țara de sub deget la ridicare (degetul poate fi alunecat puțin)
+  tryAnswer(document.elementFromPoint(event.clientX, event.clientY) || event.target);
+});
+root.on('pointercancel', (event) => {
+  touches.delete(event.pointerId);
+  if (touches.size === 0) multiTouch = false;
+});
+root.on('click', (event) => {
+  if (performance.now() < ignoreClickUntil) return;
+  tryAnswer(event.target);
 });
 
 function answer(key) {
@@ -568,6 +603,8 @@ function closeMistake({ silent = false } = {}) {
 mistake.box.addEventListener('click', (e) => {
   e.preventDefault();
   e.stopPropagation();
+  // „Click”-ul trimis de browser după atingerea care a deschis fereastra n-o închide pe loc
+  if (performance.now() < ignoreClickUntil) return;
   closeMistake();
 });
 document.addEventListener('keydown', (e) => {
@@ -601,7 +638,9 @@ $('btn-skip').addEventListener('click', () => {
 });
 
 // Numele apare la hover doar pe țările deja ghicite (altfel jocul ar fi prea ușor)
-root.on('mousemove', (event) => {
+// Doar pentru mouse: pe telefon, o schimbare la „hover” l-ar face pe Safari să ceară două atingeri
+root.on('pointermove', (event) => {
+  if (event.pointerType !== 'mouse') return;
   const el = event.target.closest('.correct');
   if (!el) return ui.hoverName.classList.remove('show');
   const wrap = ui.hoverName.parentElement.getBoundingClientRect();
@@ -610,7 +649,7 @@ root.on('mousemove', (event) => {
   ui.hoverName.style.top = `${event.clientY - wrap.top}px`;
   ui.hoverName.classList.add('show');
 });
-root.on('mouseleave', () => ui.hoverName.classList.remove('show'));
+root.on('pointerleave', () => ui.hoverName.classList.remove('show'));
 
 // ---------------------------------------------------------------------------
 // Final de joc + clasament
