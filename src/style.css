@@ -345,6 +345,7 @@ h1 { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -0.025em; lin
 .how { margin-top: 24px; }
 .how-list { margin: 0; padding: 0 16px 0 32px; color: var(--label-2); font-size: 14px; line-height: 1.45; }
 .how-list li + li { margin-top: 6px; }
+.credit { margin: 22px 0 0; text-align: center; font-size: 13px; color: var(--label-2); }
 
 /* Control segmentat (clasament): rând care se derulează orizontal */
 .segmented { display: flex; gap: 6px; overflow-x: auto; margin: 0 0 12px; padding-bottom: 2px; scrollbar-width: none; }
