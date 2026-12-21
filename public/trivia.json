@@ -58,7 +58,12 @@
     ["Din ce țară este casa de modă Louis Vuitton?","Which country is the Louis Vuitton fashion house from?"],
     ["Din ce țară este firma Michelin, cu anvelopele și ghidul restaurantelor?","Which country is Michelin, of tyres and restaurant guides, from?"],
     ["În ce țară se află peștera Lascaux, cu picturi preistorice?","In which country is Lascaux Cave, with its prehistoric paintings?"],
-    ["În ce țară se află orașul Annecy, cu canalele și lacul lui?","In which country is Annecy, with its canals and lake?"]
+    ["În ce țară se află orașul Annecy, cu canalele și lacul lui?","In which country is Annecy, with its canals and lake?"],
+    ["Din ce țară provine mâncarea de legume ratatouille?","Which country does the vegetable dish ratatouille come from?"],
+    ["Din ce țară provine tarta sărată quiche Lorraine?","Which country does the savoury tart quiche Lorraine come from?"],
+    ["În ce țară se mănâncă tradițional melci (escargots) cu unt și usturoi?","In which country are snails (escargots) traditionally eaten with butter and garlic?"],
+    ["Din ce țară provin fursecurile colorate macarons?","Which country do colourful macarons come from?"],
+    ["Din ce țară provin clătitele subțiri crêpes, din Bretania?","Which country do thin crêpes, from Brittany, come from?"]
   ],
   "IT": [
     ["În ce țară se află Colosseumul?","In which country is the Colosseum?"],
@@ -124,7 +129,12 @@
     ["În ce țară se află fresca „Cina cea de Taină” a lui Leonardo, la Milano?","In which country is Leonardo’s fresco “The Last Supper”, in Milan?"],
     ["Din ce țară era Alessandro Volta, inventatorul bateriei electrice?","Which country was Alessandro Volta, inventor of the electric battery, from?"],
     ["Din ce țară era Guglielmo Marconi, unul dintre inventatorii radioului?","Which country was Guglielmo Marconi, one of the inventors of radio, from?"],
-    ["În ce țară se poartă măștile celebre de la Carnavalul de la Veneția?","In which country are the famous masks of the Venice Carnival worn?"]
+    ["În ce țară se poartă măștile celebre de la Carnavalul de la Veneția?","In which country are the famous masks of the Venice Carnival worn?"],
+    ["Din ce țară provine risotto alla milanese, cu șofran?","Which country does risotto alla milanese, with saffron, come from?"],
+    ["Din ce țară provine lasagna?","Which country does lasagne come from?"],
+    ["Din ce țară provine cafeaua espresso?","Which country does espresso coffee come from?"],
+    ["Din ce țară provine sosul pesto, cu busuioc și parmezan?","Which country does pesto sauce, with basil and Parmesan, come from?"],
+    ["Din ce țară provine înghețata gelato?","Which country does gelato ice cream come from?"]
   ],
   "ES": [
     ["În ce țară se află biserica Sagrada Família?","In which country is the Sagrada Família church?"],
@@ -157,7 +167,6 @@
     ["Din ce țară provine supa rece gazpacho?","Which country does the cold soup gazpacho come from?"],
     ["Din ce țară este actrița Penélope Cruz?","Which country is the actress Penélope Cruz from?"],
     ["Din ce țară este cântărețul Enrique Iglesias?","Which country is the singer Enrique Iglesias from?"],
-    ["Din ce țară este pilotul de Formula 1 Fernando Alonso?","Which country is the Formula 1 driver Fernando Alonso from?"],
     ["Ce țară a câștigat Campionatul Mondial de fotbal din 2010?","Which country won the 2010 FIFA World Cup?"],
     ["Din ce țară era pictorul Francisco Goya?","Which country was the painter Francisco Goya from?"],
     ["Din ce țară era pictorul Diego Velázquez, autorul tabloului „Las Meninas”?","Which country was the painter Diego Velázquez, author of “Las Meninas”, from?"],
@@ -169,14 +178,14 @@
     ["Din ce țară provine șunca jamón ibérico?","Which country does jamón ibérico ham come from?"],
     ["Din ce țară este tenorul Plácido Domingo?","Which country is the tenor Plácido Domingo from?"],
     ["Din ce țară este regizorul Pedro Almodóvar?","Which country is the director Pedro Almodóvar from?"],
-    ["Din ce țară este portarul Iker Casillas?","Which country is the goalkeeper Iker Casillas from?"],
     ["Din ce țară este tenismanul Carlos Alcaraz?","Which country is the tennis player Carlos Alcaraz from?"],
     ["Din ce țară este fotbalistul Lamine Yamal?","Which country is the footballer Lamine Yamal from?"],
     ["Din ce țară este firma de haine Zara?","Which country is the clothing company Zara from?"],
     ["Din ce țară este marca de mașini SEAT?","Which country is the SEAT car brand from?"],
     ["Ce țară a câștigat Campionatul European de fotbal în 2008, 2012 și 2024?","Which country won the European Football Championship in 2008, 2012 and 2024?"],
     ["Din ce țară era pictorul Joan Miró?","Which country was the painter Joan Miró from?"],
-    ["În ce țară se află orașul Cuenca, cu casele agățate deasupra prăpastiei?","In which country is Cuenca, with its houses hanging over a gorge?"]
+    ["În ce țară se află orașul Cuenca, cu casele agățate deasupra prăpastiei?","In which country is Cuenca, with its houses hanging over a gorge?"],
+    ["Din ce țară provine omleta cu cartofi „tortilla de patatas”?","Which country does the potato omelette “tortilla de patatas” come from?"]
   ],
   "GB": [
     ["În ce țară se află turnul cu ceasul Big Ben?","In which country is the Big Ben clock tower?"],
@@ -240,7 +249,10 @@
     ["În ce țară se află Pădurea Sherwood, din legenda lui Robin Hood?","In which country is Sherwood Forest, from the legend of Robin Hood?"],
     ["Din ce țară sunt echipele de fotbal Manchester United și Liverpool?","Which country are the football clubs Manchester United and Liverpool from?"],
     ["Din ce țară provin mărcile de mașini Rolls-Royce, Jaguar și Mini?","Which country do the Rolls-Royce, Jaguar and Mini car brands come from?"],
-    ["Ce țară are ca monedă lira sterlină?","Which country’s currency is the pound sterling?"]
+    ["Ce țară are ca monedă lira sterlină?","Which country’s currency is the pound sterling?"],
+    ["Din ce țară provine Yorkshire pudding, servit la friptura de duminică?","Which country does Yorkshire pudding, served with the Sunday roast, come from?"],
+    ["Din ce țară provin scones, servite la ceai cu frișcă groasă și dulceață?","Which country do scones, served at tea with clotted cream and jam, come from?"],
+    ["Din ce țară provine haggis, mâncarea tradițională a Scoției?","Which country does haggis, Scotland’s traditional dish, come from?"]
   ],
   "DE": [
     ["În ce țară se află Poarta Brandenburg?","In which country is the Brandenburg Gate?"],
@@ -285,14 +297,14 @@
     ["Din ce țară era Wilhelm Röntgen, care a descoperit razele X?","Which country was Wilhelm Röntgen, who discovered X-rays, from?"],
     ["Din ce țară era actrița Marlene Dietrich?","Which country was the actress Marlene Dietrich from?"],
     ["Din ce țară este fotomodelul Heidi Klum?","Which country is the model Heidi Klum from?"],
-    ["Din ce țară este pilotul de Formula 1 Sebastian Vettel?","Which country is the Formula 1 driver Sebastian Vettel from?"],
-    ["Din ce țară este baschetbalistul Dirk Nowitzki?","Which country is the basketball player Dirk Nowitzki from?"],
     ["Din ce țară sunt ursuleții gumați Haribo?","Which country are Haribo gummy bears from?"],
     ["Din ce țară este compania aeriană Lufthansa?","Which country is the airline Lufthansa from?"],
     ["Din ce țară sunt firmele Siemens și Bosch?","Which country are Siemens and Bosch from?"],
     ["Orașul Bremen, din povestea „Muzicanții din Bremen” a fraților Grimm, se află în ce țară?","Bremen, from the Grimm tale “The Town Musicians of Bremen”, is in which country?"],
     ["În ce țară se află faimosul târg de Crăciun de la Nürnberg?","In which country is the famous Christmas market of Nuremberg?"],
-    ["În ce țară se află orașul Hamelin, din legenda cântărețului din fluier?","In which country is Hamelin, from the legend of the Pied Piper?"]
+    ["În ce țară se află orașul Hamelin, din legenda cântărețului din fluier?","In which country is Hamelin, from the legend of the Pied Piper?"],
+    ["Din ce țară provine currywurst, cârnatul cu sos de ketchup și curry?","Which country does currywurst, the sausage with curry ketchup, come from?"],
+    ["Din ce țară provine tortul Pădurea Neagră, cu cireșe și frișcă?","Which country does Black Forest gateau, with cherries and cream, come from?"]
   ],
   "AT": [
     ["În ce țară s-a născut Mozart?","In which country was Mozart born?"],
@@ -309,7 +321,6 @@
     ["În ce țară se află Catedrala Sfântul Ștefan, din Viena?","In which country is St Stephen’s Cathedral, in Vienna?"],
     ["În ce țară a trăit și a lucrat Sigmund Freud, la Viena?","In which country did Sigmund Freud live and work, in Vienna?"],
     ["Din ce țară este firma de cristale Swarovski?","Which country is the Swarovski crystal company from?"],
-    ["Din ce țară era pilotul de Formula 1 Niki Lauda?","Which country was the Formula 1 driver Niki Lauda from?"],
     ["În ce țară se află stațiunea de schi Kitzbühel?","In which country is the ski resort of Kitzbühel?"],
     ["În ce țară se află roata mare din parcul Prater, la Viena?","In which country is the Giant Ferris Wheel in the Prater park, in Vienna?"],
     ["În ce țară se află Palatul Hofburg, reședința împăraților Habsburgi?","In which country is the Hofburg Palace, residence of the Habsburg emperors?"],
@@ -319,8 +330,8 @@
     ["Din ce țară provine strudelul cu mere, Apfelstrudel?","Which country does apple strudel, Apfelstrudel, come from?"],
     ["Din ce țară era cântărețul Falco, cu piesa „Rock Me Amadeus”?","Which country was the singer Falco, of “Rock Me Amadeus”, from?"],
     ["Ce țară a câștigat Eurovisionul din 2014 cu Conchita Wurst?","Which country won Eurovision 2014 with Conchita Wurst?"],
-    ["Din ce țară este tenismanul Dominic Thiem?","Which country is the tennis player Dominic Thiem from?"],
-    ["Din ce țară provin bomboanele Mozartkugeln, cu chipul lui Mozart pe ambalaj?","Which country do Mozartkugeln, the chocolates with Mozart’s face on the wrapper, come from?"]
+    ["Din ce țară provin bomboanele Mozartkugeln, cu chipul lui Mozart pe ambalaj?","Which country do Mozartkugeln, the chocolates with Mozart’s face on the wrapper, come from?"],
+    ["Din ce țară provine desertul Kaiserschmarrn, clătita mărunțită cu stafide?","Which country does Kaiserschmarrn, the torn pancake with raisins, come from?"]
   ],
   "CH": [
     ["Din ce țară este tenismanul Roger Federer?","Which country is the tennis player Roger Federer from?"],
@@ -344,9 +355,10 @@
     ["Din ce țară provine câinele Saint Bernard, salvatorul din munți?","Which country does the Saint Bernard, the mountain rescue dog, come from?"],
     ["În ce țară se află stațiunea de lux St. Moritz?","In which country is the luxury resort of St. Moritz?"],
     ["Din ce țară este firma Nestlé?","Which country is Nestlé from?"],
-    ["Din ce țară este tenismena Martina Hingis?","Which country is the tennis player Martina Hingis from?"],
-    ["Din ce țară este tenismanul Stan Wawrinka?","Which country is the tennis player Stan Wawrinka from?"],
-    ["Ce țară are ca monedă francul, cu cuvântul „Helvetia” scris pe monede?","Which country’s currency is the franc, with the word “Helvetia” on its coins?"]
+    ["Ce țară are ca monedă francul, cu cuvântul „Helvetia” scris pe monede?","Which country’s currency is the franc, with the word “Helvetia” on its coins?"],
+    ["Din ce țară provine fondue, brânza topită în care se înmoaie pâinea?","Which country does fondue, melted cheese for dipping bread, come from?"],
+    ["Din ce țară provine rösti, plăcinta de cartofi rași prăjiți?","Which country does rösti, the fried grated potato cake, come from?"],
+    ["Din ce țară provine musli, inventat de un medic din Zürich?","Which country does muesli, invented by a doctor in Zurich, come from?"]
   ],
   "GR": [
     ["În ce țară se află Acropola?","In which country is the Acropolis?"],
@@ -367,7 +379,6 @@
     ["Din ce țară face parte insula Corfu?","Which country does the island of Corfu belong to?"],
     ["Din ce țară face parte insula Mykonos, cu morile ei de vânt?","Which country does the island of Mykonos, with its windmills, belong to?"],
     ["În ce țară se află Muntele Athos, cu mănăstirile lui?","In which country is Mount Athos, with its monasteries?"],
-    ["Din ce țară este baschetbalistul Giannis Antetokounmpo?","Which country is the basketball player Giannis Antetokounmpo from?"],
     ["Ce țară a câștigat surprinzător Campionatul European de fotbal din 2004?","Which country surprisingly won the 2004 European Football Championship?"],
     ["În ce țară se află Canalul Corint, săpat printre pereți de stâncă?","In which country is the Corinth Canal, cut between walls of rock?"],
     ["Pe insula Rodos se afla Colosul, una dintre cele 7 minuni ale lumii antice. Din ce țară face parte insula azi?","The Colossus, one of the 7 wonders of the ancient world, stood on Rhodes. Which country does the island belong to today?"],
@@ -376,11 +387,12 @@
     ["În ce țară se află plaja Navagio, cu o epavă pe nisip, pe insula Zakynthos?","In which country is Navagio Beach, with a shipwreck on the sand, on Zakynthos?"],
     ["În ce țară se află orașul medieval al cavalerilor de pe insula Rodos?","In which country is the medieval town of the knights on Rhodes?"],
     ["Din ce țară provine băutura anisată ouzo?","Which country does the aniseed drink ouzo come from?"],
-    ["Din ce țară este tenismanul Stefanos Tsitsipas?","Which country is the tennis player Stefanos Tsitsipas from?"],
     ["Matematicianul Pitagora s-a născut pe insula Samos. Din ce țară face parte insula azi?","The mathematician Pythagoras was born on Samos. Which country is the island part of today?"],
     ["Hipocrate, „părintele medicinei”, s-a născut pe insula Kos. Din ce țară face parte insula azi?","Hippocrates, “the father of medicine”, was born on Kos. Which country is the island part of today?"],
     ["Din ce țară sunt echipele de fotbal Olympiacos și Panathinaikos?","Which country are the football clubs Olympiacos and Panathinaikos from?"],
-    ["În ce țară se află insula sacră Delos, locul de naștere al zeului Apollo din legende?","In which country is the sacred island of Delos, the legendary birthplace of Apollo?"]
+    ["În ce țară se află insula sacră Delos, locul de naștere al zeului Apollo din legende?","In which country is the sacred island of Delos, the legendary birthplace of Apollo?"],
+    ["Din ce țară provine frigăruia souvlaki?","Which country does souvlaki, the meat skewer, come from?"],
+    ["Din ce țară provine plăcinta cu spanac spanakopita?","Which country does spanakopita, the spinach pie, come from?"]
   ],
   "NL": [
     ["În ce țară s-a născut pictorul Vincent van Gogh?","In which country was the painter Vincent van Gogh born?"],
@@ -406,11 +418,11 @@
     ["În ce țară se află Muzeul Van Gogh?","In which country is the Van Gogh Museum?"],
     ["În ce țară se află Madurodam, un oraș în miniatură?","In which country is Madurodam, a miniature city?"],
     ["În ce țară se îmbracă toată lumea în portocaliu de Ziua Regelui?","In which country does everyone dress in orange on King’s Day?"],
-    ["Din ce țară este fotbalistul Arjen Robben?","Which country is the footballer Arjen Robben from?"],
     ["Din ce țară este berea Heineken?","Which country is Heineken beer from?"],
     ["Din ce țară provin napolitanele stroopwafels, cu sirop de caramel?","Which country do stroopwafels, the caramel syrup waffles, come from?"],
     ["Din ce țară este DJ-ul Tiësto?","Which country is the DJ Tiësto from?"],
-    ["Din ce țară era graficianul M.C. Escher, cu desenele lui imposibile?","Which country was the artist M.C. Escher, with his impossible drawings, from?"]
+    ["Din ce țară era graficianul M.C. Escher, cu desenele lui imposibile?","Which country was the artist M.C. Escher, with his impossible drawings, from?"],
+    ["Din ce țară provin bitterballen, bilutele prăjite servite la bere?","Which country do bitterballen, the fried balls served with beer, come from?"]
   ],
   "BE": [
     ["În ce țară se află Atomium, clădirea în formă de atom?","In which country is the Atomium, the atom-shaped building?"],
@@ -421,20 +433,18 @@
     ["În ce țară se află sediul NATO și cel al Comisiei Europene?","In which country are the headquarters of NATO and of the European Commission?"],
     ["În ce țară se află orașul Bruges, cu canalele lui medievale?","In which country is Bruges, with its medieval canals?"],
     ["Din ce țară provin vafele de Liège?","Which country do Liège waffles come from?"],
-    ["Din ce țară este ciclistul Eddy Merckx?","Which country is the cyclist Eddy Merckx from?"],
     ["În ce țară se află Castelul Gravensteen, din Gent?","In which country is Gravensteen Castle, in Ghent?"],
     ["În ce țară a avut loc bătălia de la Waterloo, ultima bătălie a lui Napoleon?","In which country did the Battle of Waterloo, Napoleon’s last battle, take place?"],
     ["Din ce țară este detectivul Hercule Poirot, din cărțile Agathei Christie?","Which country is the detective Hercule Poirot, from Agatha Christie’s books, from?"],
     ["Din ce țară este actorul Jean-Claude Van Damme?","Which country is the actor Jean-Claude Van Damme from?"],
-    ["Din ce țară este fotbalistul Kevin De Bruyne?","Which country is the footballer Kevin De Bruyne from?"],
     ["În ce țară se află orașul Anvers, capitala mondială a diamantelor?","In which country is Antwerp, the world’s diamond capital?"],
     ["Din ce țară sunt ciocolatele Godiva și Leonidas?","Which country are Godiva and Leonidas chocolates from?"],
     ["Orașul Spa, după care se numesc toate stațiunile „spa”, se află în ce țară?","The town of Spa, which gave its name to all “spas”, is in which country?"],
     ["În ce țară se află circuitul de Formula 1 Spa-Francorchamps?","In which country is the Spa-Francorchamps Formula 1 circuit?"],
     ["Din ce țară este cântărețul Stromae?","Which country is the singer Stromae from?"],
-    ["Din ce țară sunt tenismenele Justine Henin și Kim Clijsters?","Which country are the tennis players Justine Henin and Kim Clijsters from?"],
     ["Din ce țară era Adolphe Sax, inventatorul saxofonului?","Which country was Adolphe Sax, inventor of the saxophone, from?"],
-    ["Din ce țară era pictorul René Magritte, cu tabloul cu pipa?","Which country was the painter René Magritte, of the pipe painting, from?"]
+    ["Din ce țară era pictorul René Magritte, cu tabloul cu pipa?","Which country was the painter René Magritte, of the pipe painting, from?"],
+    ["Din ce țară provine mâncarea de midii cu cartofi prăjiți, „moules-frites”?","Which country does “moules-frites”, mussels with fries, come from?"]
   ],
   "PT": [
     ["În ce țară s-a născut Cristiano Ronaldo?","In which country was Cristiano Ronaldo born?"],
@@ -463,7 +473,8 @@
     ["În ce țară se află librăria Lello, cu scara ei roșie, din Porto?","In which country is the Lello bookshop, with its red staircase, in Porto?"],
     ["Din ce țară sunt echipele de fotbal Benfica și FC Porto?","Which country are the football clubs Benfica and FC Porto from?"],
     ["Din ce țară era Amália Rodrigues, „regina muzicii fado”?","Which country was Amália Rodrigues, “the queen of fado”, from?"],
-    ["În ce țară se află Nazaré, unde se surfează pe cele mai mari valuri din lume?","In which country is Nazaré, where people surf the biggest waves in the world?"]
+    ["În ce țară se află Nazaré, unde se surfează pe cele mai mari valuri din lume?","In which country is Nazaré, where people surf the biggest waves in the world?"],
+    ["Din ce țară provine sandvișul francesinha, din Porto?","Which country does the francesinha sandwich, from Porto, come from?"]
   ],
   "IE": [
     ["Sfântul Patrick este sfântul patron al cărei țări?","Saint Patrick is the patron saint of which country?"],
@@ -476,7 +487,6 @@
     ["În ce țară s-a născut James Joyce, autorul romanului „Ulise”?","In which country was James Joyce, author of “Ulysses”, born?"],
     ["În ce țară se află Castelul Blarney, cu piatra care ar aduce darul vorbirii?","In which country is Blarney Castle, with the stone said to give the gift of the gab?"],
     ["În ce țară se află traseul turistic Ring of Kerry?","In which country is the Ring of Kerry scenic route?"],
-    ["Din ce țară este luptătorul de MMA Conor McGregor?","Which country is the MMA fighter Conor McGregor from?"],
     ["Din ce țară este spectacolul de dans Riverdance?","Which country is the dance show Riverdance from?"],
     ["În ce țară se află Cartea din Kells, la Trinity College?","In which country is the Book of Kells, at Trinity College?"],
     ["În ce țară se află insula Skellig Michael, unde s-a filmat „Războiul stelelor”?","In which country is Skellig Michael, where “Star Wars” was filmed?"],
@@ -507,7 +517,10 @@
     ["Din ce țară este formația Roxette?","Which country is the band Roxette from?"],
     ["Din ce țară era Stieg Larsson, autorul romanului „Fata cu un dragon tatuat”?","Which country was Stieg Larsson, author of “The Girl with the Dragon Tattoo”, from?"],
     ["Calul de lemn pictat în roșu, din Dalarna, e simbolul cărei țări?","The red-painted wooden horse from Dalarna is the symbol of which country?"],
-    ["În ce țară se află Kiruna, orașul mutat cu totul din cauza minei de sub el?","In which country is Kiruna, the town being moved because of the mine beneath it?"]
+    ["În ce țară se află Kiruna, orașul mutat cu totul din cauza minei de sub el?","In which country is Kiruna, the town being moved because of the mine beneath it?"],
+    ["Din ce țară provin chiftelele köttbullar, servite cu gem de merișoare?","Which country do köttbullar meatballs, served with lingonberry jam, come from?"],
+    ["Din ce țară provine heringul fermentat surströmming, cu miros foarte puternic?","Which country does surströmming, the very smelly fermented herring, come from?"],
+    ["Din ce țară provin melcii cu scorțișoară kanelbullar?","Which country do kanelbullar cinnamon buns come from?"]
   ],
   "NO": [
     ["Din ce țară era Edvard Munch, pictorul tabloului „Țipătul”?","Which country was Edvard Munch, painter of “The Scream”, from?"],
@@ -517,7 +530,6 @@
     ["Din ce țară fac parte Insulele Lofoten?","Which country do the Lofoten Islands belong to?"],
     ["În ce țară se decernează Premiul Nobel pentru Pace?","In which country is the Nobel Peace Prize awarded?"],
     ["În ce țară se află stânca Preikestolen, deasupra unui fiord?","In which country is Preikestolen, the rock above a fjord?"],
-    ["Din ce țară este șahistul Magnus Carlsen?","Which country is the chess player Magnus Carlsen from?"],
     ["Din ce țară face parte arhipelagul Svalbard, cu urșii polari?","Which country does the Svalbard archipelago, with its polar bears, belong to?"],
     ["Din ce țară era compozitorul Edvard Grieg?","Which country was the composer Edvard Grieg from?"],
     ["Din ce țară era dramaturgul Henrik Ibsen?","Which country was the playwright Henrik Ibsen from?"],
@@ -530,8 +542,7 @@
     ["În ce țară se află Nordkapp, pe care îl vizitează turiștii ca „cel mai nordic punct al Europei”?","In which country is Nordkapp, visited as “the northernmost point of Europe”?"],
     ["În ce țară se află Opera din Oslo, pe acoperișul căreia te poți plimba?","In which country is the Oslo Opera House, whose roof you can walk on?"],
     ["Din ce țară este formația a-ha, cu piesa „Take On Me”?","Which country is the band a-ha, of “Take On Me”, from?"],
-    ["Din ce țară este schioarea Marit Bjørgen, una dintre cele mai titrate sportive olimpice de iarnă?","Which country is the skier Marit Bjørgen, one of the most decorated Winter Olympians, from?"],
-    ["Din ce țară este tenismanul Casper Ruud?","Which country is the tennis player Casper Ruud from?"]
+    ["Din ce țară provine brânza maro brunost, cu gust de caramel?","Which country does brunost, the brown cheese that tastes of caramel, come from?"]
   ],
   "DK": [
     ["În ce țară au fost inventate jucăriile LEGO?","In which country were LEGO toys invented?"],
@@ -546,7 +557,6 @@
     ["În ce țară se află primul parc Legoland, la Billund?","In which country is the first Legoland park, in Billund?"],
     ["În ce țară se află portul colorat Nyhavn?","In which country is the colourful harbour of Nyhavn?"],
     ["Din ce țară este firma de bijuterii Pandora?","Which country is the Pandora jewellery company from?"],
-    ["Din ce țară este portarul Peter Schmeichel?","Which country is the goalkeeper Peter Schmeichel from?"],
     ["Din ce țară vine cuvântul „hygge”, pentru starea de confort și liniște?","Which country does the word “hygge”, for cosiness and contentment, come from?"],
     ["Din ce țară fac parte Insulele Feroe?","Which country do the Faroe Islands belong to?"],
     ["Din ce țară este actorul Mads Mikkelsen?","Which country is the actor Mads Mikkelsen from?"],
@@ -562,14 +572,11 @@
     ["Din ce țară sunt personajele Mumini?","Which country are the Moomins from?"],
     ["În ce țară sunt peste trei milioane de saune, la doar cinci milioane și jumătate de locuitori?","Which country has over three million saunas for just five and a half million people?"],
     ["În ce țară s-a născut Linus Torvalds, creatorul sistemului Linux?","In which country was Linus Torvalds, creator of Linux, born?"],
-    ["Din ce țară este pilotul de Formula 1 Kimi Räikkönen?","Which country is the Formula 1 driver Kimi Räikkönen from?"],
     ["Din ce țară era compozitorul Jean Sibelius?","Which country was the composer Jean Sibelius from?"],
-    ["Din ce țară era alergătorul Paavo Nurmi, câștigător a nouă medalii olimpice de aur?","Which country was the runner Paavo Nurmi, winner of nine Olympic gold medals, from?"],
     ["Ce țară a câștigat Eurovisionul din 2006 cu formația rock Lordi, cu măști de monștri?","Which country won Eurovision 2006 with the monster-masked rock band Lordi?"],
     ["Din ce țară este firma Supercell, care a creat jocul „Clash of Clans”?","Which country is Supercell, maker of “Clash of Clans”, from?"],
     ["În ce țară se află biserica Temppeliaukio, săpată în stâncă, la Helsinki?","In which country is the Temppeliaukio Church, carved into rock, in Helsinki?"],
     ["În ce țară se află fortăreața de pe insulă Suomenlinna?","In which country is the island fortress of Suomenlinna?"],
-    ["Din ce țară este pilotul de Formula 1 Mika Häkkinen?","Which country is the Formula 1 driver Mika Häkkinen from?"],
     ["Din ce țară este formația Nightwish?","Which country is the band Nightwish from?"],
     ["Din ce țară este firma de design Marimekko, cu florile ei mari?","Which country is the design company Marimekko, with its big flowers, from?"],
     ["În ce țară se află castelul Olavinlinna, pe o insulă dintr-un lac?","In which country is Olavinlinna Castle, on an island in a lake?"]
@@ -588,7 +595,9 @@
     ["În ce țară s-a născut Leif Erikson, vikingul care a ajuns în America înaintea lui Columb?","In which country was Leif Erikson, the Viking who reached America before Columbus, born?"],
     ["În ce țară se află laguna glaciară Jökulsárlón, cu aisberguri?","In which country is the Jökulsárlón glacier lagoon, with its icebergs?"],
     ["În ce țară se află sala de concerte Harpa, cu fațada de sticlă?","In which country is the Harpa concert hall, with its glass façade?"],
-    ["În ce țară se află plaja cu nisip negru Reynisfjara?","In which country is Reynisfjara, the black sand beach?"]
+    ["În ce țară se află plaja cu nisip negru Reynisfjara?","In which country is Reynisfjara, the black sand beach?"],
+    ["Din ce țară provine iaurtul gros skyr?","Which country does the thick yoghurt skyr come from?"],
+    ["Din ce țară provine carnea de rechin fermentată hákarl?","Which country does hákarl, fermented shark meat, come from?"]
   ],
   "PL": [
     ["În ce țară s-a născut compozitorul Frédéric Chopin?","In which country was the composer Frédéric Chopin born?"],
@@ -603,16 +612,15 @@
     ["Lech Wałęsa, liderul sindicatului Solidaritatea, a fost președintele cărei țări?","Lech Wałęsa, leader of the Solidarity union, was president of which country?"],
     ["În ce țară se află Castelul Wawel, din Cracovia?","In which country is Wawel Castle, in Kraków?"],
     ["În ce țară se află orașul vechi din Varșovia, reconstruit după război?","In which country is the Old Town of Warsaw, rebuilt after the war?"],
-    ["Din ce țară este tenismena Iga Świątek?","Which country is the tennis player Iga Świątek from?"],
     ["Din ce țară este Andrzej Sapkowski, autorul cărților „The Witcher”?","Which country is Andrzej Sapkowski, author of “The Witcher” books, from?"],
     ["Din ce țară era poeta Wisława Szymborska, laureată a Premiului Nobel?","Which country was the poet Wisława Szymborska, Nobel Prize laureate, from?"],
     ["În ce țară se află macaraua medievală de lemn din portul Gdańsk?","In which country is the medieval wooden crane in the port of Gdańsk?"],
     ["În ce țară sunt sute de statuete de pitici ascunse pe străzile orașului Wrocław?","In which country are hundreds of little dwarf statues hidden in the streets of Wrocław?"],
     ["În ce țară se află stațiunea montană Zakopane?","In which country is the mountain resort of Zakopane?"],
-    ["Din ce țară este săritorul cu schiurile Adam Małysz?","Which country is the ski jumper Adam Małysz from?"],
     ["În ce țară se află „Pădurea strâmbă”, cu pini curbați toți în aceeași direcție?","In which country is the “Crooked Forest”, with pines all bent in the same direction?"],
-    ["Din ce țară este tenismena Agnieszka Radwańska?","Which country is the tennis player Agnieszka Radwańska from?"],
-    ["Ce țară are ca monedă zlotul?","Which country’s currency is the złoty?"]
+    ["Ce țară are ca monedă zlotul?","Which country’s currency is the złoty?"],
+    ["Din ce țară provine supa acră żurek, servită în pâine?","Which country does żurek, the sour soup served in bread, come from?"],
+    ["Din ce țară provine mâncarea de varză cu carne bigos?","Which country does bigos, the cabbage and meat stew, come from?"]
   ],
   "CZ": [
     ["Din ce țară vine berea Pilsner, după orașul Plzeň?","Which country does Pilsner beer, named after the city of Plzeň, come from?"],
@@ -625,26 +633,21 @@
     ["În ce țară se află Castelul Karlštejn?","In which country is Karlštejn Castle?"],
     ["În ce țară se află Osuarul de la Kutná Hora, decorat cu oase?","In which country is the Kutná Hora Ossuary, decorated with bones?"],
     ["Din ce țară era compozitorul Antonín Dvořák?","Which country was the composer Antonín Dvořák from?"],
-    ["Din ce țară este hocheistul Jaromír Jágr?","Which country is the hockey player Jaromír Jágr from?"],
-    ["Din ce țară este portarul Petr Čech?","Which country is the goalkeeper Petr Čech from?"],
     ["Din ce țară este Cârtița (Krtek), personajul de desene animate?","Which country is the Little Mole (Krtek) cartoon character from?"],
     ["În ce țară se află Casa Dansantă, clădirea strâmbă din Praga?","In which country is the Dancing House, the twisted building in Prague?"],
     ["În ce țară se află Turnul Petřín, care seamănă cu un mic Turn Eiffel?","In which country is the Petřín Tower, which looks like a small Eiffel Tower?"],
-    ["Din ce țară era alergătorul Emil Zátopek, „Locomotiva umană”?","Which country was the runner Emil Zátopek, “the Human Locomotive”, from?"],
     ["Din ce țară provine lichiorul de plante Becherovka, din Karlovy Vary?","Which country does the herbal liqueur Becherovka, from Karlovy Vary, come from?"],
-    ["În ce țară s-a născut tenismanul Ivan Lendl?","In which country was the tennis player Ivan Lendl born?"]
+    ["Din ce țară provine svíčková, carnea de vită cu sos de smântână și găluște?","Which country does svíčková, beef with cream sauce and dumplings, come from?"]
   ],
   "SK": [
     ["În ce țară se află Castelul Spiš, unul dintre cele mai mari castele din Europa Centrală?","In which country is Spiš Castle, one of the largest castles in Central Europe?"],
-    ["Din ce țară este ciclistul Peter Sagan?","Which country is the cyclist Peter Sagan from?"],
     ["În ce țară se află Castelul Bojnice, care seamănă cu un castel din povești?","In which country is Bojnice Castle, which looks like a fairy-tale castle?"],
     ["Care țară produce cele mai multe mașini pe cap de locuitor din lume?","Which country produces the most cars per person in the world?"],
     ["În ce țară se află Peștera de gheață Dobšiná?","In which country is the Dobšiná Ice Cave?"],
     ["În ce țară se află satul tradițional Vlkolínec, cu case de lemn?","In which country is the traditional village of Vlkolínec, with its wooden houses?"],
     ["În ce țară se află orașul minier Banská Štiavnica?","In which country is the mining town of Banská Štiavnica?"],
     ["În ce țară se află statuia Čumil, muncitorul care iese dintr-un canal, la Bratislava?","In which country is the Čumil statue, the worker peeking out of a manhole, in Bratislava?"],
-    ["Din ce țară este hocheistul Zdeno Chára?","Which country is the hockey player Zdeno Chára from?"],
-    ["Din ce țară este tenismena Daniela Hantuchová?","Which country is the tennis player Daniela Hantuchová from?"]
+    ["Din ce țară provin bryndzové halušky, găluștele cu brânză de oaie?","Which country does bryndzové halušky, dumplings with sheep’s cheese, come from?"]
   ],
   "HU": [
     ["În ce țară a fost inventat cubul Rubik?","In which country was the Rubik’s Cube invented?"],
@@ -658,7 +661,6 @@
     ["În ce țară se află Bastionul Pescarilor?","In which country is the Fisherman’s Bastion?"],
     ["În ce țară se află Podul cu Lanțuri, peste Dunăre?","In which country is the Chain Bridge over the Danube?"],
     ["Din ce țară provine vinul de Tokaj?","Which country does Tokaji wine come from?"],
-    ["Din ce țară este înotătoarea Katinka Hosszú, „Doamna de Fier”?","Which country is the swimmer Katinka Hosszú, “the Iron Lady”, from?"],
     ["În ce țară se află Castelul Vajdahunyad, din parcul orașului Budapesta?","In which country is Vajdahunyad Castle, in Budapest’s City Park?"],
     ["În ce țară se află Bazilica Sfântul Ștefan, din Budapesta?","In which country is St Stephen’s Basilica, in Budapest?"],
     ["În ce țară se află Bazilica din Esztergom, pe malul Dunării?","In which country is the Esztergom Basilica, on the Danube?"],
@@ -666,7 +668,9 @@
     ["Din ce țară provine lángos, aluatul prăjit cu smântână și brânză?","Which country does lángos, fried dough with sour cream and cheese, come from?"],
     ["Din ce țară erau autobuzele Ikarus?","Which country were Ikarus buses from?"],
     ["În ce țară se află Lacul Hévíz, cel mai mare lac termal în care se poate înota?","In which country is Lake Hévíz, the largest thermal lake you can swim in?"],
-    ["Ce țară are ca monedă forintul?","Which country’s currency is the forint?"]
+    ["Ce țară are ca monedă forintul?","Which country’s currency is the forint?"],
+    ["Din ce țară provine tortul Dobos, cu caramel deasupra?","Which country does Dobos torte, with its caramel top, come from?"],
+    ["Din ce țară provine puiul cu paprika (paprikás csirke)?","Which country does chicken paprikash (paprikás csirke) come from?"]
   ],
   "RO": [
     ["În ce țară se află Cetatea Alba Carolina, din Alba Iulia?","In which country is the Alba Carolina Citadel, in Alba Iulia?"],
@@ -675,7 +679,6 @@
     ["În ce țară se află cea mai mare parte a Deltei Dunării?","In which country is most of the Danube Delta?"],
     ["Din ce țară este gimnasta Nadia Comăneci, prima care a primit nota 10 la Olimpiadă?","Which country is the gymnast Nadia Comăneci, the first to score a perfect 10 at the Olympics, from?"],
     ["Din ce țară este fotbalistul Gheorghe Hagi?","Which country is the footballer Gheorghe Hagi from?"],
-    ["Din ce țară este tenismena Simona Halep?","Which country is the tennis player Simona Halep from?"],
     ["În ce țară se află Palatul Parlamentului, una dintre cele mai mari clădiri din lume?","In which country is the Palace of the Parliament, one of the largest buildings in the world?"],
     ["În ce țară se află Castelul Peleș?","In which country is Peleș Castle?"],
     ["În ce țară se află drumul de munte Transfăgărășan?","In which country is the Transfăgărășan mountain road?"],
@@ -689,7 +692,6 @@
     ["În ce țară se află cetatea medievală Sighișoara?","In which country is the medieval citadel of Sighișoara?"],
     ["În ce țară se află Cetatea Râșnov?","In which country is Râșnov Fortress?"],
     ["În ce țară se află Salina Turda, cu roata mare în subteran?","In which country is the Turda Salt Mine, with its underground Ferris wheel?"],
-    ["Din ce țară este tenismanul Ilie Năstase?","Which country is the tennis player Ilie Năstase from?"],
     ["În ce țară se află Barajul Vidraru?","In which country is the Vidraru Dam?"],
     ["În ce țară se află bisericile de lemn din Maramureș?","In which country are the wooden churches of Maramureș?"],
     ["În ce țară s-a născut dramaturgul Eugène Ionesco, autorul piesei „Rinocerii”?","In which country was the playwright Eugène Ionesco, author of “Rhinoceros”, born?"],
@@ -704,25 +706,52 @@
     ["În ce țară se află Sfinxul din Munții Bucegi?","In which country is the Sphinx of the Bucegi Mountains?"],
     ["În ce țară se află Lacul Roșu, cu trunchiuri de copaci ieșind din apă?","In which country is the Red Lake, with tree trunks rising from the water?"],
     ["În ce țară se află Castelul Corvinilor, din Hunedoara?","In which country is Corvin Castle, in Hunedoara?"],
-    ["Din ce țară este antrenorul de fotbal Mircea Lucescu?","Which country is the football coach Mircea Lucescu from?"],
     ["Ce țară din Uniunea Europeană are ca monedă națională leul?","Which European Union country has the leu as its national currency?"],
-    ["Ce țară are pe bancnota de 500 de lei portretul poetului Mihai Eminescu?","Which country has the poet Mihai Eminescu on its 500-lei banknote?"]
+    ["Ce țară are pe bancnota de 500 de lei portretul poetului Mihai Eminescu?","Which country has the poet Mihai Eminescu on its 500-lei banknote?"],
+    ["În ce țară se află Ateneul din București, sala de concerte cu cupolă?","In which country is the Athenaeum in Bucharest, the domed concert hall?"],
+    ["În ce țară se află Castelul Cantacuzino din Bușteni, unde s-a filmat serialul „Wednesday”?","In which country is Cantacuzino Castle in Bușteni, where the series “Wednesday” was filmed?"],
+    ["În ce țară se află Turnul Chindiei, din Târgoviște?","In which country is the Chindia Tower, in Târgoviște?"],
+    ["În ce țară se află biserica Stavropoleos, din centrul vechi al Bucureștiului?","In which country is the Stavropoleos church, in Bucharest’s old town?"],
+    ["În ce țară se află Cazinoul din Constanța, de pe malul mării?","In which country is the Constanța Casino, on the seafront?"],
+    ["În ce țară se află Mausoleul de la Mărășești?","In which country is the Mărășești Mausoleum?"],
+    ["În ce țară se află Podul Minciunilor, din Sibiu?","In which country is the Bridge of Lies, in Sibiu?"],
+    ["În ce țară se află mănăstirea Sucevița, cu picturile exterioare?","In which country is Sucevița Monastery, with its painted outer walls?"],
+    ["În ce țară se află Cetatea Neamțului?","In which country is Neamț Citadel?"],
+    ["În ce țară se află Sarmizegetusa Regia, capitala dacilor?","In which country is Sarmizegetusa Regia, the capital of the Dacians?"],
+    ["În ce țară se află Transalpina, drumul de munte care urcă la peste 2.100 de metri?","In which country is the Transalpina, the mountain road that climbs above 2,100 metres?"],
+    ["În ce țară se află Lacul Sfânta Ana, format în craterul unui vulcan?","In which country is Lake Saint Anne, formed in a volcanic crater?"],
+    ["În ce țară se află Peștera Scărișoara, cu un ghețar subteran vechi de mii de ani?","In which country is Scărișoara Cave, with an underground glacier thousands of years old?"],
+    ["În ce țară se află Cheile Bicazului?","In which country is the Bicaz Gorge?"],
+    ["În ce țară se află Vulcanii Noroioși de la Berca?","In which country are the Berca Mud Volcanoes?"],
+    ["În ce țară trăiește cea mai mare populație de urși bruni din Uniunea Europeană?","Which country has the largest brown bear population in the European Union?"],
+    ["În ce țară se află stațiunea Mamaia, la Marea Neagră?","In which country is the resort of Mamaia, on the Black Sea?"],
+    ["Din ce țară era Henri Coandă, pionier al aviației, cel după care e numit „efectul Coandă”?","Which country was Henri Coandă, the aviation pioneer after whom the “Coandă effect” is named, from?"],
+    ["Din ce țară era Aurel Vlaicu, pionier al aviației?","Which country was the aviation pioneer Aurel Vlaicu from?"],
+    ["În ce țară s-a născut George Emil Palade, laureat al Premiului Nobel pentru Medicină?","In which country was George Emil Palade, Nobel Prize winner in Medicine, born?"],
+    ["Din ce țară era Emil Racoviță, primul biolog care a cercetat Antarctica?","Which country was Emil Racoviță, the first biologist to study Antarctica, from?"],
+    ["Din ce țară este Gheorghe Zamfir, maestrul naiului?","Which country is Gheorghe Zamfir, the master of the pan flute, from?"],
+    ["În ce țară s-a născut actorul Sebastian Stan, din filmele Marvel?","In which country was the actor Sebastian Stan, from the Marvel films, born?"],
+    ["Din ce țară este regizorul Cristian Mungiu, câștigător al Palme d’Or la Cannes?","Which country is the director Cristian Mungiu, winner of the Palme d’Or at Cannes, from?"],
+    ["Din ce țară provin papanașii?","Which country do papanași, the doughnut dessert, come from?"],
+    ["Din ce țară provin micii (mititeii)?","Which country do mici (mititei), the grilled minced-meat rolls, come from?"],
+    ["Din ce țară provine ciorba de burtă?","Which country does tripe soup “ciorbă de burtă” come from?"],
+    ["Care a fost singura țară din Europa de Est în care comunismul a căzut printr-o revoluție violentă, în decembrie 1989?","Which was the only Eastern European country where communism fell in a violent revolution, in December 1989?"]
   ],
   "BG": [
     ["În ce țară se află Mănăstirea Rila?","In which country is the Rila Monastery?"],
     ["Din ce țară este fotbalistul Hristo Stoicikov?","Which country is the footballer Hristo Stoichkov from?"],
     ["În ce țară se află Valea Trandafirilor, de unde vine uleiul de trandafiri?","In which country is the Valley of Roses, where rose oil comes from?"],
     ["În ce țară se află stațiunea Nisipurile de Aur?","In which country is the Golden Sands resort?"],
-    ["Din ce țară este tenismanul Grigor Dimitrov?","Which country is the tennis player Grigor Dimitrov from?"],
     ["În ce țară se află teatrul roman din Plovdiv?","In which country is the Roman theatre of Plovdiv?"],
     ["În ce țară se află cetatea Țarevăț, din Veliko Tărnovo?","In which country is the Tsarevets fortress, in Veliko Tarnovo?"],
     ["În ce țară se află Catedrala Alexandr Nevski, din Sofia?","In which country is the Alexander Nevsky Cathedral, in Sofia?"],
     ["În ce țară se află cele Șapte Lacuri din Munții Rila?","In which country are the Seven Rila Lakes?"],
     ["În ce țară se află orașul vechi Nesebăr, pe o peninsulă la Marea Neagră?","In which country is the old town of Nesebar, on a Black Sea peninsula?"],
     ["În ce țară se află monumentul Buzludja, care seamănă cu o farfurie zburătoare?","In which country is the Buzludzha monument, which looks like a flying saucer?"],
-    ["Din ce țară este fotbalistul Dimităr Berbatov?","Which country is the footballer Dimitar Berbatov from?"],
     ["În ce țară se află Mănăstirea Bacikovo?","In which country is the Bachkovo Monastery?"],
-    ["În ce țară se află stâncile și cetatea de la Belogradcik?","In which country are the rocks and fortress of Belogradchik?"]
+    ["În ce țară se află stâncile și cetatea de la Belogradcik?","In which country are the rocks and fortress of Belogradchik?"],
+    ["Din ce țară provine salata șopska, cu brânză albă rasă deasupra?","Which country does shopska salad, topped with grated white cheese, come from?"],
+    ["Din ce țară provine plăcinta banița?","Which country does the pastry banitsa come from?"]
   ],
   "RU": [
     ["În ce țară se află Kremlinul?","In which country is the Kremlin?"],
@@ -755,26 +784,25 @@
     ["În ce țară se află Catedrala Sfântul Isaac, cu cupola aurie?","In which country is St Isaac’s Cathedral, with its golden dome?"],
     ["Din ce țară era compozitorul Serghei Rahmaninov?","Which country was the composer Sergei Rachmaninoff from?"],
     ["Din ce țară era scriitorul Anton Cehov?","Which country was the writer Anton Chekhov from?"],
-    ["Din ce țară este hocheistul Aleksandr Ovecikin?","Which country is the hockey player Alexander Ovechkin from?"],
     ["Din ce țară era Ivan Pavlov, cel cu experimentul cu câinii și clopoțelul?","Which country was Ivan Pavlov, of the dog-and-bell experiment, from?"],
-    ["Ce țară are ca monedă rubla și e cea mai mare țară din lume?","Which country has the rouble as its currency and is the largest country in the world?"]
+    ["Ce țară are ca monedă rubla și e cea mai mare țară din lume?","Which country has the rouble as its currency and is the largest country in the world?"],
+    ["Din ce țară provine mâncarea de vită Stroganoff?","Which country does beef Stroganoff come from?"],
+    ["Din ce țară provin colțunașii cu carne pelmeni?","Which country do pelmeni, the meat dumplings, come from?"]
   ],
   "UA": [
     ["În ce țară se află centrala nucleară de la Cernobîl?","In which country is the Chernobyl nuclear power plant?"],
     ["Din ce țară este fotbalistul Andrii Șevcenko?","Which country is the footballer Andriy Shevchenko from?"],
-    ["Din ce țară sunt boxerii Vitali și Volodimir Kliciko?","Which country are the boxers Vitali and Wladimir Klitschko from?"],
     ["În ce țară se află Scările Potemkin din Odesa?","In which country are the Potemkin Stairs in Odesa?"],
     ["În ce țară se află mănăstirea Lavra Peșterilor din Kiev?","In which country is the Kyiv Monastery of the Caves?"],
     ["În ce țară se află Catedrala Sfânta Sofia, din Kiev?","In which country is St Sophia’s Cathedral, in Kyiv?"],
     ["În ce țară se află orașul Lviv, cu centrul lui vechi?","In which country is the city of Lviv, with its old town?"],
-    ["Din ce țară este Serghei Bubka, campionul la săritura cu prăjina?","Which country is Sergey Bubka, the pole vault champion, from?"],
     ["În ce țară se află „Tunelul Iubirii”, un tunel verde de copaci peste o cale ferată, la Klevan?","In which country is the “Tunnel of Love”, a green tunnel of trees over a railway, at Klevan?"],
     ["În ce țară se află cetatea Kamianeț-Podilskîi?","In which country is the Kamianets-Podilskyi fortress?"],
     ["În ce țară s-a născut actrița Mila Kunis, la Cernăuți?","In which country was the actress Mila Kunis born, in Chernivtsi?"],
     ["În ce țară se află Pripiat, orașul-fantomă de lângă Cernobîl?","In which country is Pripyat, the ghost town near Chernobyl?"],
     ["În ce țară s-a născut Igor Sikorski, inventatorul elicopterului modern, la Kiev?","In which country was Igor Sikorsky, inventor of the modern helicopter, born, in Kyiv?"],
-    ["Din ce țară este boxerul Oleksandr Usîk?","Which country is the boxer Oleksandr Usyk from?"],
-    ["Ce țară are ca monedă hrivna?","Which country’s currency is the hryvnia?"]
+    ["Ce țară are ca monedă hrivna?","Which country’s currency is the hryvnia?"],
+    ["Tradiția gătitului cărei țări a fost recunoscută de UNESCO pentru borș, în 2022?","The cooking tradition of which country was recognised by UNESCO for borscht, in 2022?"]
   ],
   "HR": [
     ["În ce țară se află orașul medieval Dubrovnik?","In which country is the medieval city of Dubrovnik?"],
@@ -785,45 +813,37 @@
     ["Câinii dalmațieni își trag numele de la o regiune din ce țară?","Dalmatian dogs are named after a region of which country?"],
     ["În ce țară se află orașul Rovinj, de pe malul Mării Adriatice?","In which country is the town of Rovinj, on the Adriatic coast?"],
     ["În ce țară se află amfiteatrul roman din Pula?","In which country is the Roman amphitheatre of Pula?"],
-    ["Din ce țară este tenismanul Goran Ivanišević?","Which country is the tennis player Goran Ivanišević from?"],
     ["Din ce țară face parte insula Hvar?","Which country does the island of Hvar belong to?"],
     ["Ce țară a ajuns în finala Campionatului Mondial de fotbal din 2018, cu Luka Modrić?","Which country reached the 2018 FIFA World Cup final, with Luka Modrić?"],
     ["În ce țară se află biserica Sfântul Marcu, cu acoperișul colorat, din Zagreb?","In which country is St Mark’s Church, with its colourful roof, in Zagreb?"],
     ["În ce țară se află Muzeul Relațiilor Încheiate, cu obiecte de la cupluri despărțite?","In which country is the Museum of Broken Relationships, with objects from couples who split up?"],
     ["În ce țară se află Orga Mării, care cântă cu ajutorul valurilor, la Zadar?","In which country is the Sea Organ, played by the waves, in Zadar?"],
-    ["Din ce țară este fotbalistul Davor Šuker?","Which country is the footballer Davor Šuker from?"],
     ["În ce țară a inventat Slavoljub Penkala creionul mecanic?","In which country did Slavoljub Penkala invent the mechanical pencil?"],
     ["Din ce țară face parte insula Krk?","Which country does the island of Krk belong to?"]
   ],
   "RS": [
     ["Din ce țară este tenismanul Novak Djokovic?","Which country is the tennis player Novak Djokovic from?"],
-    ["Din ce țară este baschetbalistul Nikola Jokić?","Which country is the basketball player Nikola Jokić from?"],
     ["În ce țară are loc festivalul de muzică EXIT, în cetatea de la Novi Sad?","In which country is the EXIT music festival held, in the fortress of Novi Sad?"],
     ["În ce țară se află cetatea Kalemegdan, la Belgrad?","In which country is the Kalemegdan fortress, in Belgrade?"],
     ["În ce țară se află Biserica Sfântul Sava, din Belgrad, una dintre cele mai mari biserici ortodoxe?","In which country is the Church of Saint Sava, in Belgrade, one of the largest Orthodox churches?"],
     ["În ce țară se află Mănăstirea Studenica?","In which country is the Studenica Monastery?"],
     ["În ce țară se află cetatea Petrovaradin, de la Novi Sad?","In which country is the Petrovaradin Fortress, in Novi Sad?"],
     ["În ce țară se află cetatea Golubac, pe malul Dunării?","In which country is Golubac Fortress, on the banks of the Danube?"],
-    ["Din ce țară este tenismena Ana Ivanović?","Which country is the tennis player Ana Ivanović from?"],
-    ["Din ce țară este baschetbalistul Vlade Divac?","Which country is the basketball player Vlade Divac from?"]
+    ["Din ce țară provine pljeskavica, chiftea mare la grătar?","Which country does pljeskavica, the big grilled meat patty, come from?"]
   ],
   "SI": [
     ["În ce țară se află Lacul Bled, cu bisericuța de pe insulă?","In which country is Lake Bled, with the little church on its island?"],
     ["În ce țară se află Peștera Postojna?","In which country is the Postojna Cave?"],
-    ["Din ce țară este baschetbalistul Luka Dončić?","Which country is the basketball player Luka Dončić from?"],
     ["În ce țară se află herghelia Lipica, de unde provin caii lipițani?","In which country is the Lipica stud farm, home of the Lipizzaner horses?"],
     ["În ce țară se află Castelul Predjama, construit în gura unei peșteri?","In which country is Predjama Castle, built into the mouth of a cave?"],
-    ["Din ce țară este ciclistul Tadej Pogačar?","Which country is the cyclist Tadej Pogačar from?"],
     ["În ce țară se află Podul Dragonilor, din Ljubljana?","In which country is the Dragon Bridge, in Ljubljana?"],
     ["În ce țară se află Lacul Bohinj?","In which country is Lake Bohinj?"],
-    ["Din ce țară este portarul Jan Oblak?","Which country is the goalkeeper Jan Oblak from?"],
     ["În ce țară se află orașul venețian Piran, la Marea Adriatică?","In which country is the Venetian-style town of Piran, on the Adriatic?"],
     ["Ce țară are pe stemă muntele Triglav, cel mai înalt vârf al ei?","Which country has Mount Triglav, its highest peak, on its coat of arms?"]
   ],
   "BA": [
     ["În ce țară se află Podul Vechi din Mostar?","In which country is the Old Bridge of Mostar?"],
     ["În ce țară a fost asasinat arhiducele Franz Ferdinand în 1914, la Sarajevo?","In which country was Archduke Franz Ferdinand assassinated in 1914, in Sarajevo?"],
-    ["Din ce țară este fotbalistul Edin Džeko?","Which country is the footballer Edin Džeko from?"],
     ["Sarajevo, unde au avut loc Jocurile Olimpice de iarnă din 1984, e azi capitala cărei țări?","Sarajevo, host of the 1984 Winter Olympics, is today the capital of which country?"],
     ["În ce țară se află orașul Jajce, cu o cascadă chiar în centru?","In which country is the town of Jajce, with a waterfall right in its centre?"],
     ["În ce țară se află cascadele Kravica?","In which country are the Kravica waterfalls?"],
@@ -878,18 +898,15 @@
     ["Ce țară din afara Uniunii Europene are tot leul ca monedă națională?","Which country outside the European Union also has the leu as its national currency?"]
   ],
   "BY": [
-    ["Din ce țară este tenismena Victoria Azarenka?","Which country is the tennis player Victoria Azarenka from?"],
     ["În ce țară se află Castelul Mir?","In which country is Mir Castle?"],
     ["În ce țară se află Cetatea Brest?","In which country is the Brest Fortress?"],
     ["În ce țară se află Castelul Nesvizh?","In which country is Nesvizh Castle?"],
-    ["Din ce țară este tenismena Arina Sabalenka?","Which country is the tennis player Aryna Sabalenka from?"],
     ["Pictorul Marc Chagall s-a născut la Vitebsk. În ce țară se află azi orașul?","The painter Marc Chagall was born in Vitebsk. Which country is the city in today?"],
     ["În ce țară se află Biblioteca Națională în formă de diamant, din Minsk?","In which country is the diamond-shaped National Library, in Minsk?"]
   ],
   "LT": [
     ["În ce țară se află Dealul Crucilor, cu peste 100.000 de cruci?","In which country is the Hill of Crosses, with over 100,000 crosses?"],
     ["În ce țară se află Castelul Trakai, pe o insulă dintr-un lac?","In which country is Trakai Castle, on an island in a lake?"],
-    ["Din ce țară este baschetbalistul Arvydas Sabonis?","Which country is the basketball player Arvydas Sabonis from?"],
     ["În ce țară se află orașul vechi din Vilnius?","In which country is the old town of Vilnius?"],
     ["În ce țară se află Užupis, cartierul care s-a declarat în glumă „republică”?","In which country is Užupis, the neighbourhood that jokingly declared itself a “republic”?"],
     ["Care a fost prima republică sovietică care și-a declarat independența, în 1990?","Which was the first Soviet republic to declare independence, in 1990?"]
@@ -899,8 +916,7 @@
     ["În ce țară se află Casa Capetelor Negre, din Riga?","In which country is the House of the Blackheads, in Riga?"],
     ["În ce țară se află stațiunea Jūrmala, de la Marea Baltică?","In which country is the Baltic resort of Jūrmala?"],
     ["În ce țară se află Palatul Rundāle, numit „Versailles-ul Baltic”?","In which country is Rundāle Palace, called “the Versailles of the Baltics”?"],
-    ["În ce țară s-a născut balerinul Mihail Barîșnikov, la Riga?","In which country was the dancer Mikhail Baryshnikov born, in Riga?"],
-    ["Din ce țară este baschetbalistul Kristaps Porziņģis?","Which country is the basketball player Kristaps Porziņģis from?"]
+    ["În ce țară s-a născut balerinul Mihail Barîșnikov, la Riga?","In which country was the dancer Mikhail Baryshnikov born, in Riga?"]
   ],
   "EE": [
     ["Programul Skype a fost creat de programatori din ce țară?","Skype was created by programmers from which country?"],
@@ -926,7 +942,6 @@
     ["În ce țară se află Turnul Perla Orientului, la Shanghai?","In which country is the Oriental Pearl Tower, in Shanghai?"],
     ["În ce țară se află Templul Cerului, la Beijing?","In which country is the Temple of Heaven, in Beijing?"],
     ["Din ce țară este aplicația TikTok?","Which country is the TikTok app from?"],
-    ["Din ce țară este baschetbalistul Yao Ming?","Which country is the basketball player Yao Ming from?"],
     ["În ce țară a fost inventat porțelanul?","In which country was porcelain invented?"],
     ["În ce țară se află munții Zhangjiajie, care au inspirat munții plutitori din filmul „Avatar”?","In which country are the Zhangjiajie mountains, which inspired the floating mountains in “Avatar”?"],
     ["În ce țară curge râul Li, printre dealuri ca niște căpățâni de zahăr, la Guilin?","In which country does the Li River flow past sugarloaf hills, at Guilin?"],
@@ -936,8 +951,10 @@
     ["Din ce țară provine rasa de câini pechinez?","Which country does the Pekingese dog breed come from?"],
     ["Din ce țară provine rața laqueată „Peking”?","Which country does Peking duck come from?"],
     ["Vazele din porțelan Ming sunt din ce țară?","Which country are Ming porcelain vases from?"],
-    ["Din ce țară este tenismena Li Na, prima din Asia care a câștigat un turneu de Mare Șlem?","Which country is the tennis player Li Na, the first Asian to win a Grand Slam singles title, from?"],
-    ["Ce țară are ca monedă yuanul (renminbi)?","Which country’s currency is the yuan (renminbi)?"]
+    ["Ce țară are ca monedă yuanul (renminbi)?","Which country’s currency is the yuan (renminbi)?"],
+    ["Din ce țară provin dim sum, gustările mici servite în coșulețe de bambus?","Which country do dim sum, small bites served in bamboo baskets, come from?"],
+    ["Din ce țară provine tofu?","Which country does tofu come from?"],
+    ["Din ce țară provine puiul Kung Pao, cu alune și ardei iuți?","Which country does Kung Pao chicken, with peanuts and chillies, come from?"]
   ],
   "JP": [
     ["În ce țară se află Muntele Fuji?","In which country is Mount Fuji?"],
@@ -971,7 +988,11 @@
     ["Din ce țară era Hachiko, câinele care și-a așteptat stăpânul la gară zece ani?","Which country was Hachiko, the dog who waited for his owner at a station for ten years, from?"],
     ["În ce țară se află orașul Nara, cu căprioarele care se plimbă libere printre oameni?","In which country is Nara, where deer roam freely among people?"],
     ["Din ce țară provine condimentul verde iute wasabi?","Which country does the hot green condiment wasabi come from?"],
-    ["Ce țară are ca monedă yenul?","Which country’s currency is the yen?"]
+    ["Ce țară are ca monedă yenul?","Which country’s currency is the yen?"],
+    ["Din ce țară provine tempura, legumele și creveții prăjiți în aluat ușor?","Which country does tempura, vegetables and prawns fried in light batter, come from?"],
+    ["Din ce țară provin prăjiturile din orez mochi?","Which country do mochi rice cakes come from?"],
+    ["Din ce țară provine băutura din orez sake?","Which country does the rice drink sake come from?"],
+    ["Din ce țară provine carnea de vită Kobe?","Which country does Kobe beef come from?"]
   ],
   "IN": [
     ["În ce țară se află Taj Mahal?","In which country is the Taj Mahal?"],
@@ -980,7 +1001,6 @@
     ["În ce țară se fac filmele de la Bollywood?","In which country are Bollywood films made?"],
     ["În ce țară se află Templul de Aur din Amritsar?","In which country is the Golden Temple in Amritsar?"],
     ["Din ce țară provine yoga?","Which country does yoga come from?"],
-    ["Din ce țară este jucătorul de cricket Sachin Tendulkar?","Which country is the cricketer Sachin Tendulkar from?"],
     ["În ce țară a ajutat Maica Tereza săracii din Calcutta?","In which country did Mother Teresa help the poor of Calcutta?"],
     ["În ce țară se află Templul Lotus, în formă de floare de lotus?","In which country is the Lotus Temple, shaped like a lotus flower?"],
     ["În ce țară se află Fortul Roșu din Delhi?","In which country is the Red Fort in Delhi?"],
@@ -994,10 +1014,11 @@
     ["Din ce țară este actorul Shah Rukh Khan, „Regele Bollywoodului”?","Which country is the actor Shah Rukh Khan, “the King of Bollywood”, from?"],
     ["Din ce țară provine ceaiul Darjeeling?","Which country does Darjeeling tea come from?"],
     ["În ce țară e sărbătorit cel mai mult Holi, festivalul în care oamenii se stropesc cu pudre colorate?","In which country is Holi, the festival where people throw coloured powder, most widely celebrated?"],
-    ["Din ce țară este jucătorul de cricket Virat Kohli?","Which country is the cricketer Virat Kohli from?"],
     ["Din ce țară era Ravi Shankar, maestrul instrumentului sitar?","Which country was Ravi Shankar, the master of the sitar, from?"],
     ["În ce țară se află peșterile Ajanta, cu picturi budiste vechi de 2.000 de ani?","In which country are the Ajanta caves, with 2,000-year-old Buddhist paintings?"],
-    ["Ce țară are ca monedă rupia, cu chipul lui Mahatma Gandhi pe toate bancnotele?","Which country’s currency is the rupee, with Mahatma Gandhi on every banknote?"]
+    ["Ce țară are ca monedă rupia, cu chipul lui Mahatma Gandhi pe toate bancnotele?","Which country’s currency is the rupee, with Mahatma Gandhi on every banknote?"],
+    ["Din ce țară provine butter chicken, puiul cu sos cremos de roșii?","Which country does butter chicken, in creamy tomato sauce, come from?"],
+    ["Din ce țară provine ceaiul cu condimente masala chai?","Which country does spiced masala chai come from?"]
   ],
   "TR": [
     ["În ce țară se află Hagia Sofia?","In which country is the Hagia Sophia?"],
@@ -1017,7 +1038,8 @@
     ["În ce țară se află stațiunea Antalya, la Marea Mediterană?","In which country is the resort of Antalya, on the Mediterranean?"],
     ["În ce țară se află Muntele Nemrut, cu capetele uriașe de piatră de pe vârf?","In which country is Mount Nemrut, with the giant stone heads on its summit?"],
     ["Din ce țară este scriitorul Orhan Pamuk, laureat al Premiului Nobel?","Which country is the writer Orhan Pamuk, Nobel Prize laureate, from?"],
-    ["Ce țară are ca monedă lira și se întinde pe două continente, Europa și Asia?","Which country has the lira as its currency and spans two continents, Europe and Asia?"]
+    ["Ce țară are ca monedă lira și se întinde pe două continente, Europa și Asia?","Which country has the lira as its currency and spans two continents, Europe and Asia?"],
+    ["Din ce țară provine döner kebab?","Which country does döner kebab come from?"]
   ],
   "KR": [
     ["Din ce țară este formația K-pop BTS?","Which country is the K-pop band BTS from?"],
@@ -1025,7 +1047,6 @@
     ["Din ce țară este serialul „Squid Game”?","Which country is the series “Squid Game” from?"],
     ["Din ce țară este cântărețul PSY, cu piesa „Gangnam Style”?","Which country is the singer PSY, of “Gangnam Style”, from?"],
     ["Din ce țară provine taekwondo?","Which country does taekwondo come from?"],
-    ["Din ce țară este fotbalistul Son Heung-min?","Which country is the footballer Son Heung-min from?"],
     ["În ce țară se află Palatul Gyeongbokgung, la Seul?","In which country is Gyeongbokgung Palace, in Seoul?"],
     ["Ce țară a găzduit Jocurile Olimpice de iarnă din 2018, la Pyeongchang?","Which country hosted the 2018 Winter Olympics, in Pyeongchang?"],
     ["Din ce țară face parte insula vulcanică Jeju?","Which country does the volcanic island of Jeju belong to?"],
@@ -1053,7 +1074,9 @@
     ["În ce țară se află orașul Chiang Mai, cu sute de temple?","In which country is the city of Chiang Mai, with its hundreds of temples?"],
     ["Din ce țară provine supa iute tom yum?","Which country does the spicy tom yum soup come from?"],
     ["În ce țară se află „Insula James Bond”, o stâncă ascuțită ieșită din mare?","In which country is “James Bond Island”, a sharp rock rising from the sea?"],
-    ["Ce țară are ca monedă bahtul?","Which country’s currency is the baht?"]
+    ["Ce țară are ca monedă bahtul?","Which country’s currency is the baht?"],
+    ["Din ce țară provine desertul cu orez lipicios și mango?","Which country does mango sticky rice come from?"],
+    ["Din ce țară provine curry-ul verde cu lapte de cocos?","Which country does green curry with coconut milk come from?"]
   ],
   "VN": [
     ["În ce țară se află Golful Ha Long?","In which country is Ha Long Bay?"],
@@ -1063,7 +1086,8 @@
     ["Ho Chi Minh a fost liderul cărei țări?","Ho Chi Minh was the leader of which country?"],
     ["În ce țară se află Podul de Aur, ținut de două mâini uriașe de piatră?","In which country is the Golden Bridge, held up by two giant stone hands?"],
     ["În ce țară se află terasele de orez de la Sapa?","In which country are the rice terraces of Sapa?"],
-    ["Ce țară are ca monedă dongul?","Which country’s currency is the dong?"]
+    ["Ce țară are ca monedă dongul?","Which country’s currency is the dong?"],
+    ["Din ce țară provine sandvișul bánh mì?","Which country does the bánh mì sandwich come from?"]
   ],
   "KH": [
     ["În ce țară se află templul Angkor Wat?","In which country is the Angkor Wat temple?"],
@@ -1080,7 +1104,8 @@
     ["Din ce țară face parte insula Sumatra?","Which country is the island of Sumatra part of?"],
     ["În ce țară se află templul hindus Prambanan?","In which country is the Hindu temple of Prambanan?"],
     ["În ce țară se află insulele Raja Ampat, cu cei mai bogați corali din lume?","In which country are the Raja Ampat islands, with the richest coral reefs in the world?"],
-    ["În ce țară se află templul Tanah Lot, pe o stâncă în mare?","In which country is the Tanah Lot temple, on a rock in the sea?"]
+    ["În ce țară se află templul Tanah Lot, pe o stâncă în mare?","In which country is the Tanah Lot temple, on a rock in the sea?"],
+    ["Din ce țară provine tempeh, făcut din boabe de soia fermentate?","Which country does tempeh, made from fermented soybeans, come from?"]
   ],
   "MY": [
     ["În ce țară se află Turnurile Petronas?","In which country are the Petronas Towers?"],
@@ -1088,16 +1113,18 @@
     ["În ce țară se află insula Langkawi?","In which country is the island of Langkawi?"],
     ["În ce țară se află orașul istoric Malacca?","In which country is the historic city of Malacca?"],
     ["În ce țară se află Muntele Kinabalu?","In which country is Mount Kinabalu?"],
-    ["Ce țară are ca monedă ringgitul?","Which country’s currency is the ringgit?"]
+    ["Ce țară are ca monedă ringgitul?","Which country’s currency is the ringgit?"],
+    ["Din ce țară provine nasi lemak, orezul gătit în lapte de cocos, mâncarea națională?","Which country does nasi lemak, rice cooked in coconut milk, the national dish, come from?"]
   ],
   "PH": [
-    ["Din ce țară este boxerul Manny Pacquiao?","Which country is the boxer Manny Pacquiao from?"],
     ["În ce țară se află Dealurile de Ciocolată, de pe insula Bohol?","In which country are the Chocolate Hills, on the island of Bohol?"],
     ["În ce țară a murit navigatorul Magellan, în 1521?","In which country did the navigator Magellan die, in 1521?"],
     ["În ce țară se află terasele de orez de la Banaue?","In which country are the Banaue rice terraces?"],
     ["În ce țară circulă jeepney, autobuzele colorate făcute din jeepuri vechi?","In which country do jeepneys, the colourful buses made from old jeeps, run?"],
     ["În ce țară se află vulcanul Mayon, cu forma lui perfectă de con?","In which country is Mayon Volcano, with its perfect cone shape?"],
-    ["În ce țară se află insula Boracay, cu plaja albă?","In which country is the island of Boracay, with its white beach?"]
+    ["În ce țară se află insula Boracay, cu plaja albă?","In which country is the island of Boracay, with its white beach?"],
+    ["Din ce țară provine adobo, carnea gătită în oțet și sos de soia?","Which country does adobo, meat cooked in vinegar and soy sauce, come from?"],
+    ["Din ce țară provine desertul halo-halo, cu gheață rasă și fructe?","Which country does halo-halo, the shaved ice dessert with fruit, come from?"]
   ],
   "AE": [
     ["În ce țară se află Burj Khalifa, cea mai înaltă clădire din lume?","In which country is the Burj Khalifa, the tallest building in the world?"],
@@ -1130,7 +1157,8 @@
     ["Ce țară se numea în trecut Persia?","Which country used to be called Persia?"],
     ["În ce țară se află ruinele orașului Persepolis?","In which country are the ruins of Persepolis?"],
     ["În ce țară se află orașul Isfahan, cu marea lui piață și moscheile albastre?","In which country is Isfahan, with its great square and blue mosques?"],
-    ["În ce țară se află Turnul Azadi, din Teheran?","In which country is the Azadi Tower, in Tehran?"]
+    ["În ce țară se află Turnul Azadi, din Teheran?","In which country is the Azadi Tower, in Tehran?"],
+    ["Care țară produce cel mai mult șofran din lume?","Which country produces the most saffron in the world?"]
   ],
   "IQ": [
     ["În ce țară se află ruinele Babilonului?","In which country are the ruins of Babylon?"],
@@ -1193,7 +1221,8 @@
   "GE": [
     ["În ce țară s-a născut Stalin, în orașul Gori?","In which country was Stalin born, in the town of Gori?"],
     ["În ce țară se face vin de 8.000 de ani, în vase de lut îngropate, numite qvevri?","In which country has wine been made for 8,000 years in buried clay jars called qvevri?"],
-    ["Ce țară are ca monedă lari?","Which country’s currency is the lari?"]
+    ["Ce țară are ca monedă lari?","Which country’s currency is the lari?"],
+    ["Din ce țară provine khachapuri, pâinea în formă de barcă cu brânză și ou?","Which country does khachapuri, the boat-shaped bread with cheese and egg, come from?"]
   ],
   "AM": [
     ["Care țară a fost prima din lume care a adoptat creștinismul ca religie de stat, în anul 301?","Which country was the first in the world to adopt Christianity as a state religion, in the year 301?"],
@@ -1242,9 +1271,9 @@
     ["În ce țară se află insula de nisip K’gari (Fraser)?","In which country is the sand island of K’gari (Fraser Island)?"],
     ["În ce țară se află stâncile „Cei Doisprezece Apostoli”, de pe Great Ocean Road?","In which country are the “Twelve Apostles” rocks, on the Great Ocean Road?"],
     ["Din ce țară este cântăreața Kylie Minogue?","Which country is the singer Kylie Minogue from?"],
-    ["Din ce țară este Cathy Freeman, campioana olimpică de la Sydney 2000?","Which country is Cathy Freeman, Olympic champion at Sydney 2000, from?"],
     ["Din ce țară provine pasta tartinabilă Vegemite?","Which country does Vegemite spread come from?"],
-    ["În ce țară trăiește câinele sălbatic dingo?","In which country does the wild dog called the dingo live?"]
+    ["În ce țară trăiește câinele sălbatic dingo?","In which country does the wild dog called the dingo live?"],
+    ["Din ce țară provine prăjitura lamington, cu ciocolată și nucă de cocos?","Which country does the lamington cake, with chocolate and coconut, come from?"]
   ],
   "NZ": [
     ["În ce țară au fost filmate filmele „Stăpânul Inelelor”?","In which country were “The Lord of the Rings” films shot?"],
@@ -1292,7 +1321,8 @@
     ["În ce țară se află piramida în trepte a lui Djoser, de la Saqqara?","In which country is the Step Pyramid of Djoser, at Saqqara?"],
     ["În ce țară se află stațiunile Hurghada și Sharm el-Sheikh, la Marea Roșie?","In which country are the resorts of Hurghada and Sharm el-Sheikh, on the Red Sea?"],
     ["Zeița-pisică Bastet era venerată în ce țară antică?","In which ancient country was the cat goddess Bastet worshipped?"],
-    ["În ce țară se află muzeul din Cairo cu comorile lui Tutankhamon?","In which country is the Cairo museum with Tutankhamun’s treasures?"]
+    ["În ce țară se află muzeul din Cairo cu comorile lui Tutankhamon?","In which country is the Cairo museum with Tutankhamun’s treasures?"],
+    ["Din ce țară provine koshari, amestecul de orez, linte și paste?","Which country does koshari, the mix of rice, lentils and pasta, come from?"]
   ],
   "ZA": [
     ["Nelson Mandela a fost președintele cărei țări?","Nelson Mandela was president of which country?"],
@@ -1311,15 +1341,15 @@
     ["Ce țară are trei capitale: Pretoria, Cape Town și Bloemfontein?","Which country has three capitals: Pretoria, Cape Town and Bloemfontein?"],
     ["Din ce țară este comediantul Trevor Noah?","Which country is the comedian Trevor Noah from?"],
     ["Ce țară a câștigat Cupa Mondială de rugby din 1995, cu Nelson Mandela în tribună?","Which country won the 1995 Rugby World Cup, with Nelson Mandela in the stands?"],
-    ["Ce țară are ca monedă randul?","Which country’s currency is the rand?"]
+    ["Ce țară are ca monedă randul?","Which country’s currency is the rand?"],
+    ["Din ce țară provine biltong, carnea uscată condimentată?","Which country does biltong, the spiced dried meat, come from?"],
+    ["Din ce țară provine ceaiul roșu rooibos?","Which country does red rooibos tea come from?"]
   ],
   "KE": [
     ["În ce țară se află rezervația Masai Mara, faimoasă pentru safari?","In which country is the Maasai Mara reserve, famous for safaris?"],
-    ["Din ce țară este maratonistul Eliud Kipchoge, primul om care a alergat un maraton sub două ore?","Which country is the marathoner Eliud Kipchoge, the first person to run a marathon in under two hours, from?"],
     ["În ce țară se află Lacul Nakuru, cu mii de flamingi roz?","In which country is Lake Nakuru, with its thousands of pink flamingos?"],
     ["Tatăl lui Barack Obama era din ce țară?","Which country was Barack Obama’s father from?"],
-    ["În ce țară se află orașul-port Mombasa?","In which country is the port city of Mombasa?"],
-    ["Din ce țară este alergătorul David Rudisha, recordman mondial la 800 de metri?","Which country is the runner David Rudisha, 800-metre world record holder, from?"]
+    ["În ce țară se află orașul-port Mombasa?","In which country is the port city of Mombasa?"]
   ],
   "TZ": [
     ["În ce țară se află Muntele Kilimanjaro, cel mai înalt din Africa?","In which country is Mount Kilimanjaro, the highest in Africa?"],
@@ -1334,7 +1364,6 @@
     ["În ce țară se află Chefchaouen, orașul cu toate casele vopsite în albastru?","In which country is Chefchaouen, the town with all its houses painted blue?"],
     ["În ce țară se află orașul Fes, cu tăbăcăriile lui colorate?","In which country is the city of Fes, with its colourful tanneries?"],
     ["Care a fost prima echipă din Africa care a ajuns în semifinalele Campionatului Mondial de fotbal, în 2022?","Which was the first African team to reach the semi-finals of the FIFA World Cup, in 2022?"],
-    ["Din ce țară este fotbalistul Achraf Hakimi?","Which country is the footballer Achraf Hakimi from?"],
     ["În ce țară se află dunele Merzouga, din deșertul Sahara?","In which country are the Merzouga dunes, in the Sahara Desert?"],
     ["Din ce țară provine uleiul de argan?","Which country does argan oil come from?"],
     ["În ce țară se află piața Jemaa el-Fna, cu povestitori și îmblânzitori de șerpi?","In which country is Jemaa el-Fna square, with its storytellers and snake charmers?"],
@@ -1355,7 +1384,6 @@
     ["Care e cea mai populată țară din Africa?","Which is the most populous country in Africa?"],
     ["În ce țară se fac filmele de la „Nollywood”?","In which country are “Nollywood” films made?"],
     ["Din ce țară era scriitorul Chinua Achebe?","Which country was the writer Chinua Achebe from?"],
-    ["Din ce țară este fotbalistul Jay-Jay Okocha?","Which country is the footballer Jay-Jay Okocha from?"],
     ["Din ce țară este cântărețul Burna Boy?","Which country is the singer Burna Boy from?"],
     ["Ce țară are ca monedă naira?","Which country’s currency is the naira?"]
   ],
@@ -1363,9 +1391,7 @@
     ["În ce țară își are originea cafeaua?","In which country did coffee originate?"],
     ["Ce țară se numea în trecut Abisinia?","Which country used to be called Abyssinia?"],
     ["În ce țară se află bisericile săpate în stâncă de la Lalibela?","In which country are the rock-hewn churches of Lalibela?"],
-    ["Din ce țară era Abebe Bikila, campionul olimpic care a alergat maratonul desculț?","Which country was Abebe Bikila, the Olympic champion who ran the marathon barefoot, from?"],
     ["În ce țară a fost găsit scheletul „Lucy”, unul dintre cei mai vechi strămoși ai omului?","In which country was “Lucy”, one of the oldest human ancestors, found?"],
-    ["Din ce țară este alergătorul Haile Gebrselassie?","Which country is the runner Haile Gebrselassie from?"],
     ["În ce țară se află obeliscurile vechi de la Aksum?","In which country are the ancient obelisks of Aksum?"],
     ["Haile Selassie a fost împăratul cărei țări?","Haile Selassie was emperor of which country?"],
     ["Ce țară folosește un calendar cu 13 luni?","Which country uses a calendar with 13 months?"],
@@ -1381,13 +1407,11 @@
   "GH": [
     ["Ce țară africană se numea în trecut Coasta de Aur?","Which African country used to be called the Gold Coast?"],
     ["Din ce țară era Kofi Annan, fost secretar general al ONU?","Which country was Kofi Annan, former UN Secretary-General, from?"],
-    ["Din ce țară este fotbalistul Michael Essien?","Which country is the footballer Michael Essien from?"],
     ["În ce țară se află Castelul Cape Coast, fost fort pentru comerțul cu sclavi?","In which country is Cape Coast Castle, a former slave-trade fort?"],
     ["Ce țară are ca monedă cedi?","Which country’s currency is the cedi?"]
   ],
   "SN": [
     ["În capitala cărei țări, Dakar, se termina faimosul raliu Paris–Dakar?","In which country’s capital, Dakar, did the famous Paris–Dakar Rally end?"],
-    ["Din ce țară este fotbalistul Sadio Mané?","Which country is the footballer Sadio Mané from?"],
     ["În ce țară se află insula Gorée, fost loc de plecare al vapoarelor cu sclavi?","In which country is Gorée Island, a former departure point for slave ships?"],
     ["În ce țară se află Lacul Roz (Retba), cu apa colorată în roz?","In which country is the Pink Lake (Retba), with its pink-coloured water?"],
     ["În ce țară se află Monumentul Renașterii Africane, o statuie mai înaltă decât Statuia Libertății?","In which country is the African Renaissance Monument, a statue taller than the Statue of Liberty?"]
@@ -1405,8 +1429,7 @@
     ["În ce țară se află piramidele de la Meroë, mai numeroase decât cele din Egipt?","In which country are the pyramids of Meroë, more numerous than those in Egypt?"]
   ],
   "CM": [
-    ["Din ce țară este fotbalistul Samuel Eto’o?","Which country is the footballer Samuel Eto’o from?"],
-    ["Din ce țară este Roger Milla, fotbalistul care dansa la colțul terenului după fiecare gol la Mondialul din 1990?","Which country is Roger Milla, the footballer who danced by the corner flag after his goals at the 1990 World Cup, from?"]
+    ["Din ce țară este fotbalistul Samuel Eto’o?","Which country is the footballer Samuel Eto’o from?"]
   ],
   "CI": [
     ["Din ce țară este fotbalistul Didier Drogba?","Which country is the footballer Didier Drogba from?"],
@@ -1487,7 +1510,9 @@
     ["În ce țară se află Route 66, drumul legendar dintre Chicago și Los Angeles?","In which country is Route 66, the legendary road between Chicago and Los Angeles?"],
     ["În ce țară se află Silicon Valley, „valea” firmelor de tehnologie?","In which country is Silicon Valley, home of the tech companies?"],
     ["George Washington a fost primul președinte al cărei țări?","George Washington was the first president of which country?"],
-    ["Pe bancnota de un dolar a cărei țări apare George Washington?","On which country’s one-dollar bill does George Washington appear?"]
+    ["Pe bancnota de un dolar a cărei țări apare George Washington?","On which country’s one-dollar bill does George Washington appear?"],
+    ["Din ce țară provin prăjiturile de ciocolată brownies?","Which country do chocolate brownies come from?"],
+    ["Din ce țară provine whisky-ul bourbon, din Kentucky?","Which country does bourbon whiskey, from Kentucky, come from?"]
   ],
   "CA": [
     ["Ce țară are o frunză de arțar pe drapel?","Which country has a maple leaf on its flag?"],
@@ -1524,7 +1549,10 @@
     ["Din ce țară era pictorul Diego Rivera?","Which country was the painter Diego Rivera from?"],
     ["Din ce țară provine lupta „lucha libre”, cu luptători mascați?","Which country does “lucha libre”, wrestling with masked fighters, come from?"],
     ["În ce țară se află cenotele din Yucatán, peșteri cu apă limpede?","In which country are the cenotes of Yucatán, caves with clear water?"],
-    ["Din ce țară este regizorul Guillermo del Toro?","Which country is the director Guillermo del Toro from?"]
+    ["Din ce țară este regizorul Guillermo del Toro?","Which country is the director Guillermo del Toro from?"],
+    ["Din ce țară provine guacamole?","Which country does guacamole come from?"],
+    ["Din ce țară provine burrito?","Which country does the burrito come from?"],
+    ["Din ce țară provin nachos?","Which country do nachos come from?"]
   ],
   "CU": [
     ["Ce țară a condus Fidel Castro?","Which country did Fidel Castro lead?"],
@@ -1534,13 +1562,15 @@
     ["Din ce țară era formația Buena Vista Social Club?","Which country was the band Buena Vista Social Club from?"],
     ["În ce țară a locuit scriitorul Ernest Hemingway, lângă Havana?","In which country did the writer Ernest Hemingway live, near Havana?"],
     ["În ce țară se află Malecón, faleza din Havana?","In which country is the Malecón, the seafront in Havana?"],
-    ["În ce țară se află plaja Varadero?","In which country is Varadero beach?"]
+    ["În ce țară se află plaja Varadero?","In which country is Varadero beach?"],
+    ["Din ce țară provine cocktailul mojito?","Which country does the mojito cocktail come from?"]
   ],
   "JM": [
     ["Din ce țară era muzicianul Bob Marley?","Which country was the musician Bob Marley from?"],
     ["Din ce țară este sprinterul Usain Bolt?","Which country is the sprinter Usain Bolt from?"],
     ["Din ce țară provine muzica reggae?","Which country does reggae music come from?"],
-    ["Ce țară tropicală a avut o echipă de bob la Olimpiada de iarnă din 1988, cea din filmul „Cool Runnings”?","Which tropical country had a bobsleigh team at the 1988 Winter Olympics, the one from the film “Cool Runnings”?"]
+    ["Ce țară tropicală a avut o echipă de bob la Olimpiada de iarnă din 1988, cea din filmul „Cool Runnings”?","Which tropical country had a bobsleigh team at the 1988 Winter Olympics, the one from the film “Cool Runnings”?"],
+    ["Din ce țară provine puiul condimentat „jerk chicken”?","Which country does spicy “jerk chicken” come from?"]
   ],
   "PA": [
     ["Prin ce țară trece canalul care leagă Oceanul Atlantic de Oceanul Pacific?","Which country does the canal linking the Atlantic and Pacific Oceans cross?"],
@@ -1605,7 +1635,11 @@
     ["Din ce țară provine capoeira, un amestec de luptă și dans?","Which country does capoeira, a mix of martial art and dance, come from?"],
     ["Ce țară a câștigat Campionatul Mondial de fotbal de cele mai multe ori, de cinci ori?","Which country has won the FIFA World Cup the most times, five times?"],
     ["În ce țară se află Lençóis Maranhenses, dunele albe cu lacuri albastre între ele?","In which country are the Lençóis Maranhenses, white dunes with blue lagoons between them?"],
-    ["Ce țară are ca monedă realul?","Which country’s currency is the real?"]
+    ["Ce țară are ca monedă realul?","Which country’s currency is the real?"],
+    ["Din ce țară provine cocktailul caipirinha?","Which country does the caipirinha cocktail come from?"],
+    ["Din ce țară provine feijoada, tocănița de fasole neagră?","Which country does feijoada, the black bean stew, come from?"],
+    ["Din ce țară provin chiflele cu brânză pão de queijo?","Which country do pão de queijo cheese buns come from?"],
+    ["Din ce țară provin bomboanele de ciocolată brigadeiro?","Which country do brigadeiro chocolate sweets come from?"]
   ],
   "AR": [
     ["Din ce țară este fotbalistul Lionel Messi?","Which country is the footballer Lionel Messi from?"],
@@ -1619,9 +1653,8 @@
     ["În ce țară se află teatrul de operă Colón, din Buenos Aires?","In which country is the Teatro Colón opera house, in Buenos Aires?"],
     ["În ce țară se află strada colorată Caminito, din cartierul La Boca?","In which country is the colourful Caminito street, in the La Boca district?"],
     ["În ce țară se află Aconcagua, cel mai înalt munte din America?","In which country is Aconcagua, the highest mountain in the Americas?"],
-    ["Din ce țară era pilotul de Formula 1 Juan Manuel Fangio?","Which country was the Formula 1 driver Juan Manuel Fangio from?"],
     ["Ce țară a câștigat Campionatul Mondial de fotbal din 2022, cu Messi?","Which country won the 2022 FIFA World Cup, with Messi?"],
-    ["Din ce țară este tenismena Gabriela Sabatini?","Which country is the tennis player Gabriela Sabatini from?"]
+    ["Din ce țară vine cel mai cunoscut vin Malbec, din regiunea Mendoza?","Which country does the best-known Malbec wine, from the Mendoza region, come from?"]
   ],
   "PE": [
     ["În ce țară se află Machu Picchu?","In which country is Machu Picchu?"],
@@ -1631,14 +1664,14 @@
     ["În ce țară se află Muntele Curcubeu (Vinicunca), cu dungi colorate?","In which country is Rainbow Mountain (Vinicunca), with its coloured stripes?"],
     ["În ce țară se află oaza Huacachina, înconjurată de dune?","In which country is the Huacachina oasis, surrounded by dunes?"],
     ["În ce țară se află zidurile incașe de la Sacsayhuamán?","In which country are the Inca walls of Sacsayhuamán?"],
-    ["Ce țară are ca monedă solul?","Which country’s currency is the sol?"]
+    ["Ce țară are ca monedă solul?","Which country’s currency is the sol?"],
+    ["Ceviche, peștele marinat în suc de lămâie, e considerat mâncarea națională a cărei țări?","Ceviche, fish marinated in lime juice, is considered the national dish of which country?"]
   ],
   "CL": [
     ["Din ce țară face parte Insula Paștelui, cu statuile Moai?","Which country does Easter Island, with its Moai statues, belong to?"],
     ["În ce țară se află deșertul Atacama, unul dintre cele mai uscate locuri de pe Pământ?","In which country is the Atacama Desert, one of the driest places on Earth?"],
     ["Din ce țară era poetul Pablo Neruda?","Which country was the poet Pablo Neruda from?"],
     ["Care e cea mai lungă și îngustă țară din lume?","Which is the longest and narrowest country in the world?"],
-    ["Din ce țară este fotbalistul Alexis Sánchez?","Which country is the footballer Alexis Sánchez from?"],
     ["În ce țară se află Parcul Național Torres del Paine?","In which country is Torres del Paine National Park?"],
     ["În ce țară se află orașul-port colorat Valparaíso?","In which country is the colourful port city of Valparaíso?"]
   ],
@@ -1646,7 +1679,6 @@
     ["Din ce țară este cântăreața Shakira?","Which country is the singer Shakira from?"],
     ["Din ce țară era scriitorul Gabriel García Márquez, autorul romanului „Un veac de singurătate”?","Which country was the writer Gabriel García Márquez, author of “One Hundred Years of Solitude”, from?"],
     ["În ce țară se află orașul colonial Cartagena de Indias?","In which country is the colonial city of Cartagena de Indias?"],
-    ["Din ce țară este fotbalistul James Rodríguez?","Which country is the footballer James Rodríguez from?"],
     ["Juan Valdez, cu catârul lui, e simbolul cafelei din ce țară?","Juan Valdez, with his mule, is the symbol of coffee from which country?"],
     ["În ce țară se află Catedrala de Sare de la Zipaquirá, construită într-o mină?","In which country is the Salt Cathedral of Zipaquirá, built inside a mine?"],
     ["În ce țară se află Caño Cristales, „râul curcubeu”?","In which country is Caño Cristales, “the river of five colours”?"],
