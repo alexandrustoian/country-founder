@@ -109,7 +109,7 @@ window.addEventListener('resize', () => {
     const shown = game ? game.region : region;
     drawMap(shown);
     if (game && !game.finished) {
-      playableNodes().classed('playable', true);
+      enablePlayable();
       for (const key of game.correct) nodesFor(key).classed('correct', true);
     }
   }, 200);
@@ -117,6 +117,12 @@ window.addEventListener('resize', () => {
 
 const nodesFor = (key) => root.selectAll(`[data-key="${CSS.escape(String(key))}"]`);
 const playableNodes = () => root.selectAll('.country:not(.other)');
+// O țară cerută de server trebuie să poată fi nimerită, chiar dacă versiunea asta a jocului n-o mai
+// folosește (de exemplu, o țară pusă în EXCLUDED înainte să fie actualizat Worker-ul).
+function enablePlayable() {
+  for (const c of game.queue) nodesFor(c.key).classed('other', false);
+  playableNodes().classed('playable', true);
+}
 
 // ---------------------------------------------------------------------------
 // Zoom
@@ -370,7 +376,7 @@ async function startGame() {
   ui.hud.dataset.mode = playMode; // întrebările de trivia sunt mai lungi: alt font (vezi style.css)
   show(null); // întâi bara de joc, ca harta să fie potrivită în spațiul de sub ea
   drawMap(region);
-  playableNodes().classed('playable', true);
+  enablePlayable();
   nextQuestion();
   requestAnimationFrame(tick);
 }
