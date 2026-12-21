@@ -4,7 +4,7 @@
 
 Quiz de geografie cu harta lumii. Pe hartă se văd doar granițele țărilor. Jucătorul alege un **continent** (Europa, Asia, Africa, America de Nord, America de Sud, Oceania sau toată lumea), iar harta se centrează pe el. Apoi primește pe rând **20 de țări** (mai puține pe continentele mici) și trebuie să dea click pe fiecare. Țările găsite se colorează în verde. La final, scorul intră într-un **clasament separat pentru fiecare continent**.
 
-Jocul are trei **moduri**, alese pe ecranul de start: **Numele țării** (primești numele țării), **Capitală** (primești numele capitalei și cauți țara ei) și **Trivia** (primești o întrebare de cultură generală, de ex. „În ce țară s-a născut Mozart?”, și cauți țara). Capitalele, în română, sunt în `src/capitals.js`. Țările la care capitala are aproape același nume ca țara (de exemplu Kuweit, Panama sau Mexic) nu apar în modul „Capitală”. Întrebările de trivia, în română și engleză, sunt în `src/trivia.js`. În modul „Trivia” apar doar țările care au întrebări acolo. Fiecare mod are clasamentul lui: în fișierul de clasament, modul „Capitală” folosește chei ca `capitale:europe`, iar modul „Trivia” chei ca `trivia:europe`.
+Jocul are trei **moduri**, alese pe ecranul de start: **Numele țării** (primești numele țării), **Capitală** (primești numele capitalei și cauți țara ei) și **Trivia** (primești o întrebare de cultură generală, de ex. „În ce țară s-a născut Mozart?”, și cauți țara). Capitalele, în română, sunt în `src/capitals.js`. Țările la care capitala are aproape același nume ca țara (de exemplu Kuweit, Panama sau Mexic) nu apar în modul „Capitală”. Întrebările de trivia (peste 1.000, în română și engleză) sunt în **`public/trivia.json`**, câte o listă pentru fiecare țară, după codul ei ISO, cu câte o întrebare pe rând: `["text în română", "text în engleză"]`. Fișierul se poate edita direct pe GitHub: după salvare, site-ul se actualizează singur. Jocul descarcă fișierul doar când începe un joc Trivia și ține minte, în browser, ce întrebări a primit jucătorul, ca să le aleagă întâi pe cele nevăzute. În modul „Trivia” apar doar țările care au întrebări în fișier. **O țară nouă** adăugată în fișier apare în jocurile cu clasament online abia după ce actualizezi Worker-ul (`npm run build:worker` și lipești din nou `worker/worker.js` în Cloudflare). Întrebările noi pentru țări care există deja apar imediat. Fiecare mod are clasamentul lui: în fișierul de clasament, modul „Capitală” folosește chei ca `capitale:europe`, iar modul „Trivia” chei ca `trivia:europe`.
 
 Jocul e în **română** (implicit) sau **engleză**, cu butonul **RO / EN** din colțul ecranului de start; alegerea e ținută minte în browser. Toate textele, numele țărilor și ale capitalelor se schimbă odată cu limba. Traducerile sunt în `src/i18n.js`, numele țărilor în engleză în `src/data/countries.json` (câmpul `en`), iar capitalele în engleză în `src/capitals.js` (`CAPITALS_EN_DIFF`). Clasamentele sunt aceleași pentru ambele limbi.
 
@@ -127,7 +127,8 @@ index.html              pagina jocului
 src/main.js             harta (D3), logica jocului, ecranele
 src/config.js           continentele, modurile de joc, numărul de țări și formula de punctaj
 src/capitals.js         capitalele țărilor, în română și engleză (modul „Capitală”)
-src/trivia.js           întrebările de cultură generală, în română și engleză (modul „Trivia”)
+public/trivia.json      întrebările de cultură generală, în română și engleză (modul „Trivia”)
+src/trivia.js           citirea întrebărilor și ținerea minte a celor deja văzute
 src/i18n.js             traducerile (română / engleză), butonul de limbă și ?lang=en
 public/robots.txt       reguli pentru motoarele de căutare
 public/sitemap.xml      lista paginilor (RO și EN), pentru Search Console

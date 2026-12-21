@@ -175,7 +175,7 @@ test('modul „Capitală”: fără țări cu capitala la fel ca numele, destule
 
 test('modul „Trivia”: întrebări în română și engleză, fără răspunsul în întrebare, destule țări', async () => {
   const { poolOf } = await import('../src/validation.js');
-  const { TRIVIA } = await import('../src/trivia.js');
+  const TRIVIA = (await import('../public/trivia.json', { with: { type: 'json' } })).default;
   const { REGIONS, questionsFor, boardKey } = await import('../src/config.js');
   const COUNTRIES = (await import('../src/data/countries.json', { with: { type: 'json' } })).default;
   const byCode = new Map(COUNTRIES.map((c) => [c.code, c]));

@@ -222,7 +222,7 @@ test('nume cu caractere speciale și diacritice se salvează corect în fișier'
 });
 
 test('modul „Trivia”: doar țări cu întrebări, clasament separat', async () => {
-  const { TRIVIA } = await import('../src/trivia.js');
+  const TRIVIA = (await import('../public/trivia.json', { with: { type: 'json' } })).default;
   const { res, g, score } = await playAndSubmit('africa', 'Ana', { mode: 'trivia' });
   assert.equal(g.mode, 'trivia');
   for (const c of g.codes) assert.ok(TRIVIA[c], c);

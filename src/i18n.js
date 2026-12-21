@@ -11,7 +11,7 @@ const STRINGS = {
   ro: {
     'doc.title': 'Găsește țara · Quiz cu harta lumii',
     'doc.description':
-      'Găsește țările pe harta lumii, continent cu continent. Cu cât răspunzi mai repede și mai precis, cu atât primești mai multe puncte.',
+      'Găsește țările pe harta lumii, doar după granițe: după nume, după capitală sau răspunzând la întrebări de cultură generală. Cu cât răspunzi mai repede, cu atât primești mai multe puncte.',
     'lang.label': 'Limba',
     'map.label': 'Harta lumii',
     'hud.find': 'Găsește',
@@ -34,7 +34,7 @@ const STRINGS = {
     'mistake.hintTouch': 'Atinge oriunde pentru a continua',
     'mistake.hintClick': 'Dă click oriunde pentru a continua',
     'start.title': 'Găsește țara',
-    'start.subtitle': 'Recunoaște țările de pe hartă doar după granițe.',
+    'start.subtitle': 'Doar granițe, fără nume: găsește țara după nume, capitală sau o întrebare de trivia.',
     'start.modeCaption': 'Găsește țara după',
     'start.continent': 'Continent',
     'start.play': 'Începe jocul',
@@ -99,7 +99,7 @@ const STRINGS = {
   en: {
     'doc.title': 'Find the Country · World map quiz',
     'doc.description':
-      'Find the countries on the world map, continent by continent. The faster and more accurate you are, the more points you get.',
+      'Find the countries on the world map by their borders alone: by name, by capital or by answering general knowledge questions. The faster you answer, the more points you get.',
     'lang.label': 'Language',
     'map.label': 'World map',
     'hud.find': 'Find',
@@ -122,7 +122,7 @@ const STRINGS = {
     'mistake.hintTouch': 'Tap anywhere to continue',
     'mistake.hintClick': 'Click anywhere to continue',
     'start.title': 'Find the Country',
-    'start.subtitle': 'Recognize the countries on the map by their borders alone.',
+    'start.subtitle': 'Borders only, no names: find the country by its name, capital or a trivia question.',
     'start.modeCaption': 'Find the country by',
     'start.continent': 'Continent',
     'start.play': 'Start game',
