@@ -8,6 +8,7 @@ const TOP = 10;
 const LOCAL_KEY = 'country-founder:local-scores';
 
 class ApiUnavailable extends Error {}
+const UNKNOWN_MODE = 'Mod de joc necunoscut.'; // mesajul serverului pentru un mod pe care nu-l știe
 
 async function api(path, options) {
   let res;
@@ -34,7 +35,9 @@ export async function createGame(region, mode = 'countries') {
     const session = await api('/api/games', { method: 'POST', body: JSON.stringify({ region, mode }) });
     return sameMode(session, mode) ? session : null;
   } catch (err) {
-    if (!(err instanceof ApiUnavailable)) throw err;
+    // Un Worker încă neactualizat nu știe de un mod nou (de ex. „Trivia”): jocul merge
+    // atunci tot, cu clasament local, până la actualizarea Worker-ului
+    if (!(err instanceof ApiUnavailable) && err.message !== UNKNOWN_MODE) throw err;
     return null;
   }
 }
