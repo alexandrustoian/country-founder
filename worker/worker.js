@@ -182,201 +182,6 @@ var CAPITALS = {
   ZW: "Harare"
 };
 
-// src/trivia.js
-var TRIVIA = {
-  // ---------- Europa ----------
-  AT: [
-    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Mozart?", "In which country was Mozart born?"],
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Palatul Sch\xF6nbrunn?", "In which country is Sch\xF6nbrunn Palace?"]
-  ],
-  DE: [
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Poarta Brandenburg?", "In which country is the Brandenburg Gate?"],
-    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Beethoven?", "In which country was Beethoven born?"]
-  ],
-  FR: [
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Turnul Eiffel?", "In which country is the Eiffel Tower?"],
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 muzeul Luvru, unde e expus\u0103 Mona Lisa?", "In which country is the Louvre, home of the Mona Lisa?"]
-  ],
-  IT: [
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Colosseumul?", "In which country is the Colosseum?"],
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Turnul \xEEnclinat din Pisa?", "In which country is the Leaning Tower of Pisa?"]
-  ],
-  ES: [
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 biserica Sagrada Fam\xEDlia?", "In which country is the Sagrada Fam\xEDlia church?"],
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 palatul Alhambra?", "In which country is the Alhambra palace?"]
-  ],
-  PT: [
-    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Cristiano Ronaldo?", "In which country was Cristiano Ronaldo born?"],
-    ["Din ce \u021Bar\u0103 vine vinul de Porto?", "Which country does port wine come from?"]
-  ],
-  GB: [
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 turnul cu ceasul Big Ben?", "In which country is the Big Ben clock tower?"],
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 monumentul de piatr\u0103 Stonehenge?", "In which country is Stonehenge?"]
-  ],
-  IE: [["Sf\xE2ntul Patrick este sf\xE2ntul patron al c\u0103rei \u021B\u0103ri?", "Saint Patrick is the patron saint of which country?"]],
-  GR: [
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Acropola?", "In which country is the Acropolis?"],
-    ["\xCEn ce \u021Bar\u0103 au avut loc Jocurile Olimpice antice?", "In which country were the ancient Olympic Games held?"]
-  ],
-  NL: [
-    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut pictorul Vincent van Gogh?", "In which country was the painter Vincent van Gogh born?"],
-    ["Care \u021Bar\u0103 e cunoscut\u0103 pentru morile de v\xE2nt \u0219i c\xE2mpurile de lalele?", "Which country is famous for windmills and tulip fields?"]
-  ],
-  BE: [
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Atomium, cl\u0103direa \xEEn form\u0103 de atom?", "In which country is the Atomium, the atom-shaped building?"],
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 statuia Manneken Pis?", "In which country is the Manneken Pis statue?"]
-  ],
-  CH: [["Din ce \u021Bar\u0103 este tenismanul Roger Federer?", "Which country is the tennis player Roger Federer from?"]],
-  SE: [
-    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Alfred Nobel, cel care a creat Premiile Nobel?", "In which country was Alfred Nobel, founder of the Nobel Prizes, born?"],
-    ["Din ce \u021Bar\u0103 este forma\u021Bia ABBA?", "Which country is the band ABBA from?"]
-  ],
-  NO: [["Din ce \u021Bar\u0103 era Edvard Munch, pictorul tabloului \u201E\u021Aip\u0103tul\u201D?", "Which country was Edvard Munch, painter of \u201CThe Scream\u201D, from?"]],
-  DK: [
-    ["\xCEn ce \u021Bar\u0103 au fost inventate juc\u0103riile LEGO?", "In which country were LEGO toys invented?"],
-    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Hans Christian Andersen, autorul \u201EMicii sirene\u201D?", "In which country was Hans Christian Andersen, author of \u201CThe Little Mermaid\u201D, born?"]
-  ],
-  FI: [["\xCEn ce \u021Bar\u0103 se afl\u0103 Rovaniemi, \u201Eora\u0219ul lui Mo\u0219 Cr\u0103ciun\u201D?", "In which country is Rovaniemi, \u201Cthe home town of Santa Claus\u201D?"]],
-  IS: [["Care \u021Bar\u0103 insular\u0103 e numit\u0103 \u201E\u021Bara ghe\u021Bii \u0219i a focului\u201D?", "Which island country is called \u201Cthe land of fire and ice\u201D?"]],
-  PL: [
-    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut compozitorul Fr\xE9d\xE9ric Chopin?", "In which country was the composer Fr\xE9d\xE9ric Chopin born?"],
-    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Marie Curie?", "In which country was Marie Curie born?"]
-  ],
-  CZ: [["Din ce \u021Bar\u0103 vine berea Pilsner, dup\u0103 ora\u0219ul Plze\u0148?", "Which country does Pilsner beer, named after the city of Plze\u0148, come from?"]],
-  HU: [["\xCEn ce \u021Bar\u0103 a fost inventat cubul Rubik?", "In which country was the Rubik\u2019s Cube invented?"]],
-  RO: [
-    ["\xCEn ce \u021Bar\u0103 a domnit Mihai Viteazul?", "In which country did Michael the Brave rule?"],
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Castelul Bran, cunoscut drept \u201ECastelul lui Dracula\u201D?", "In which country is Bran Castle, known as \u201CDracula\u2019s Castle\u201D?"]
-  ],
-  BG: [["\xCEn ce \u021Bar\u0103 se afl\u0103 M\u0103n\u0103stirea Rila?", "In which country is the Rila Monastery?"]],
-  RU: [
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Kremlinul?", "In which country is the Kremlin?"],
-    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut scriitorul Lev Tolstoi?", "In which country was the writer Leo Tolstoy born?"]
-  ],
-  UA: [["\xCEn ce \u021Bar\u0103 se afl\u0103 centrala nuclear\u0103 de la Cernob\xEEl?", "In which country is the Chernobyl nuclear power plant?"]],
-  HR: [["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul medieval Dubrovnik?", "In which country is the medieval city of Dubrovnik?"]],
-  RS: [["Din ce \u021Bar\u0103 este tenismanul Novak Djokovic?", "Which country is the tennis player Novak Djokovic from?"]],
-  SI: [["\xCEn ce \u021Bar\u0103 se afl\u0103 Lacul Bled, cu bisericu\u021Ba de pe insul\u0103?", "In which country is Lake Bled, with the little church on its island?"]],
-  BA: [["\xCEn ce \u021Bar\u0103 se afl\u0103 Podul Vechi din Mostar?", "In which country is the Old Bridge of Mostar?"]],
-  AL: [["Skanderbeg este eroul na\u021Bional al c\u0103rei \u021B\u0103ri?", "Skanderbeg is the national hero of which country?"]],
-  CY: [["Pe insula c\u0103rei \u021B\u0103ri s-a n\u0103scut zei\u021Ba Afrodita, dup\u0103 legend\u0103?", "On which country\u2019s island was the goddess Aphrodite born, according to legend?"]],
-  // ---------- Asia ----------
-  CN: [
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Marele Zid?", "In which country is the Great Wall?"],
-    ["\xCEn ce \u021Bar\u0103 tr\u0103iesc \xEEn s\u0103lb\u0103ticie ur\u0219ii panda uria\u0219i?", "In which country do giant pandas live in the wild?"]
-  ],
-  JP: [
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Muntele Fuji?", "In which country is Mount Fuji?"],
-    ["Din ce \u021Bar\u0103 vine sushi?", "Which country does sushi come from?"]
-  ],
-  IN: [
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Taj Mahal?", "In which country is the Taj Mahal?"],
-    ["Mahatma Gandhi a luptat pentru independen\u021Ba c\u0103rei \u021B\u0103ri?", "Mahatma Gandhi fought for the independence of which country?"]
-  ],
-  NP: [["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Buddha?", "In which country was Buddha born?"]],
-  MN: [["\xCEn ce \u021Bar\u0103 de azi s-a n\u0103scut Ginghis Han?", "In which present-day country was Genghis Khan born?"]],
-  KR: [["Din ce \u021Bar\u0103 este forma\u021Bia K-pop BTS?", "Which country is the K-pop band BTS from?"]],
-  KP: [["Ce \u021Bar\u0103 conduce Kim Jong-un?", "Which country does Kim Jong-un lead?"]],
-  TH: [["Ce \u021Bar\u0103 se numea \xEEn trecut Siam?", "Which country used to be called Siam?"]],
-  VN: [["\xCEn ce \u021Bar\u0103 se afl\u0103 Golful Ha Long?", "In which country is Ha Long Bay?"]],
-  KH: [["\xCEn ce \u021Bar\u0103 se afl\u0103 templul Angkor Wat?", "In which country is the Angkor Wat temple?"]],
-  ID: [["Din ce \u021Bar\u0103 face parte insula Bali?", "Which country is the island of Bali part of?"]],
-  MY: [["\xCEn ce \u021Bar\u0103 se afl\u0103 Turnurile Petronas?", "In which country are the Petronas Towers?"]],
-  AE: [["\xCEn ce \u021Bar\u0103 se afl\u0103 Burj Khalifa, cea mai \xEEnalt\u0103 cl\u0103dire din lume?", "In which country is the Burj Khalifa, the tallest building in the world?"]],
-  SA: [["\xCEn ce \u021Bar\u0103 se afl\u0103 Mecca?", "In which country is Mecca?"]],
-  JO: [["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul antic Petra, s\u0103pat \xEEn st\xE2nc\u0103?", "In which country is Petra, the ancient city carved into rock?"]],
-  TR: [
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Hagia Sofia?", "In which country is the Hagia Sophia?"],
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ruinele cet\u0103\u021Bii Troia?", "In which country are the ruins of Troy?"]
-  ],
-  IR: [["Ce \u021Bar\u0103 se numea \xEEn trecut Persia?", "Which country used to be called Persia?"]],
-  IQ: [["\xCEn ce \u021Bar\u0103 se afl\u0103 ruinele Babilonului?", "In which country are the ruins of Babylon?"]],
-  LK: [["Ce \u021Bar\u0103, faimoas\u0103 pentru ceai, se numea \xEEn trecut Ceylon?", "Which country, famous for its tea, used to be called Ceylon?"]],
-  QA: [["Ce \u021Bar\u0103 a g\u0103zduit Campionatul Mondial de fotbal din 2022?", "Which country hosted the 2022 FIFA World Cup?"]],
-  KZ: [["\xCEn ce \u021Bar\u0103 se afl\u0103 cosmodromul Baikonur, de unde a zburat Iuri Gagarin?", "In which country is the Baikonur Cosmodrome, where Yuri Gagarin launched from?"]],
-  UZ: [["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul Samarkand, de pe Drumul M\u0103t\u0103sii?", "In which country is Samarkand, the Silk Road city?"]],
-  LB: [["Ce \u021Bar\u0103 are un cedru pe drapel?", "Which country has a cedar tree on its flag?"]],
-  TW: [["\xCEn ce \u021Bar\u0103 se afl\u0103 zg\xE2rie-norul Taipei 101?", "In which country is the Taipei 101 skyscraper?"]],
-  // ---------- Africa ----------
-  EG: [
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 piramidele de la Giza?", "In which country are the Pyramids of Giza?"],
-    ["Faraonul Tutankhamon a domnit \xEEn ce \u021Bar\u0103?", "In which country did the pharaoh Tutankhamun rule?"]
-  ],
-  ZA: [
-    ["Nelson Mandela a fost pre\u0219edintele c\u0103rei \u021B\u0103ri?", "Nelson Mandela was president of which country?"],
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Capul Bunei Speran\u021Be?", "In which country is the Cape of Good Hope?"]
-  ],
-  KE: [["\xCEn ce \u021Bar\u0103 se afl\u0103 rezerva\u021Bia Masai Mara, faimoas\u0103 pentru safari?", "In which country is the Maasai Mara reserve, famous for safaris?"]],
-  TZ: [
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Muntele Kilimanjaro, cel mai \xEEnalt din Africa?", "In which country is Mount Kilimanjaro, the highest in Africa?"],
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Parcul Na\u021Bional Serengeti?", "In which country is Serengeti National Park?"]
-  ],
-  MA: [["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ele Marrakech \u0219i Casablanca?", "In which country are the cities of Marrakesh and Casablanca?"]],
-  TN: [["\xCEn ce \u021Bar\u0103 se afl\u0103 ruinele Cartaginei?", "In which country are the ruins of Carthage?"]],
-  DZ: [["Care e cea mai mare \u021Bar\u0103 din Africa ca suprafa\u021B\u0103?", "Which is the largest country in Africa by area?"]],
-  NG: [["Care e cea mai populat\u0103 \u021Bar\u0103 din Africa?", "Which is the most populous country in Africa?"]],
-  ET: [["\xCEn ce \u021Bar\u0103 \xEE\u0219i are originea cafeaua?", "In which country did coffee originate?"]],
-  MG: [["Pe ce insul\u0103-\u021Bar\u0103 tr\u0103iesc lemurii \xEEn s\u0103lb\u0103ticie?", "On which island country do lemurs live in the wild?"]],
-  GH: [["Ce \u021Bar\u0103 african\u0103 se numea \xEEn trecut Coasta de Aur?", "Which African country used to be called the Gold Coast?"]],
-  SN: [["\xCEn capitala c\u0103rei \u021B\u0103ri, Dakar, se termina faimosul raliu Paris\u2013Dakar?", "In which country\u2019s capital, Dakar, did the famous Paris\u2013Dakar Rally end?"]],
-  CD: [["Ce \u021Bar\u0103 se numea \xEEn trecut Zair?", "Which country used to be called Zaire?"]],
-  LY: [["Ce \u021Bar\u0103 a condus Muammar Gaddafi?", "Which country did Muammar Gaddafi rule?"]],
-  SD: [["\xCEn ce \u021Bar\u0103 se unesc Nilul Alb \u0219i Nilul Albastru?", "In which country do the White Nile and the Blue Nile meet?"]],
-  CM: [["Din ce \u021Bar\u0103 este fotbalistul Samuel Eto\u2019o?", "Which country is the footballer Samuel Eto\u2019o from?"]],
-  CI: [["Din ce \u021Bar\u0103 este fotbalistul Didier Drogba?", "Which country is the footballer Didier Drogba from?"]],
-  BW: [["\xCEn ce \u021Bar\u0103 se afl\u0103 Delta Okavango?", "In which country is the Okavango Delta?"]],
-  ML: [["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul legendar Timbuktu?", "In which country is the legendary city of Timbuktu?"]],
-  SO: [["Care \u021Bar\u0103 are cel mai lung \u021B\u0103rm de pe continentul african?", "Which country has the longest coastline on mainland Africa?"]],
-  // ---------- America de Nord ----------
-  US: [
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Statuia Libert\u0103\u021Bii?", "In which country is the Statue of Liberty?"],
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Hollywood?", "In which country is Hollywood?"]
-  ],
-  CA: [
-    ["Ce \u021Bar\u0103 are o frunz\u0103 de ar\u021Bar pe drapel?", "Which country has a maple leaf on its flag?"],
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Turnul CN din Toronto?", "In which country is the CN Tower in Toronto?"]
-  ],
-  MX: [["\xCEn ce \u021Bar\u0103 se afl\u0103 piramida maya\u0219\u0103 Chich\xE9n Itz\xE1?", "In which country is the Mayan pyramid of Chich\xE9n Itz\xE1?"]],
-  CU: [["Ce \u021Bar\u0103 a condus Fidel Castro?", "Which country did Fidel Castro lead?"]],
-  JM: [
-    ["Din ce \u021Bar\u0103 era muzicianul Bob Marley?", "Which country was the musician Bob Marley from?"],
-    ["Din ce \u021Bar\u0103 este sprinterul Usain Bolt?", "Which country is the sprinter Usain Bolt from?"]
-  ],
-  PA: [["Prin ce \u021Bar\u0103 trece canalul care leag\u0103 Oceanul Atlantic de Oceanul Pacific?", "Which country does the canal linking the Atlantic and Pacific Oceans cross?"]],
-  HT: [["Care \u021Bar\u0103 a devenit, \xEEn 1804, prima republic\u0103 condus\u0103 de fo\u0219ti sclavi?", "Which country became, in 1804, the first republic led by former slaves?"]],
-  DO: [["\xCEn ce \u021Bar\u0103 se afl\u0103 sta\u021Biunea Punta Cana?", "In which country is the Punta Cana resort?"]],
-  CR: [["Care \u021Bar\u0103 din America Central\u0103 nu mai are armat\u0103 din 1948?", "Which Central American country has had no army since 1948?"]],
-  GT: [["\xCEn ce \u021Bar\u0103 se afl\u0103 ruinele maya\u0219e de la Tikal?", "In which country are the Mayan ruins of Tikal?"]],
-  // ---------- America de Sud ----------
-  BR: [
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 statuia lui Hristos M\xE2ntuitorul de la Rio?", "In which country is the Christ the Redeemer statue in Rio?"],
-    ["Din ce \u021Bar\u0103 era fotbalistul Pel\xE9?", "Which country was the footballer Pel\xE9 from?"]
-  ],
-  AR: [
-    ["Din ce \u021Bar\u0103 este fotbalistul Lionel Messi?", "Which country is the footballer Lionel Messi from?"],
-    ["Din ce \u021Bar\u0103 era fotbalistul Diego Maradona?", "Which country was the footballer Diego Maradona from?"]
-  ],
-  PE: [["\xCEn ce \u021Bar\u0103 se afl\u0103 Machu Picchu?", "In which country is Machu Picchu?"]],
-  CL: [["Din ce \u021Bar\u0103 face parte Insula Pa\u0219telui, cu statuile Moai?", "Which country does Easter Island, with its Moai statues, belong to?"]],
-  CO: [["Din ce \u021Bar\u0103 este c\xE2nt\u0103rea\u021Ba Shakira?", "Which country is the singer Shakira from?"]],
-  VE: [["\xCEn ce \u021Bar\u0103 se afl\u0103 Salto \xC1ngel, cea mai \xEEnalt\u0103 cascad\u0103 din lume?", "In which country is Angel Falls, the highest waterfall in the world?"]],
-  EC: [["Din ce \u021Bar\u0103 fac parte Insulele Gal\xE1pagos?", "Which country do the Gal\xE1pagos Islands belong to?"]],
-  BO: [["\xCEn ce \u021Bar\u0103 se afl\u0103 Salar de Uyuni, cel mai mare de\u0219ert de sare din lume?", "In which country is the Salar de Uyuni, the largest salt flat in the world?"]],
-  UY: [["Ce \u021Bar\u0103 a g\u0103zduit \u0219i a c\xE2\u0219tigat primul Campionat Mondial de fotbal, \xEEn 1930?", "Which country hosted and won the first FIFA World Cup, in 1930?"]],
-  GY: [["Care e singura \u021Bar\u0103 din America de Sud cu limba oficial\u0103 engleza?", "Which is the only country in South America with English as its official language?"]],
-  SR: [["Care \u021Bar\u0103 din America de Sud are ca limb\u0103 oficial\u0103 neerlandeza?", "Which South American country has Dutch as its official language?"]],
-  // ---------- Oceania ----------
-  AU: [
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Opera din Sydney?", "In which country is the Sydney Opera House?"],
-    ["\xCEn ce \u021Bar\u0103 se afl\u0103 st\xE2nca uria\u0219\u0103 Uluru?", "In which country is the giant rock Uluru?"]
-  ],
-  NZ: [
-    ["\xCEn ce \u021Bar\u0103 au fost filmate filmele \u201ESt\u0103p\xE2nul Inelelor\u201D?", "In which country were \u201CThe Lord of the Rings\u201D films shot?"],
-    ["Pas\u0103rea kiwi este simbolul c\u0103rei \u021B\u0103ri?", "The kiwi bird is the symbol of which country?"]
-  ],
-  PG: [["\xCEn ce \u021Bar\u0103 se vorbesc cele mai multe limbi din lume, peste 800?", "In which country are the most languages in the world spoken, over 800?"]]
-};
-
 // src/config.js
 var QUESTIONS_PER_GAME = 20, MAX_WRONG = 3, MAX_POINTS = 1e3, MIN_POINTS = 100, SLOW_SECONDS = 15;
 function pointsFor(seconds, wrong = 0) {
@@ -405,8 +210,8 @@ var BOARD_PREFIX = { capitals: "capitale", trivia: "trivia" }, BOARD_SUFFIX = { 
       { mode, region, label: `${r.label}${BOARD_SUFFIX[mode] ?? ""}` }
     ])
   )
-), poolFor = (countries, regionId, mode = DEFAULT_MODE) => countries.filter(
-  (c) => (regionId === "world" ? !c.tinyOnWorld : c.region === regionId && !c.tinyOnContinent) && (mode !== "capitals" || !!CAPITALS[c.code]) && (mode !== "trivia" || !!TRIVIA[c.code])
+), poolFor = (countries, regionId, mode = DEFAULT_MODE, triviaCodes = /* @__PURE__ */ new Set()) => countries.filter(
+  (c) => (regionId === "world" ? !c.tinyOnWorld : c.region === regionId && !c.tinyOnContinent) && (mode !== "capitals" || !!CAPITALS[c.code]) && (mode !== "trivia" || triviaCodes.has(c.code))
 ), questionsFor = (regionId, poolSize) => Math.min(REGIONS[regionId]?.questions ?? QUESTIONS_PER_GAME, poolSize);
 
 // src/data/countries.json
@@ -2373,6 +2178,1378 @@ var countries_default = [
   }
 ];
 
+// public/trivia.json
+var trivia_default = {
+  FR: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Turnul Eiffel?", "In which country is the Eiffel Tower?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 muzeul Luvru, unde e expus\u0103 Mona Lisa?", "In which country is the Louvre, home of the Mona Lisa?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Arcul de Triumf de pe Champs-\xC9lys\xE9es?", "In which country is the Arc de Triomphe on the Champs-\xC9lys\xE9es?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Catedrala Notre-Dame din Paris?", "In which country is Notre-Dame Cathedral in Paris?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 aba\u021Bia Mont-Saint-Michel, pe o insul\u0103 din mare?", "In which country is Mont-Saint-Michel, the abbey on an island in the sea?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Palatul Versailles?", "In which country is the Palace of Versailles?"],
+    ["Napoleon Bonaparte a fost \xEEmp\u0103ratul c\u0103rei \u021B\u0103ri?", "Napoleon Bonaparte was emperor of which country?"],
+    ["Ioana d\u2019Arc este eroina na\u021Bional\u0103 a c\u0103rei \u021B\u0103ri?", "Joan of Arc is the national heroine of which country?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 castelele de pe Valea Loarei?", "In which country are the ch\xE2teaux of the Loire Valley?"],
+    ["\xCEn ce \u021Bar\u0103 are loc Festivalul de film de la Cannes?", "In which country is the Cannes Film Festival held?"],
+    ["Din ce \u021Bar\u0103 provine vinul spumant Champagne?", "Which country does Champagne sparkling wine come from?"],
+    ["Din ce \u021Bar\u0103 este fotbalistul Kylian Mbapp\xE9?", "Which country is the footballer Kylian Mbapp\xE9 from?"],
+    ["Din ce \u021Bar\u0103 este fotbalistul Zinedine Zidane?", "Which country is the footballer Zinedine Zidane from?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Victor Hugo, autorul romanului \u201EMizerabilii\u201D?", "In which country was Victor Hugo, author of \u201CLes Mis\xE9rables\u201D, born?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut pictorul Claude Monet?", "In which country was the painter Claude Monet born?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Louis Pasteur, cel care a creat vaccinul antirabic?", "In which country was Louis Pasteur, creator of the rabies vaccine, born?"],
+    ["Din ce \u021Bar\u0103 era c\xE2nt\u0103rea\u021Ba \xC9dith Piaf?", "Which country was the singer \xC9dith Piaf from?"],
+    ["Din ce \u021Bar\u0103 este casa de mod\u0103 Chanel?", "Which country is the Chanel fashion house from?"],
+    ["\u201ELa Marseillaise\u201D este imnul c\u0103rei \u021B\u0103ri?", "\u201CLa Marseillaise\u201D is the national anthem of which country?"],
+    ["Din ce \u021Bar\u0103 sunt benzile desenate cu Asterix \u0219i Obelix?", "Which country do the Asterix and Obelix comics come from?"],
+    ["\xCEn ce \u021Bar\u0103 a avut loc revolu\u021Bia din 1789, \xEEnceput\u0103 cu c\u0103derea Bastiliei?", "In which country did the 1789 revolution, which began with the storming of the Bastille, take place?"],
+    ["Din ce \u021Bar\u0103 face parte insula Corsica?", "Which country does the island of Corsica belong to?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 apeductul roman Pont du Gard?", "In which country is the Roman aqueduct Pont du Gard?"],
+    ["Din ce \u021Bar\u0103 provine br\xE2nza Camembert?", "Which country does Camembert cheese come from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul Nisa, de pe Coasta de Azur?", "In which country is the city of Nice, on the C\xF4te d\u2019Azur?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 castelul Chambord, de pe Valea Loarei?", "In which country is the Ch\xE2teau de Chambord, in the Loire Valley?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 muzeul d\u2019Orsay, \xEEntr-o fost\u0103 gar\u0103?", "In which country is the Mus\xE9e d\u2019Orsay, in a former railway station?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Centrul Pompidou, cl\u0103direa cu \u021Bevile colorate la exterior?", "In which country is the Centre Pompidou, the building with colourful pipes on the outside?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 cabaretul Moulin Rouge, cu moara ro\u0219ie?", "In which country is the Moulin Rouge cabaret, with its red windmill?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Bazilica Sacr\xE9-C\u0153ur, pe dealul Montmartre?", "In which country is the Sacr\xE9-C\u0153ur Basilica, on the hill of Montmartre?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 cetatea medieval\u0103 Carcassonne?", "In which country is the medieval walled city of Carcassonne?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Jules Verne, autorul c\u0103r\u021Bii \u201EOcolul P\u0103m\xE2ntului \xEEn 80 de zile\u201D?", "In which country was Jules Verne, author of \u201CAround the World in 80 Days\u201D, born?"],
+    ["Din ce \u021Bar\u0103 era Antoine de Saint-Exup\xE9ry, autorul c\u0103r\u021Bii \u201EMicul Prin\u021B\u201D?", "Which country was Antoine de Saint-Exup\xE9ry, author of \u201CThe Little Prince\u201D, from?"],
+    ["Ludovic al XIV-lea, \u201ERegele Soare\u201D, a fost regele c\u0103rei \u021B\u0103ri?", "Louis XIV, \u201Cthe Sun King\u201D, was king of which country?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 c\xE2mpurile de lev\u0103n\u021Bic\u0103 din Provence?", "In which country are the lavender fields of Provence?"],
+    ["Din ce \u021Bar\u0103 sunt m\u0103rcile de ma\u0219ini Peugeot, Renault \u0219i Citro\xEBn?", "Which country are the Peugeot, Renault and Citro\xEBn car brands from?"],
+    ["Din ce \u021Bar\u0103 este fotbalistul Thierry Henry?", "Which country is the footballer Thierry Henry from?"],
+    ["Din ce \u021Bar\u0103 era dramaturgul Moli\xE8re?", "Which country was the playwright Moli\xE8re from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Viaductul Millau, cel mai \xEEnalt pod din lume?", "In which country is the Millau Viaduct, the tallest bridge in the world?"],
+    ["\xCEn ce \u021Bar\u0103 se \u021Bine cursa auto de 24 de ore de la Le Mans?", "In which country is the 24 Hours of Le Mans car race held?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul de pelerinaj Lourdes?", "In which country is the pilgrimage town of Lourdes?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Parlamentul European de la Strasbourg?", "In which country is the European Parliament in Strasbourg?"],
+    ["Marie Antoinette a fost regina c\u0103rei \u021B\u0103ri?", "Marie Antoinette was queen of which country?"]
+  ],
+  IT: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Colosseumul?", "In which country is the Colosseum?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Turnul \xEEnclinat din Pisa?", "In which country is the Leaning Tower of Pisa?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul Vene\u021Bia, cu gondolele lui?", "In which country is Venice, with its gondolas?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 F\xE2nt\xE2na Trevi?", "In which country is the Trevi Fountain?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Domul din Milano?", "In which country is Milan Cathedral?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 vulcanul Vezuviu \u0219i ruinele ora\u0219ului Pompei?", "In which country are Mount Vesuvius and the ruins of Pompeii?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 vulcanul Etna?", "In which country is Mount Etna?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Leonardo da Vinci?", "In which country was Leonardo da Vinci born?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Michelangelo, cel care a pictat Capela Sixtin\u0103?", "In which country was Michelangelo, painter of the Sistine Chapel, born?"],
+    ["\xCEn ce \u021Bar\u0103 a fost inventat\u0103 pizza, \xEEn ora\u0219ul Napoli?", "In which country was pizza invented, in the city of Naples?"],
+    ["Din ce \u021Bar\u0103 este marca de ma\u0219ini Ferrari?", "Which country is the Ferrari car brand from?"],
+    ["Din ce \u021Bar\u0103 este marca de ma\u0219ini Lamborghini?", "Which country is the Lamborghini car brand from?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut astronomul Galileo Galilei?", "In which country was the astronomer Galileo Galilei born?"],
+    ["\xCEn ce \u021Bar\u0103 de azi se afla Roma, centrul Imperiului Roman?", "In which present-day country was Rome, the centre of the Roman Empire?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Dante, autorul \u201EDivinei Comedii\u201D?", "In which country was Dante, author of the \u201CDivine Comedy\u201D, born?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut compozitorul Giuseppe Verdi, autorul operei \u201EAida\u201D?", "In which country was the composer Giuseppe Verdi, author of the opera \u201CAida\u201D, born?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut c\u0103l\u0103torul Marco Polo?", "In which country was the traveller Marco Polo born?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Coasta Amalfi?", "In which country is the Amalfi Coast?"],
+    ["Din ce \u021Bar\u0103 face parte insula Sicilia?", "Which country does the island of Sicily belong to?"],
+    ["Din ce \u021Bar\u0103 face parte insula Sardinia?", "Which country does the island of Sardinia belong to?"],
+    ["Din ce \u021Bar\u0103 provine br\xE2nza Parmigiano (parmezan)?", "Which country does Parmigiano (Parmesan) cheese come from?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Cristofor Columb, \xEEn ora\u0219ul Genova?", "In which country was Christopher Columbus born, in the city of Genoa?"],
+    ["Din ce \u021Bar\u0103 este tenorul Andrea Bocelli?", "Which country is the tenor Andrea Bocelli from?"],
+    ["Din ce \u021Bar\u0103 sunt echipele de fotbal Juventus, AC Milan \u0219i Inter?", "Which country are the football clubs Juventus, AC Milan and Inter from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Lacul Como?", "In which country is Lake Como?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Pia\u021Ba San Marco, din Vene\u021Bia?", "In which country is St Mark\u2019s Square, in Venice?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 podul Rialto?", "In which country is the Rialto Bridge?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 podul Ponte Vecchio, cu magazine pe el, din Floren\u021Ba?", "In which country is the Ponte Vecchio, the bridge with shops on it, in Florence?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Domul din Floren\u021Ba, cu cupola lui Brunelleschi?", "In which country is Florence Cathedral, with Brunelleschi\u2019s dome?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 teatrul de oper\u0103 La Scala, din Milano?", "In which country is the La Scala opera house, in Milan?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Panteonul, templul roman cu o gaur\u0103 \xEEn cupol\u0103?", "In which country is the Pantheon, the Roman temple with a hole in its dome?"],
+    ["Din ce \u021Bar\u0103 provine desertul tiramisu?", "Which country does tiramisu come from?"],
+    ["Din ce \u021Bar\u0103 este motociclistul Valentino Rossi?", "Which country is the motorcycle racer Valentino Rossi from?"],
+    ["Din ce \u021Bar\u0103 este scuterul Vespa?", "Which country is the Vespa scooter from?"],
+    ["Din ce \u021Bar\u0103 este marca de ma\u0219ini Fiat?", "Which country is the Fiat car brand from?"],
+    ["Din ce \u021Bar\u0103 era Carlo Collodi, autorul lui \u201EPinocchio\u201D?", "Which country was Carlo Collodi, author of \u201CPinocchio\u201D, from?"],
+    ["Povestea lui Romeo \u0219i Julieta se petrece la Verona. \xCEn ce \u021Bar\u0103?", "Romeo and Juliet is set in Verona. In which country?"],
+    ["Din ce \u021Bar\u0103 era Antonio Vivaldi, compozitorul \u201EAnotimpurilor\u201D?", "Which country was Antonio Vivaldi, composer of \u201CThe Four Seasons\u201D, from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Arena din Verona, un amfiteatru roman unde se c\xE2nt\u0103 oper\u0103?", "In which country is the Verona Arena, a Roman amphitheatre where opera is performed?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 casele trulli de la Alberobello, cu acoperi\u0219uri conice?", "In which country are the trulli houses of Alberobello, with their conical roofs?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 mun\u021Bii Dolomi\u021Bi?", "In which country are the Dolomite mountains?"],
+    ["Ce \u021Bar\u0103 a c\xE2\u0219tigat Campionatul Mondial de fotbal din 2006, \xEEn Germania?", "Which country won the 2006 FIFA World Cup, in Germany?"],
+    ["Din ce \u021Bar\u0103 era compozitorul Giacomo Puccini, autorul operei \u201ETosca\u201D?", "Which country was the composer Giacomo Puccini, author of the opera \u201CTosca\u201D, from?"]
+  ],
+  ES: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 biserica Sagrada Fam\xEDlia?", "In which country is the Sagrada Fam\xEDlia church?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 palatul Alhambra?", "In which country is the Alhambra palace?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Parcul G\xFCell, creat de arhitectul Gaud\xED?", "In which country is Park G\xFCell, created by the architect Gaud\xED?"],
+    ["Din ce \u021Bar\u0103 sunt echipele de fotbal Real Madrid \u0219i FC Barcelona?", "Which country are the football clubs Real Madrid and FC Barcelona from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 muzeul Prado?", "In which country is the Prado Museum?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Pablo Picasso?", "In which country was Pablo Picasso born?"],
+    ["Din ce \u021Bar\u0103 era pictorul Salvador Dal\xED?", "Which country was the painter Salvador Dal\xED from?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Miguel de Cervantes, autorul lui \u201EDon Quijote\u201D?", "In which country was Miguel de Cervantes, author of \u201CDon Quixote\u201D, born?"],
+    ["Din ce \u021Bar\u0103 provine m\xE2ncarea paella?", "Which country does paella come from?"],
+    ["Din ce \u021Bar\u0103 provine dansul flamenco?", "Which country does flamenco dancing come from?"],
+    ["Din ce \u021Bar\u0103 fac parte insulele Mallorca \u0219i Ibiza?", "Which country do the islands of Mallorca and Ibiza belong to?"],
+    ["Din ce \u021Bar\u0103 fac parte Insulele Canare, cu Tenerife?", "Which country do the Canary Islands, including Tenerife, belong to?"],
+    ["\xCEn ce \u021Bar\u0103 are loc La Tomatina, festivalul \xEEn care oamenii se bat cu ro\u0219ii?", "In which country is La Tomatina, the festival where people throw tomatoes at each other, held?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul Pamplona, cu faimoasa alergare a taurilor?", "In which country is Pamplona, with its famous running of the bulls?"],
+    ["Din ce \u021Bar\u0103 este tenismanul Rafael Nadal?", "Which country is the tennis player Rafael Nadal from?"],
+    ["\xCEn ce \u021Bar\u0103 se termin\u0103 pelerinajul Camino de Santiago?", "In which country does the Camino de Santiago pilgrimage end?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Muzeul Guggenheim din Bilbao?", "In which country is the Guggenheim Museum in Bilbao?"],
+    ["Din ce \u021Bar\u0103 este actorul Antonio Banderas?", "Which country is the actor Antonio Banderas from?"],
+    ["Regii c\u0103rei \u021B\u0103ri au pl\u0103tit c\u0103l\u0103toria lui Cristofor Columb din 1492?", "The monarchs of which country paid for Christopher Columbus\u2019s 1492 voyage?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Palatul Regal din Madrid?", "In which country is the Royal Palace of Madrid?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Catedrala din Sevilla, cu turnul Giralda?", "In which country is Seville Cathedral, with its Giralda tower?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Moscheea-Catedral\u0103 din C\xF3rdoba?", "In which country is the Mosque-Cathedral of C\xF3rdoba?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 apeductul roman din Segovia?", "In which country is the Roman aqueduct of Segovia?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 bulevardul La Rambla, din Barcelona?", "In which country is La Rambla, the boulevard in Barcelona?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Casa Batll\xF3, cl\u0103direa lui Gaud\xED care seam\u0103n\u0103 cu un dragon?", "In which country is Casa Batll\xF3, Gaud\xED\u2019s building that looks like a dragon?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Ora\u0219ul Artelor \u0219i \u0218tiin\u021Belor din Valencia?", "In which country is the City of Arts and Sciences in Valencia?"],
+    ["Din ce \u021Bar\u0103 provin tapas, gust\u0103rile mici servite la bar?", "Which country do tapas, the small bar snacks, come from?"],
+    ["Din ce \u021Bar\u0103 provine supa rece gazpacho?", "Which country does the cold soup gazpacho come from?"],
+    ["Din ce \u021Bar\u0103 este actri\u021Ba Pen\xE9lope Cruz?", "Which country is the actress Pen\xE9lope Cruz from?"],
+    ["Din ce \u021Bar\u0103 este c\xE2nt\u0103re\u021Bul Enrique Iglesias?", "Which country is the singer Enrique Iglesias from?"],
+    ["Din ce \u021Bar\u0103 este pilotul de Formula 1 Fernando Alonso?", "Which country is the Formula 1 driver Fernando Alonso from?"],
+    ["Ce \u021Bar\u0103 a c\xE2\u0219tigat Campionatul Mondial de fotbal din 2010?", "Which country won the 2010 FIFA World Cup?"],
+    ["Din ce \u021Bar\u0103 era pictorul Francisco Goya?", "Which country was the painter Francisco Goya from?"],
+    ["Din ce \u021Bar\u0103 era pictorul Diego Vel\xE1zquez, autorul tabloului \u201ELas Meninas\u201D?", "Which country was the painter Diego Vel\xE1zquez, author of \u201CLas Meninas\u201D, from?"]
+  ],
+  GB: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 turnul cu ceasul Big Ben?", "In which country is the Big Ben clock tower?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 monumentul de piatr\u0103 Stonehenge?", "In which country is Stonehenge?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Tower Bridge, podul cu dou\u0103 turnuri de peste Tamisa?", "In which country is Tower Bridge, the two-towered bridge over the Thames?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 roata London Eye?", "In which country is the London Eye wheel?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Palatul Buckingham?", "In which country is Buckingham Palace?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Turnul Londrei, unde sunt p\u0103strate bijuteriile coroanei?", "In which country is the Tower of London, where the Crown Jewels are kept?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut William Shakespeare?", "In which country was William Shakespeare born?"],
+    ["Din ce \u021Bar\u0103 era forma\u021Bia The Beatles?", "Which country were The Beatles from?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut J.K. Rowling, autoarea seriei \u201EHarry Potter\u201D?", "In which country was J.K. Rowling, author of the \u201CHarry Potter\u201D series, born?"],
+    ["\xCEn ce \u021Bar\u0103 tr\u0103ia detectivul Sherlock Holmes, pe strada Baker Street?", "In which country did the detective Sherlock Holmes live, on Baker Street?"],
+    ["Elisabeta a II-a a fost regina c\u0103rei \u021B\u0103ri timp de 70 de ani?", "Elizabeth II was queen of which country for 70 years?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Loch Ness, lacul cu monstrul din legend\u0103?", "In which country is Loch Ness, the lake of the legendary monster?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Isaac Newton?", "In which country was Isaac Newton born?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Charles Darwin?", "In which country was Charles Darwin born?"],
+    ["Winston Churchill a fost prim-ministrul c\u0103rei \u021B\u0103ri?", "Winston Churchill was prime minister of which country?"],
+    ["\xCEn ce \u021Bar\u0103 se joac\u0103 turneul de tenis de la Wimbledon?", "In which country is the Wimbledon tennis tournament played?"],
+    ["Agentul secret James Bond lucreaz\u0103 pentru serviciul de spionaj al c\u0103rei \u021B\u0103ri?", "The secret agent James Bond works for which country\u2019s intelligence service?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Catedrala Sf\xE2ntul Paul?", "In which country is St Paul\u2019s Cathedral?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Castelul din Edinburgh?", "In which country is Edinburgh Castle?"],
+    ["Din ce \u021Bar\u0103 era forma\u021Bia Queen, cu Freddie Mercury?", "Which country was the band Queen, with Freddie Mercury, from?"],
+    ["Din ce \u021Bar\u0103 este fotbalistul David Beckham?", "Which country is the footballer David Beckham from?"],
+    ["\xCEn ce \u021Bar\u0103 se joac\u0103 liga de fotbal Premier League?", "In which country is the Premier League football played?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Westminster Abbey, unde sunt \xEEncorona\u021Bi regii?", "In which country is Westminster Abbey, where monarchs are crowned?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 British Museum?", "In which country is the British Museum?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 universit\u0103\u021Bile Oxford \u0219i Cambridge?", "In which country are the universities of Oxford and Cambridge?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Charles Dickens, autorul lui \u201EOliver Twist\u201D?", "In which country was Charles Dickens, author of \u201COliver Twist\u201D, born?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut scriitoarea Jane Austen, autoarea romanului \u201EM\xE2ndrie \u0219i prejudecat\u0103\u201D?", "In which country was Jane Austen, author of \u201CPride and Prejudice\u201D, born?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Agatha Christie, \u201Eregina romanelor poli\u021Biste\u201D?", "In which country was Agatha Christie, \u201Cthe queen of crime novels\u201D, born?"],
+    ["Din ce \u021Bar\u0103 este actorul Rowan Atkinson, care \xEEl joac\u0103 pe Mr. Bean?", "Which country is the actor Rowan Atkinson, who plays Mr. Bean, from?"],
+    ["Din ce \u021Bar\u0103 este c\xE2nt\u0103rea\u021Ba Adele?", "Which country is the singer Adele from?"],
+    ["Din ce \u021Bar\u0103 este c\xE2nt\u0103re\u021Bul Ed Sheeran?", "Which country is the singer Ed Sheeran from?"],
+    ["Din ce \u021Bar\u0103 este forma\u021Bia The Rolling Stones?", "Which country are The Rolling Stones from?"],
+    ["Din ce \u021Bar\u0103 este pilotul de Formula 1 Lewis Hamilton?", "Which country is the Formula 1 driver Lewis Hamilton from?"],
+    ["Din ce \u021Bar\u0103 provine m\xE2ncarea \u201Efish and chips\u201D, pe\u0219te cu cartofi pr\u0103ji\u021Bi?", "Which country does \u201Cfish and chips\u201D come from?"],
+    ["\xCEn ce \u021Bar\u0103 sunt celebre autobuzele ro\u0219ii cu etaj \u0219i cabinele telefonice ro\u0219ii?", "In which country are red double-decker buses and red phone boxes famous?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Greenwich, prin care trece meridianul zero?", "In which country is Greenwich, where the prime meridian passes?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Zidul lui Hadrian, construit de romani?", "In which country is Hadrian\u2019s Wall, built by the Romans?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Castelul Windsor?", "In which country is Windsor Castle?"],
+    ["Carol al III-lea este regele c\u0103rei \u021B\u0103ri?", "Charles III is king of which country?"],
+    ["\xCEn ce \u021Bar\u0103 s-a deschis prima linie de metrou din lume, \xEEn 1863?", "In which country did the world\u2019s first underground railway open, in 1863?"],
+    ["Din ce \u021Bar\u0103 era fizicianul Stephen Hawking?", "Which country was the physicist Stephen Hawking from?"],
+    ["Din ce \u021Bar\u0103 era Alexander Fleming, care a descoperit penicilina?", "Which country was Alexander Fleming, who discovered penicillin, from?"]
+  ],
+  DE: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Poarta Brandenburg?", "In which country is the Brandenburg Gate?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Beethoven?", "In which country was Beethoven born?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Castelul Neuschwanstein?", "In which country is Neuschwanstein Castle?"],
+    ["\xCEn ce \u021Bar\u0103 a fost Zidul Berlinului, d\u0103r\xE2mat \xEEn 1989?", "In which country was the Berlin Wall, torn down in 1989?"],
+    ["\xCEn ce \u021Bar\u0103 are loc Oktoberfest, la M\xFCnchen?", "In which country is Oktoberfest held, in Munich?"],
+    ["Din ce \u021Bar\u0103 sunt m\u0103rcile de ma\u0219ini Mercedes-Benz \u0219i BMW?", "Which country are the Mercedes-Benz and BMW car brands from?"],
+    ["Din ce \u021Bar\u0103 este marca Volkswagen, care a f\u0103cut celebra \u201EBroscu\u021B\u0103\u201D?", "Which country is Volkswagen, maker of the famous \u201CBeetle\u201D, from?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Albert Einstein?", "In which country was Albert Einstein born?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut compozitorul Johann Sebastian Bach?", "In which country was the composer Johann Sebastian Bach born?"],
+    ["\xCEn ce \u021Bar\u0103 a inventat Gutenberg tiparul?", "In which country did Gutenberg invent the printing press?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Catedrala din K\xF6ln?", "In which country is Cologne Cathedral?"],
+    ["Din ce \u021Bar\u0103 este echipa de fotbal Bayern M\xFCnchen?", "Which country is the football club Bayern Munich from?"],
+    ["Angela Merkel a fost cancelarul c\u0103rei \u021B\u0103ri?", "Angela Merkel was chancellor of which country?"],
+    ["Din ce \u021Bar\u0103 erau Fra\u021Bii Grimm, care au adunat basme ca \u201EAlb\u0103-ca-Z\u0103pada\u201D?", "Which country were the Brothers Grimm, collectors of tales such as \u201CSnow White\u201D, from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 P\u0103durea Neagr\u0103?", "In which country is the Black Forest?"],
+    ["Din ce \u021Bar\u0103 este pilotul de Formula 1 Michael Schumacher?", "Which country is the Formula 1 driver Michael Schumacher from?"],
+    ["\xCEn ce \u021Bar\u0103 a \xEEnceput Martin Luther Reforma protestant\u0103?", "In which country did Martin Luther start the Protestant Reformation?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 cl\u0103direa Reichstag, cu cupola de sticl\u0103?", "In which country is the Reichstag building, with its glass dome?"],
+    ["Din ce \u021Bar\u0103 sunt firmele Adidas \u0219i Puma?", "Which country are the Adidas and Puma companies from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Insula Muzeelor, din Berlin?", "In which country is Museum Island, in Berlin?"],
+    ["\xCEn ce \u021Bar\u0103 se afla punctul de trecere Checkpoint Charlie?", "In which country was the Checkpoint Charlie border crossing?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 sala de concerte Elbphilharmonie, din Hamburg?", "In which country is the Elbphilharmonie concert hall, in Hamburg?"],
+    ["Din ce \u021Bar\u0103 sunt m\u0103rcile de ma\u0219ini Porsche \u0219i Audi?", "Which country are the Porsche and Audi car brands from?"],
+    ["Din ce \u021Bar\u0103 era scriitorul Johann Wolfgang von Goethe, autorul lui \u201EFaust\u201D?", "Which country was the writer Johann Wolfgang von Goethe, author of \u201CFaust\u201D, from?"],
+    ["Din ce \u021Bar\u0103 era compozitorul Richard Wagner?", "Which country was the composer Richard Wagner from?"],
+    ["Din ce \u021Bar\u0103 sunt tenismenii Boris Becker \u0219i Steffi Graf?", "Which country are the tennis players Boris Becker and Steffi Graf from?"],
+    ["Din ce \u021Bar\u0103 era fotbalistul Franz Beckenbauer, \u201EKaiserul\u201D?", "Which country was the footballer Franz Beckenbauer, \u201CDer Kaiser\u201D, from?"],
+    ["Ce \u021Bar\u0103 a c\xE2\u0219tigat Campionatul Mondial de fotbal din 2014, \xEEn Brazilia?", "Which country won the 2014 FIFA World Cup, in Brazil?"],
+    ["Din ce \u021Bar\u0103 este forma\u021Bia rock Scorpions, cu piesa \u201EWind of Change\u201D?", "Which country is the rock band Scorpions, of \u201CWind of Change\u201D, from?"],
+    ["\xCEn ce \u021Bar\u0103 exist\u0103 autostr\u0103zi (Autobahn) f\u0103r\u0103 limit\u0103 de vitez\u0103 pe unele por\u021Biuni?", "In which country do some motorway (Autobahn) stretches have no speed limit?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 or\u0103\u0219elul medieval Rothenburg ob der Tauber?", "In which country is the medieval town of Rothenburg ob der Tauber?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 biserica Frauenkirche din Dresda, reconstruit\u0103 dup\u0103 r\u0103zboi?", "In which country is the Frauenkirche in Dresden, rebuilt after the war?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 castelul din Heidelberg?", "In which country is Heidelberg Castle?"],
+    ["\xCEn ce \u021Bar\u0103 se joac\u0103 liga de fotbal Bundesliga?", "In which country is the Bundesliga football league played?"]
+  ],
+  AT: [
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Mozart?", "In which country was Mozart born?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Palatul Sch\xF6nbrunn?", "In which country is Sch\xF6nbrunn Palace?"],
+    ["\xCEn ce \u021Bar\u0103 a tr\u0103it Sissi, \xEEmp\u0103r\u0103teasa?", "In which country did Sisi, the empress, live?"],
+    ["\xCEn ce \u021Bar\u0103 a fost compus valsul \u201EDun\u0103rea albastr\u0103\u201D, de Johann Strauss?", "In which country was the waltz \u201CThe Blue Danube\u201D, by Johann Strauss, composed?"],
+    ["\xCEn ce \u021Bar\u0103 se petrece filmul \u201ESunetul muzicii\u201D, la Salzburg?", "In which country is the film \u201CThe Sound of Music\u201D, set in Salzburg?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 tabloul \u201ES\u0103rutul\u201D de Gustav Klimt, \xEEn Palatul Belvedere?", "In which country is Gustav Klimt\u2019s painting \u201CThe Kiss\u201D, in the Belvedere Palace?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 satul Hallstatt, de pe malul unui lac din Alpi?", "In which country is the village of Hallstatt, on an Alpine lake shore?"],
+    ["Din ce \u021Bar\u0103 provine tortul Sacher?", "Which country does the Sacher torte come from?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut actorul Arnold Schwarzenegger?", "In which country was the actor Arnold Schwarzenegger born?"],
+    ["Din ce \u021Bar\u0103 este firma de b\u0103uturi energizante Red Bull?", "Which country is the energy drink company Red Bull from?"],
+    ["Din ce \u021Bar\u0103 provine \u0219ni\u021Belul vienez?", "Which country does the Wiener schnitzel come from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Catedrala Sf\xE2ntul \u0218tefan, din Viena?", "In which country is St Stephen\u2019s Cathedral, in Vienna?"],
+    ["\xCEn ce \u021Bar\u0103 a tr\u0103it \u0219i a lucrat Sigmund Freud, la Viena?", "In which country did Sigmund Freud live and work, in Vienna?"],
+    ["Din ce \u021Bar\u0103 este firma de cristale Swarovski?", "Which country is the Swarovski crystal company from?"],
+    ["Din ce \u021Bar\u0103 era pilotul de Formula 1 Niki Lauda?", "Which country was the Formula 1 driver Niki Lauda from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 sta\u021Biunea de schi Kitzb\xFChel?", "In which country is the ski resort of Kitzb\xFChel?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 roata mare din parcul Prater, la Viena?", "In which country is the Giant Ferris Wheel in the Prater park, in Vienna?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Palatul Hofburg, re\u0219edin\u021Ba \xEEmp\u0103ra\u021Bilor Habsburgi?", "In which country is the Hofburg Palace, residence of the Habsburg emperors?"]
+  ],
+  CH: [
+    ["Din ce \u021Bar\u0103 este tenismanul Roger Federer?", "Which country is the tennis player Roger Federer from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 sediul Crucii Ro\u0219ii, la Geneva?", "In which country is the headquarters of the Red Cross, in Geneva?"],
+    ["Din ce \u021Bar\u0103 este ciocolata Toblerone?", "Which country is Toblerone chocolate from?"],
+    ["Din ce \u021Bar\u0103 sunt ceasurile Rolex \u0219i Swatch?", "Which country are Rolex and Swatch watches from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 sta\u021Biunea Interlaken \u0219i muntele Jungfrau?", "In which country are the resort of Interlaken and the Jungfrau mountain?"],
+    ["Din ce \u021Bar\u0103 provine br\xE2nza Emmentaler, cea cu g\u0103uri?", "Which country does Emmental, the cheese with holes, come from?"],
+    ["\xCEn ce \u021Bar\u0103 tr\u0103ie\u0219te Heidi, feti\u021Ba din mun\u021Bi din cartea lui Johanna Spyri?", "In which country does Heidi, the mountain girl from Johanna Spyri\u2019s book, live?"],
+    ["Wilhelm Tell, arca\u0219ul care a nimerit m\u0103rul de pe capul fiului s\u0103u, e eroul c\u0103rei \u021B\u0103ri?", "William Tell, the archer who shot an apple off his son\u2019s head, is the hero of which country?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 sediul FIFA, la Z\xFCrich?", "In which country is the headquarters of FIFA, in Zurich?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 sediul Comitetului Olimpic Interna\u021Bional, la Lausanne?", "In which country is the headquarters of the International Olympic Committee, in Lausanne?"],
+    ["Din ce \u021Bar\u0103 provine ciocolata Lindt?", "Which country does Lindt chocolate come from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 podul de lemn Kapellbr\xFCcke, din Lucerna?", "In which country is the Kapellbr\xFCcke wooden bridge, in Lucerne?"],
+    ["\xCEn ce \u021Bar\u0103 circul\u0103 trenul panoramic Glacier Express?", "In which country does the Glacier Express panoramic train run?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 sta\u021Biunea Zermatt, unde nu au voie ma\u0219ini?", "In which country is the car-free resort of Zermatt?"],
+    ["\xCEn ce \u021Bar\u0103 se \u021Bine Forumul Economic Mondial de la Davos?", "In which country is the World Economic Forum in Davos held?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 cascada Rheinfall, una dintre cele mai mari cascade din Europa?", "In which country is the Rhine Falls, one of the largest waterfalls in Europe?"]
+  ],
+  GR: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Acropola?", "In which country is the Acropolis?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 templul Partenon?", "In which country is the Parthenon temple?"],
+    ["\xCEn ce \u021Bar\u0103 au avut loc Jocurile Olimpice antice?", "In which country were the ancient Olympic Games held?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 insula Santorini, cu casele albe \u0219i cupolele albastre?", "In which country is the island of Santorini, with its white houses and blue domes?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Muntele Olimp, casa zeilor din legende?", "In which country is Mount Olympus, home of the gods in legend?"],
+    ["\xCEn ce \u021Bar\u0103 au tr\u0103it filozofii Socrate, Platon \u0219i Aristotel?", "In which country did the philosophers Socrates, Plato and Aristotle live?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 palatul Knossos din Creta, legat de legenda Minotaurului?", "In which country is the palace of Knossos on Crete, linked to the legend of the Minotaur?"],
+    ["\xCEn ce \u021Bar\u0103 se afla oracolul de la Delfi?", "In which country was the Oracle of Delphi?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 m\u0103n\u0103stirile Meteora, construite pe v\xE2rful st\xE2ncilor?", "In which country are the Meteora monasteries, built on top of rock pillars?"],
+    ["Din ce \u021Bar\u0103 provine br\xE2nza feta?", "Which country does feta cheese come from?"],
+    ["Proba de maraton \xEE\u0219i trage numele de la o localitate din ce \u021Bar\u0103?", "The marathon race is named after a town in which country?"],
+    ["Zeus era regele zeilor \xEEn mitologia c\u0103rei \u021B\u0103ri antice?", "Zeus was king of the gods in the mythology of which ancient country?"],
+    ["Din ce \u021Bar\u0103 face parte insula Creta?", "Which country does the island of Crete belong to?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Templul lui Poseidon de la Capul Sounion?", "In which country is the Temple of Poseidon at Cape Sounion?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 teatrul antic de la Epidaur?", "In which country is the ancient theatre of Epidaurus?"],
+    ["Din ce \u021Bar\u0103 face parte insula Corfu?", "Which country does the island of Corfu belong to?"],
+    ["Din ce \u021Bar\u0103 face parte insula Mykonos, cu morile ei de v\xE2nt?", "Which country does the island of Mykonos, with its windmills, belong to?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Muntele Athos, cu m\u0103n\u0103stirile lui?", "In which country is Mount Athos, with its monasteries?"],
+    ["Din ce \u021Bar\u0103 este baschetbalistul Giannis Antetokounmpo?", "Which country is the basketball player Giannis Antetokounmpo from?"],
+    ["Ce \u021Bar\u0103 a c\xE2\u0219tigat surprinz\u0103tor Campionatul European de fotbal din 2004?", "Which country surprisingly won the 2004 European Football Championship?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Canalul Corint, s\u0103pat printre pere\u021Bi de st\xE2nc\u0103?", "In which country is the Corinth Canal, cut between walls of rock?"],
+    ["Pe insula Rodos se afla Colosul, una dintre cele 7 minuni ale lumii antice. Din ce \u021Bar\u0103 face parte insula azi?", "The Colossus, one of the 7 wonders of the ancient world, stood on Rhodes. Which country does the island belong to today?"]
+  ],
+  NL: [
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut pictorul Vincent van Gogh?", "In which country was the painter Vincent van Gogh born?"],
+    ["Care \u021Bar\u0103 e cunoscut\u0103 pentru morile de v\xE2nt \u0219i c\xE2mpurile de lalele?", "Which country is famous for windmills and tulip fields?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 casa \xEEn care s-a ascuns Anne Frank?", "In which country is the house where Anne Frank hid?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut pictorul Rembrandt?", "In which country was the painter Rembrandt born?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 canalele din Amsterdam?", "In which country are the canals of Amsterdam?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 gr\u0103dina de flori Keukenhof?", "In which country is the Keukenhof flower garden?"],
+    ["Din ce \u021Bar\u0103 provin br\xE2nzeturile Gouda \u0219i Edam?", "Which country do Gouda and Edam cheeses come from?"],
+    ["Din ce \u021Bar\u0103 sunt sabo\u021Bii tradi\u021Bionali din lemn?", "Which country are the traditional wooden clogs from?"],
+    ["Din ce \u021Bar\u0103 este pilotul de Formula 1 Max Verstappen?", "Which country is the Formula 1 driver Max Verstappen from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Curtea Interna\u021Bional\u0103 de Justi\u021Bie, la Haga?", "In which country is the International Court of Justice, in The Hague?"],
+    ["Din ce \u021Bar\u0103 este echipa de fotbal Ajax Amsterdam?", "Which country is the football club Ajax Amsterdam from?"],
+    ["Din ce \u021Bar\u0103 este firma Philips?", "Which country is the Philips company from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 morile de v\xE2nt de la Kinderdijk?", "In which country are the windmills of Kinderdijk?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Rijksmuseum, cu tablourile lui Rembrandt?", "In which country is the Rijksmuseum, with Rembrandt\u2019s paintings?"],
+    ["Din ce \u021Bar\u0103 era fotbalistul Johan Cruyff?", "Which country was the footballer Johan Cruyff from?"],
+    ["\xCEn ce \u021Bar\u0103 sunt mai multe biciclete dec\xE2t oameni?", "In which country are there more bicycles than people?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Rotterdam, cel mai mare port din Europa?", "In which country is Rotterdam, the largest port in Europe?"],
+    ["Din ce \u021Bar\u0103 era pictorul Johannes Vermeer, autorul tabloului \u201EFata cu cercel de perl\u0103\u201D?", "Which country was the painter Johannes Vermeer, author of \u201CGirl with a Pearl Earring\u201D, from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 aproape un sfert din teritoriu sub nivelul m\u0103rii, ap\u0103rat de diguri?", "In which country is about a quarter of the land below sea level, protected by dikes?"]
+  ],
+  BE: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Atomium, cl\u0103direa \xEEn form\u0103 de atom?", "In which country is the Atomium, the atom-shaped building?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 statuia Manneken Pis?", "In which country is the Manneken Pis statue?"],
+    ["Din ce \u021Bar\u0103 sunt benzile desenate cu Tintin?", "Which country do the Tintin comics come from?"],
+    ["Din ce \u021Bar\u0103 sunt \u0218trumpfii, personajele albastre de desene animate?", "Which country do the Smurfs, the little blue cartoon characters, come from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 pia\u021Ba Grand-Place din Bruxelles?", "In which country is the Grand-Place square in Brussels?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 sediul NATO \u0219i cel al Comisiei Europene?", "In which country are the headquarters of NATO and of the European Commission?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul Bruges, cu canalele lui medievale?", "In which country is Bruges, with its medieval canals?"],
+    ["Din ce \u021Bar\u0103 provin vafele de Li\xE8ge?", "Which country do Li\xE8ge waffles come from?"],
+    ["Din ce \u021Bar\u0103 este ciclistul Eddy Merckx?", "Which country is the cyclist Eddy Merckx from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Castelul Gravensteen, din Gent?", "In which country is Gravensteen Castle, in Ghent?"],
+    ["\xCEn ce \u021Bar\u0103 a avut loc b\u0103t\u0103lia de la Waterloo, ultima b\u0103t\u0103lie a lui Napoleon?", "In which country did the Battle of Waterloo, Napoleon\u2019s last battle, take place?"],
+    ["Din ce \u021Bar\u0103 este detectivul Hercule Poirot, din c\u0103r\u021Bile Agathei Christie?", "Which country is the detective Hercule Poirot, from Agatha Christie\u2019s books, from?"],
+    ["Din ce \u021Bar\u0103 este actorul Jean-Claude Van Damme?", "Which country is the actor Jean-Claude Van Damme from?"],
+    ["Din ce \u021Bar\u0103 este fotbalistul Kevin De Bruyne?", "Which country is the footballer Kevin De Bruyne from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul Anvers, capitala mondial\u0103 a diamantelor?", "In which country is Antwerp, the world\u2019s diamond capital?"],
+    ["Din ce \u021Bar\u0103 sunt ciocolatele Godiva \u0219i Leonidas?", "Which country are Godiva and Leonidas chocolates from?"]
+  ],
+  PT: [
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Cristiano Ronaldo?", "In which country was Cristiano Ronaldo born?"],
+    ["Din ce \u021Bar\u0103 vine vinul de Porto?", "Which country does port wine come from?"],
+    ["Din ce \u021Bar\u0103 era navigatorul Vasco da Gama, primul care a ajuns pe mare \xEEn India?", "Which country was the navigator Vasco da Gama, the first to reach India by sea, from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Turnul Bel\xE9m?", "In which country is Bel\xE9m Tower?"],
+    ["Din ce \u021Bar\u0103 provine muzica fado?", "Which country does fado music come from?"],
+    ["Din ce \u021Bar\u0103 face parte insula Madeira?", "Which country does the island of Madeira belong to?"],
+    ["Din ce \u021Bar\u0103 fac parte Insulele Azore?", "Which country do the Azores islands belong to?"],
+    ["Din ce \u021Bar\u0103 provin pr\u0103jiturile pastel de nata?", "Which country do pastel de nata custard tarts come from?"],
+    ["Din ce \u021Bar\u0103 este antrenorul Jos\xE9 Mourinho?", "Which country is the football manager Jos\xE9 Mourinho from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 M\u0103n\u0103stirea Jer\xF3nimos?", "In which country is the Jer\xF3nimos Monastery?"],
+    ["\xCEn ce \u021Bar\u0103 circul\u0103 tramvaiul galben 28, prin Lisabona?", "In which country does the yellow tram 28 run, through Lisbon?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 regiunea Algarve, cu plajele \u0219i st\xE2ncile ei?", "In which country is the Algarve, with its beaches and cliffs?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut navigatorul Magellan?", "In which country was the navigator Magellan born?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Palatul Pena, de la Sintra?", "In which country is the Pena Palace, in Sintra?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 podul ro\u0219u \u201E25 Aprilie\u201D, care seam\u0103n\u0103 cu Golden Gate?", "In which country is the red \u201C25th of April\u201D bridge, which looks like the Golden Gate?"],
+    ["Din ce \u021Bar\u0103 este fotbalistul Lu\xEDs Figo?", "Which country is the footballer Lu\xEDs Figo from?"],
+    ["Henric Navigatorul a fost prin\u021B al c\u0103rei \u021B\u0103ri?", "Henry the Navigator was a prince of which country?"],
+    ["Ce \u021Bar\u0103 a c\xE2\u0219tigat Campionatul European de fotbal din 2016?", "Which country won the 2016 European Football Championship?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Cabo da Roca, cel mai vestic punct al Europei continentale?", "In which country is Cabo da Roca, the westernmost point of mainland Europe?"],
+    ["Care \u021Bar\u0103 e cel mai mare produc\u0103tor de plut\u0103 din lume?", "Which country is the world\u2019s largest producer of cork?"]
+  ],
+  IE: [
+    ["Sf\xE2ntul Patrick este sf\xE2ntul patron al c\u0103rei \u021B\u0103ri?", "Saint Patrick is the patron saint of which country?"],
+    ["Din ce \u021Bar\u0103 este berea neagr\u0103 Guinness?", "Which country is Guinness stout from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 St\xE2ncile Moher?", "In which country are the Cliffs of Moher?"],
+    ["Din ce \u021Bar\u0103 este forma\u021Bia U2?", "Which country is the band U2 from?"],
+    ["Trifoiul (shamrock) e simbolul c\u0103rei \u021B\u0103ri?", "The shamrock is the symbol of which country?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Bram Stoker, autorul romanului \u201EDracula\u201D?", "In which country was Bram Stoker, author of \u201CDracula\u201D, born?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut scriitorul Oscar Wilde?", "In which country was the writer Oscar Wilde born?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut James Joyce, autorul romanului \u201EUlise\u201D?", "In which country was James Joyce, author of \u201CUlysses\u201D, born?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Castelul Blarney, cu piatra care ar aduce darul vorbirii?", "In which country is Blarney Castle, with the stone said to give the gift of the gab?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 traseul turistic Ring of Kerry?", "In which country is the Ring of Kerry scenic route?"],
+    ["Din ce \u021Bar\u0103 este lupt\u0103torul de MMA Conor McGregor?", "Which country is the MMA fighter Conor McGregor from?"],
+    ["Din ce \u021Bar\u0103 este spectacolul de dans Riverdance?", "Which country is the dance show Riverdance from?"]
+  ],
+  SE: [
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Alfred Nobel, cel care a creat Premiile Nobel?", "In which country was Alfred Nobel, founder of the Nobel Prizes, born?"],
+    ["Din ce \u021Bar\u0103 este forma\u021Bia ABBA?", "Which country is the band ABBA from?"],
+    ["Din ce \u021Bar\u0103 este firma de mobil\u0103 IKEA?", "Which country is the furniture company IKEA from?"],
+    ["Din ce \u021Bar\u0103 este marca de ma\u0219ini Volvo?", "Which country is the Volvo car brand from?"],
+    ["Din ce \u021Bar\u0103 era Astrid Lindgren, autoarea c\u0103r\u021Bilor cu Pippi \u0218ose\u021Bica?", "Which country was Astrid Lindgren, author of the Pippi Longstocking books, from?"],
+    ["Din ce \u021Bar\u0103 este fotbalistul Zlatan Ibrahimovi\u0107?", "Which country is the footballer Zlatan Ibrahimovi\u0107 from?"],
+    ["Din ce \u021Bar\u0103 este activista pentru clim\u0103 Greta Thunberg?", "Which country is the climate activist Greta Thunberg from?"],
+    ["Din ce \u021Bar\u0103 este aplica\u021Bia de muzic\u0103 Spotify?", "Which country is the Spotify music app from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 muzeul corabiei Vasa, scufundat\u0103 \xEEn 1628?", "In which country is the museum of the Vasa warship, which sank in 1628?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Hotelul de Ghea\u021B\u0103 de la Jukkasj\xE4rvi?", "In which country is the Icehotel in Jukkasj\xE4rvi?"],
+    ["Din ce \u021Bar\u0103 este tenismanul Bj\xF6rn Borg?", "Which country is the tennis player Bj\xF6rn Borg from?"],
+    ["Din ce \u021Bar\u0103 era astronomul Anders Celsius, dup\u0103 care e numit\u0103 scara de temperatur\u0103?", "Which country was the astronomer Anders Celsius, after whom the temperature scale is named, from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul vechi Gamla Stan?", "In which country is the old town of Gamla Stan?"],
+    ["Din ce \u021Bar\u0103 este firma de haine H&M?", "Which country is the clothing company H&M from?"],
+    ["Din ce \u021Bar\u0103 era DJ-ul Avicii?", "Which country was the DJ Avicii from?"],
+    ["\xCEn ce \u021Bar\u0103 a fost creat jocul Minecraft?", "In which country was the game Minecraft created?"],
+    ["Din ce \u021Bar\u0103 era actri\u021Ba Ingrid Bergman, din filmul \u201ECasablanca\u201D?", "Which country was the actress Ingrid Bergman, from the film \u201CCasablanca\u201D, from?"]
+  ],
+  NO: [
+    ["Din ce \u021Bar\u0103 era Edvard Munch, pictorul tabloului \u201E\u021Aip\u0103tul\u201D?", "Which country was Edvard Munch, painter of \u201CThe Scream\u201D, from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 fiordul Geiranger?", "In which country is the Geirangerfjord?"],
+    ["Din ce \u021Bar\u0103 era Roald Amundsen, primul om care a ajuns la Polul Sud?", "Which country was Roald Amundsen, the first person to reach the South Pole, from?"],
+    ["Din ce \u021Bar\u0103 este fotbalistul Erling Haaland?", "Which country is the footballer Erling Haaland from?"],
+    ["Din ce \u021Bar\u0103 fac parte Insulele Lofoten?", "Which country do the Lofoten Islands belong to?"],
+    ["\xCEn ce \u021Bar\u0103 se decerneaz\u0103 Premiul Nobel pentru Pace?", "In which country is the Nobel Peace Prize awarded?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 st\xE2nca Preikestolen, deasupra unui fiord?", "In which country is Preikestolen, the rock above a fjord?"],
+    ["Din ce \u021Bar\u0103 este \u0219ahistul Magnus Carlsen?", "Which country is the chess player Magnus Carlsen from?"],
+    ["Din ce \u021Bar\u0103 face parte arhipelagul Svalbard, cu ur\u0219ii polari?", "Which country does the Svalbard archipelago, with its polar bears, belong to?"],
+    ["Din ce \u021Bar\u0103 era compozitorul Edvard Grieg?", "Which country was the composer Edvard Grieg from?"],
+    ["Din ce \u021Bar\u0103 era dramaturgul Henrik Ibsen?", "Which country was the playwright Henrik Ibsen from?"],
+    ["Din ce \u021Bar\u0103 era Thor Heyerdahl, care a traversat Pacificul cu pluta Kon-Tiki?", "Which country was Thor Heyerdahl, who crossed the Pacific on the Kon-Tiki raft, from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 bisericile vechi din lemn numite \u201Estavkirke\u201D?", "In which country are the old wooden stave churches?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 cheiul colorat Bryggen, din ora\u0219ul Bergen?", "In which country is Bryggen, the colourful wharf in Bergen?"],
+    ["Care \u021Bar\u0103 a c\xE2\u0219tigat cele mai multe medalii din istoria Jocurilor Olimpice de iarn\u0103?", "Which country has won the most medals in Winter Olympics history?"]
+  ],
+  DK: [
+    ["\xCEn ce \u021Bar\u0103 au fost inventate juc\u0103riile LEGO?", "In which country were LEGO toys invented?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Hans Christian Andersen, autorul \u201EMicii sirene\u201D?", "In which country was Hans Christian Andersen, author of \u201CThe Little Mermaid\u201D, born?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 statuia Micii Sirene, la Copenhaga?", "In which country is the Little Mermaid statue, in Copenhagen?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 parcul de distrac\u021Bii Tivoli?", "In which country is the Tivoli Gardens amusement park?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Castelul Kronborg, unde se petrece piesa \u201EHamlet\u201D?", "In which country is Kronborg Castle, where the play \u201CHamlet\u201D is set?"],
+    ["Din ce \u021Bar\u0103 face parte Groenlanda, cea mai mare insul\u0103 din lume?", "Which country does Greenland, the largest island in the world, belong to?"],
+    ["Hamlet, personajul lui Shakespeare, este prin\u021Bul c\u0103rei \u021B\u0103ri?", "Hamlet, Shakespeare\u2019s character, is prince of which country?"],
+    ["Din ce \u021Bar\u0103 era fizicianul Niels Bohr?", "Which country was the physicist Niels Bohr from?"],
+    ["Din ce \u021Bar\u0103 este berea Carlsberg?", "Which country is Carlsberg beer from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 primul parc Legoland, la Billund?", "In which country is the first Legoland park, in Billund?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 portul colorat Nyhavn?", "In which country is the colourful harbour of Nyhavn?"],
+    ["Din ce \u021Bar\u0103 este firma de bijuterii Pandora?", "Which country is the Pandora jewellery company from?"],
+    ["Din ce \u021Bar\u0103 este portarul Peter Schmeichel?", "Which country is the goalkeeper Peter Schmeichel from?"],
+    ["Din ce \u021Bar\u0103 vine cuv\xE2ntul \u201Ehygge\u201D, pentru starea de confort \u0219i lini\u0219te?", "Which country does the word \u201Chygge\u201D, for cosiness and contentment, come from?"]
+  ],
+  FI: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Rovaniemi, \u201Eora\u0219ul lui Mo\u0219 Cr\u0103ciun\u201D?", "In which country is Rovaniemi, \u201Cthe home town of Santa Claus\u201D?"],
+    ["Din ce \u021Bar\u0103 este firma de telefoane Nokia?", "Which country is the Nokia phone company from?"],
+    ["Care \u021Bar\u0103 e numit\u0103 \u201E\u021Bara celor o mie de lacuri\u201D?", "Which country is called \u201Cthe land of a thousand lakes\u201D?"],
+    ["Din ce \u021Bar\u0103 este jocul \u201EAngry Birds\u201D?", "Which country is the game \u201CAngry Birds\u201D from?"],
+    ["Din ce \u021Bar\u0103 sunt personajele Mumini?", "Which country are the Moomins from?"],
+    ["\xCEn ce \u021Bar\u0103 sunt peste trei milioane de saune, la doar cinci milioane \u0219i jum\u0103tate de locuitori?", "Which country has over three million saunas for just five and a half million people?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Linus Torvalds, creatorul sistemului Linux?", "In which country was Linus Torvalds, creator of Linux, born?"],
+    ["Din ce \u021Bar\u0103 este pilotul de Formula 1 Kimi R\xE4ikk\xF6nen?", "Which country is the Formula 1 driver Kimi R\xE4ikk\xF6nen from?"],
+    ["Din ce \u021Bar\u0103 era compozitorul Jean Sibelius?", "Which country was the composer Jean Sibelius from?"],
+    ["Din ce \u021Bar\u0103 era alerg\u0103torul Paavo Nurmi, c\xE2\u0219tig\u0103tor a nou\u0103 medalii olimpice de aur?", "Which country was the runner Paavo Nurmi, winner of nine Olympic gold medals, from?"],
+    ["Ce \u021Bar\u0103 a c\xE2\u0219tigat Eurovisionul din 2006 cu forma\u021Bia rock Lordi, cu m\u0103\u0219ti de mon\u0219tri?", "Which country won Eurovision 2006 with the monster-masked rock band Lordi?"],
+    ["Din ce \u021Bar\u0103 este firma Supercell, care a creat jocul \u201EClash of Clans\u201D?", "Which country is Supercell, maker of \u201CClash of Clans\u201D, from?"]
+  ],
+  IS: [
+    ["Care \u021Bar\u0103 insular\u0103 e numit\u0103 \u201E\u021Bara ghe\u021Bii \u0219i a focului\u201D?", "Which island country is called \u201Cthe land of fire and ice\u201D?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Laguna Albastr\u0103, cu apa ei cald\u0103 de un albastru l\u0103ptos?", "In which country is the Blue Lagoon, with its warm milky-blue water?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Geysir, gheizerul dup\u0103 care sunt numite toate gheizerele?", "In which country is Geysir, the geyser after which all geysers are named?"],
+    ["Din ce \u021Bar\u0103 este c\xE2nt\u0103rea\u021Ba Bj\xF6rk?", "Which country is the singer Bj\xF6rk from?"],
+    ["Erup\u021Bia vulcanului Eyjafjallaj\xF6kull, care a oprit avioanele din Europa \xEEn 2010, a avut loc \xEEn ce \u021Bar\u0103?", "The eruption of Eyjafjallaj\xF6kull, which grounded planes across Europe in 2010, happened in which country?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 \xDEingvellir, locul unde s-a \xEEntrunit unul dintre cele mai vechi parlamente din lume?", "In which country is \xDEingvellir, where one of the world\u2019s oldest parliaments met?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 biserica Hallgr\xEDmskirkja, care seam\u0103n\u0103 cu ni\u0219te coloane de bazalt?", "In which country is Hallgr\xEDmskirkja church, which looks like basalt columns?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 cascada Gullfoss?", "In which country is the Gullfoss waterfall?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 cascada Sk\xF3gafoss?", "In which country is the Sk\xF3gafoss waterfall?"],
+    ["Echipa c\u0103rei \u021B\u0103ri a f\u0103cut faimos \u201Estrig\u0103tul viking\u201D la Campionatul European din 2016?", "Which country\u2019s team made the \u201CViking clap\u201D famous at Euro 2016?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Leif Erikson, vikingul care a ajuns \xEEn America \xEEnaintea lui Columb?", "In which country was Leif Erikson, the Viking who reached America before Columbus, born?"]
+  ],
+  PL: [
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut compozitorul Fr\xE9d\xE9ric Chopin?", "In which country was the composer Fr\xE9d\xE9ric Chopin born?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Marie Curie?", "In which country was Marie Curie born?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut astronomul Nicolaus Copernic?", "In which country was the astronomer Nicolaus Copernicus born?"],
+    ["Din ce \u021Bar\u0103 era Papa Ioan Paul al II-lea?", "Which country was Pope John Paul II from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 fostul lag\u0103r nazist Auschwitz?", "In which country is the former Nazi camp of Auschwitz?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 salina Wieliczka?", "In which country is the Wieliczka salt mine?"],
+    ["Din ce \u021Bar\u0103 este fotbalistul Robert Lewandowski?", "Which country is the footballer Robert Lewandowski from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Castelul Malbork, cel mai mare castel de c\u0103r\u0103mid\u0103 din lume?", "In which country is Malbork Castle, the largest brick castle in the world?"],
+    ["Din ce \u021Bar\u0103 provin col\u021Buna\u0219ii pierogi?", "Which country do pierogi dumplings come from?"],
+    ["Lech Wa\u0142\u0119sa, liderul sindicatului Solidaritatea, a fost pre\u0219edintele c\u0103rei \u021B\u0103ri?", "Lech Wa\u0142\u0119sa, leader of the Solidarity union, was president of which country?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Castelul Wawel, din Cracovia?", "In which country is Wawel Castle, in Krak\xF3w?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul vechi din Var\u0219ovia, reconstruit dup\u0103 r\u0103zboi?", "In which country is the Old Town of Warsaw, rebuilt after the war?"],
+    ["Din ce \u021Bar\u0103 este tenismena Iga \u015Awi\u0105tek?", "Which country is the tennis player Iga \u015Awi\u0105tek from?"],
+    ["Din ce \u021Bar\u0103 este Andrzej Sapkowski, autorul c\u0103r\u021Bilor \u201EThe Witcher\u201D?", "Which country is Andrzej Sapkowski, author of \u201CThe Witcher\u201D books, from?"],
+    ["Din ce \u021Bar\u0103 era poeta Wis\u0142awa Szymborska, laureat\u0103 a Premiului Nobel?", "Which country was the poet Wis\u0142awa Szymborska, Nobel Prize laureate, from?"]
+  ],
+  CZ: [
+    ["Din ce \u021Bar\u0103 vine berea Pilsner, dup\u0103 ora\u0219ul Plze\u0148?", "Which country does Pilsner beer, named after the city of Plze\u0148, come from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Podul Carol din Praga?", "In which country is Charles Bridge in Prague?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Orologiul astronomic din Praga?", "In which country is the Prague astronomical clock?"],
+    ["Din ce \u021Bar\u0103 este marca de ma\u0219ini \u0160koda?", "Which country is the \u0160koda car brand from?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut scriitorul Franz Kafka?", "In which country was the writer Franz Kafka born?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 sta\u021Biunea balnear\u0103 Karlovy Vary?", "In which country is the spa town of Karlovy Vary?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 or\u0103\u0219elul medieval \u010Cesk\xFD Krumlov?", "In which country is the medieval town of \u010Cesk\xFD Krumlov?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Castelul Karl\u0161tejn?", "In which country is Karl\u0161tejn Castle?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Osuarul de la Kutn\xE1 Hora, decorat cu oase?", "In which country is the Kutn\xE1 Hora Ossuary, decorated with bones?"],
+    ["Din ce \u021Bar\u0103 era compozitorul Anton\xEDn Dvo\u0159\xE1k?", "Which country was the composer Anton\xEDn Dvo\u0159\xE1k from?"],
+    ["Din ce \u021Bar\u0103 este hocheistul Jarom\xEDr J\xE1gr?", "Which country is the hockey player Jarom\xEDr J\xE1gr from?"],
+    ["Din ce \u021Bar\u0103 este portarul Petr \u010Cech?", "Which country is the goalkeeper Petr \u010Cech from?"],
+    ["Din ce \u021Bar\u0103 este C\xE2rti\u021Ba (Krtek), personajul de desene animate?", "Which country is the Little Mole (Krtek) cartoon character from?"]
+  ],
+  SK: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Castelul Spi\u0161, unul dintre cele mai mari castele din Europa Central\u0103?", "In which country is Spi\u0161 Castle, one of the largest castles in Central Europe?"],
+    ["Din ce \u021Bar\u0103 este ciclistul Peter Sagan?", "Which country is the cyclist Peter Sagan from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Castelul Bojnice, care seam\u0103n\u0103 cu un castel din pove\u0219ti?", "In which country is Bojnice Castle, which looks like a fairy-tale castle?"]
+  ],
+  HU: [
+    ["\xCEn ce \u021Bar\u0103 a fost inventat cubul Rubik?", "In which country was the Rubik\u2019s Cube invented?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 cl\u0103direa Parlamentului de pe malul Dun\u0103rii, la Budapesta?", "In which country is the Parliament building on the Danube in Budapest?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Lacul Balaton?", "In which country is Lake Balaton?"],
+    ["Din ce \u021Bar\u0103 provine m\xE2ncarea gula\u0219?", "Which country does goulash come from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 B\u0103ile Sz\xE9chenyi?", "In which country are the Sz\xE9chenyi Baths?"],
+    ["Din ce \u021Bar\u0103 era fotbalistul Ferenc Pusk\xE1s?", "Which country was the footballer Ferenc Pusk\xE1s from?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut iluzionistul Harry Houdini?", "In which country was the escape artist Harry Houdini born?"],
+    ["Din ce \u021Bar\u0103 era L\xE1szl\xF3 B\xEDr\xF3, inventatorul pixului?", "Which country was L\xE1szl\xF3 B\xEDr\xF3, inventor of the ballpoint pen, from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Bastionul Pescarilor?", "In which country is the Fisherman\u2019s Bastion?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Podul cu Lan\u021Buri, peste Dun\u0103re?", "In which country is the Chain Bridge over the Danube?"],
+    ["Din ce \u021Bar\u0103 provine vinul de Tokaj?", "Which country does Tokaji wine come from?"],
+    ["Din ce \u021Bar\u0103 este \xEEnot\u0103toarea Katinka Hossz\xFA, \u201EDoamna de Fier\u201D?", "Which country is the swimmer Katinka Hossz\xFA, \u201Cthe Iron Lady\u201D, from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Castelul Vajdahunyad, din parcul ora\u0219ului Budapesta?", "In which country is Vajdahunyad Castle, in Budapest\u2019s City Park?"]
+  ],
+  RO: [
+    ["\xCEn ce \u021Bar\u0103 a domnit Mihai Viteazul?", "In which country did Michael the Brave rule?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Castelul Bran, cunoscut drept \u201ECastelul lui Dracula\u201D?", "In which country is Bran Castle, known as \u201CDracula\u2019s Castle\u201D?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 cea mai mare parte a Deltei Dun\u0103rii?", "In which country is most of the Danube Delta?"],
+    ["Din ce \u021Bar\u0103 este gimnasta Nadia Com\u0103neci, prima care a primit nota 10 la Olimpiad\u0103?", "Which country is the gymnast Nadia Com\u0103neci, the first to score a perfect 10 at the Olympics, from?"],
+    ["Din ce \u021Bar\u0103 este fotbalistul Gheorghe Hagi?", "Which country is the footballer Gheorghe Hagi from?"],
+    ["Din ce \u021Bar\u0103 este tenismena Simona Halep?", "Which country is the tennis player Simona Halep from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Palatul Parlamentului, una dintre cele mai mari cl\u0103diri din lume?", "In which country is the Palace of the Parliament, one of the largest buildings in the world?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Castelul Pele\u0219?", "In which country is Pele\u0219 Castle?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 drumul de munte Transf\u0103g\u0103r\u0103\u0219an?", "In which country is the Transf\u0103g\u0103r\u0103\u0219an mountain road?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut poetul Mihai Eminescu?", "In which country was the poet Mihai Eminescu born?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut sculptorul Constantin Br\xE2ncu\u0219i?", "In which country was the sculptor Constantin Br\xE2ncu\u0219i born?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut compozitorul George Enescu?", "In which country was the composer George Enescu born?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Cimitirul Vesel de la S\u0103p\xE2n\u021Ba?", "In which country is the Merry Cemetery of S\u0103p\xE2n\u021Ba?"],
+    ["Vlad \u021Aepe\u0219, care a inspirat personajul Dracula, a domnit \xEEn ce \u021Bar\u0103 de azi?", "Vlad the Impaler, who inspired the character Dracula, ruled in which present-day country?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 m\u0103n\u0103stirea Vorone\u021B, cu faimosul \u201Ealbastru de Vorone\u021B\u201D?", "In which country is Vorone\u021B Monastery, with its famous \u201CVorone\u021B blue\u201D?"],
+    ["Din ce \u021Bar\u0103 este marca de ma\u0219ini Dacia?", "Which country is the Dacia car brand from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 cetatea medieval\u0103 Sighi\u0219oara?", "In which country is the medieval citadel of Sighi\u0219oara?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Cetatea R\xE2\u0219nov?", "In which country is R\xE2\u0219nov Fortress?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Salina Turda, cu roata mare \xEEn subteran?", "In which country is the Turda Salt Mine, with its underground Ferris wheel?"],
+    ["Din ce \u021Bar\u0103 este tenismanul Ilie N\u0103stase?", "Which country is the tennis player Ilie N\u0103stase from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Barajul Vidraru?", "In which country is the Vidraru Dam?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 bisericile de lemn din Maramure\u0219?", "In which country are the wooden churches of Maramure\u0219?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut dramaturgul Eug\xE8ne Ionesco, autorul piesei \u201ERinocerii\u201D?", "In which country was the playwright Eug\xE8ne Ionesco, author of \u201CRhinoceros\u201D, born?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 cascada Big\u0103r?", "In which country is the Big\u0103r waterfall?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 chipul lui Decebal sculptat \xEEn st\xE2nc\u0103, la Cazanele Dun\u0103rii?", "In which country is the face of Decebalus carved in rock, at the Danube Gorges?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Arcul de Triumf din Bucure\u0219ti?", "In which country is the Arch of Triumph in Bucharest?"],
+    ["Pe teritoriul c\u0103rei \u021B\u0103ri de azi se afla Dacia, regatul lui Decebal?", "On the territory of which present-day country was Dacia, the kingdom of Decebalus?"]
+  ],
+  BG: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 M\u0103n\u0103stirea Rila?", "In which country is the Rila Monastery?"],
+    ["Din ce \u021Bar\u0103 este fotbalistul Hristo Stoicikov?", "Which country is the footballer Hristo Stoichkov from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Valea Trandafirilor, de unde vine uleiul de trandafiri?", "In which country is the Valley of Roses, where rose oil comes from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 sta\u021Biunea Nisipurile de Aur?", "In which country is the Golden Sands resort?"],
+    ["Din ce \u021Bar\u0103 este tenismanul Grigor Dimitrov?", "Which country is the tennis player Grigor Dimitrov from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 teatrul roman din Plovdiv?", "In which country is the Roman theatre of Plovdiv?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 cetatea \u021Aarev\u0103\u021B, din Veliko T\u0103rnovo?", "In which country is the Tsarevets fortress, in Veliko Tarnovo?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Catedrala Alexandr Nevski, din Sofia?", "In which country is the Alexander Nevsky Cathedral, in Sofia?"]
+  ],
+  RU: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Kremlinul?", "In which country is the Kremlin?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut scriitorul Lev Tolstoi?", "In which country was the writer Leo Tolstoy born?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Catedrala Sf\xE2ntul Vasile, cu cupolele colorate?", "In which country is Saint Basil\u2019s Cathedral, with its colourful domes?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Pia\u021Ba Ro\u0219ie?", "In which country is Red Square?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut scriitorul Fiodor Dostoievski?", "In which country was the writer Fyodor Dostoevsky born?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Ceaikovski, compozitorul baletului \u201ELacul lebedelor\u201D?", "In which country was Tchaikovsky, composer of the ballet \u201CSwan Lake\u201D, born?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Iuri Gagarin, primul om care a zburat \xEEn spa\u021Biu?", "In which country was Yuri Gagarin, the first person to fly into space, born?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Lacul Baikal, cel mai ad\xE2nc lac din lume?", "In which country is Lake Baikal, the deepest lake in the world?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 muzeul Ermitaj, la Sankt Petersburg?", "In which country is the Hermitage Museum, in Saint Petersburg?"],
+    ["Din ce \u021Bar\u0103 provin p\u0103pu\u0219ile matrio\u0219ka, puse una \xEEn alta?", "Which country do matryoshka dolls, nested one inside another, come from?"],
+    ["Petru cel Mare a fost \u021Barul c\u0103rei \u021B\u0103ri?", "Peter the Great was tsar of which country?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Siberia?", "In which country is Siberia?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut poetul Aleksandr Pu\u0219kin?", "In which country was the poet Alexander Pushkin born?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 cea mai lung\u0103 cale ferat\u0103 din lume, Transsiberianul?", "In which country is the world\u2019s longest railway, the Trans-Siberian?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut chimistul Dmitri Mendeleev, care a creat tabelul periodic?", "In which country was the chemist Dmitri Mendeleev, creator of the periodic table, born?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Teatrul Bol\u0219oi?", "In which country is the Bolshoi Theatre?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Palatul Peterhof, cu f\xE2nt\xE2nile lui aurite?", "In which country is Peterhof Palace, with its golden fountains?"],
+    ["\xCEn ce \u021Bar\u0103 a fost inventat jocul Tetris?", "In which country was the game Tetris invented?"],
+    ["Din ce \u021Bar\u0103 este tenismena Maria \u0218arapova?", "Which country is the tennis player Maria Sharapova from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 peninsula Kamceatka, cu vulcanii ei?", "In which country is the Kamchatka peninsula, with its volcanoes?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Muntele Elbrus, cel mai \xEEnalt munte din Europa?", "In which country is Mount Elbrus, the highest mountain in Europe?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Mausoleul lui Lenin?", "In which country is Lenin\u2019s Mausoleum?"],
+    ["Din ce \u021Bar\u0103 era Valentina Tere\u0219kova, prima femeie care a zburat \xEEn spa\u021Biu?", "Which country was Valentina Tereshkova, the first woman in space, from?"],
+    ["Pentru familia imperial\u0103 a c\u0103rei \u021B\u0103ri a f\u0103cut bijutierul Faberg\xE9 faimoasele ou\u0103 de aur?", "For which country\u2019s imperial family did the jeweller Faberg\xE9 make his famous golden eggs?"]
+  ],
+  UA: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 centrala nuclear\u0103 de la Cernob\xEEl?", "In which country is the Chernobyl nuclear power plant?"],
+    ["Din ce \u021Bar\u0103 este fotbalistul Andrii \u0218evcenko?", "Which country is the footballer Andriy Shevchenko from?"],
+    ["Din ce \u021Bar\u0103 sunt boxerii Vitali \u0219i Volodimir Kliciko?", "Which country are the boxers Vitali and Wladimir Klitschko from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Sc\u0103rile Potemkin din Odesa?", "In which country are the Potemkin Stairs in Odesa?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 m\u0103n\u0103stirea Lavra Pe\u0219terilor din Kiev?", "In which country is the Kyiv Monastery of the Caves?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Catedrala Sf\xE2nta Sofia, din Kiev?", "In which country is St Sophia\u2019s Cathedral, in Kyiv?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul Lviv, cu centrul lui vechi?", "In which country is the city of Lviv, with its old town?"],
+    ["Din ce \u021Bar\u0103 este Serghei Bubka, campionul la s\u0103ritura cu pr\u0103jina?", "Which country is Sergey Bubka, the pole vault champion, from?"]
+  ],
+  HR: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul medieval Dubrovnik?", "In which country is the medieval city of Dubrovnik?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Parcul Na\u021Bional Lacurile Plitvice?", "In which country is Plitvice Lakes National Park?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Palatul lui Diocle\u021Bian, \xEEn ora\u0219ul Split?", "In which country is Diocletian\u2019s Palace, in the city of Split?"],
+    ["Din ce \u021Bar\u0103 este fotbalistul Luka Modri\u0107?", "Which country is the footballer Luka Modri\u0107 from?"],
+    ["\xCEn ce \u021Bar\u0103 a fost inventat\u0103 cravata?", "In which country was the necktie invented?"],
+    ["C\xE2inii dalma\u021Bieni \xEE\u0219i trag numele de la o regiune din ce \u021Bar\u0103?", "Dalmatian dogs are named after a region of which country?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul Rovinj, de pe malul M\u0103rii Adriatice?", "In which country is the town of Rovinj, on the Adriatic coast?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 amfiteatrul roman din Pula?", "In which country is the Roman amphitheatre of Pula?"],
+    ["Din ce \u021Bar\u0103 este tenismanul Goran Ivani\u0161evi\u0107?", "Which country is the tennis player Goran Ivani\u0161evi\u0107 from?"],
+    ["Din ce \u021Bar\u0103 face parte insula Hvar?", "Which country does the island of Hvar belong to?"],
+    ["Ce \u021Bar\u0103 a ajuns \xEEn finala Campionatului Mondial de fotbal din 2018, cu Luka Modri\u0107?", "Which country reached the 2018 FIFA World Cup final, with Luka Modri\u0107?"]
+  ],
+  RS: [
+    ["Din ce \u021Bar\u0103 este tenismanul Novak Djokovic?", "Which country is the tennis player Novak Djokovic from?"],
+    ["Din ce \u021Bar\u0103 este baschetbalistul Nikola Joki\u0107?", "Which country is the basketball player Nikola Joki\u0107 from?"],
+    ["\xCEn ce \u021Bar\u0103 are loc festivalul de muzic\u0103 EXIT, \xEEn cetatea de la Novi Sad?", "In which country is the EXIT music festival held, in the fortress of Novi Sad?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 cetatea Kalemegdan, la Belgrad?", "In which country is the Kalemegdan fortress, in Belgrade?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Biserica Sf\xE2ntul Sava, din Belgrad, una dintre cele mai mari biserici ortodoxe?", "In which country is the Church of Saint Sava, in Belgrade, one of the largest Orthodox churches?"]
+  ],
+  SI: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Lacul Bled, cu bisericu\u021Ba de pe insul\u0103?", "In which country is Lake Bled, with the little church on its island?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Pe\u0219tera Postojna?", "In which country is the Postojna Cave?"],
+    ["Din ce \u021Bar\u0103 este baschetbalistul Luka Don\u010Di\u0107?", "Which country is the basketball player Luka Don\u010Di\u0107 from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 herghelia Lipica, de unde provin caii lipi\u021Bani?", "In which country is the Lipica stud farm, home of the Lipizzaner horses?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Castelul Predjama, construit \xEEn gura unei pe\u0219teri?", "In which country is Predjama Castle, built into the mouth of a cave?"],
+    ["Din ce \u021Bar\u0103 este ciclistul Tadej Poga\u010Dar?", "Which country is the cyclist Tadej Poga\u010Dar from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Podul Dragonilor, din Ljubljana?", "In which country is the Dragon Bridge, in Ljubljana?"]
+  ],
+  BA: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Podul Vechi din Mostar?", "In which country is the Old Bridge of Mostar?"],
+    ["\xCEn ce \u021Bar\u0103 a fost asasinat arhiducele Franz Ferdinand \xEEn 1914, la Sarajevo?", "In which country was Archduke Franz Ferdinand assassinated in 1914, in Sarajevo?"],
+    ["Din ce \u021Bar\u0103 este fotbalistul Edin D\u017Eeko?", "Which country is the footballer Edin D\u017Eeko from?"]
+  ],
+  AL: [
+    ["Skanderbeg este eroul na\u021Bional al c\u0103rei \u021B\u0103ri?", "Skanderbeg is the national hero of which country?"],
+    ["Din ce \u021Bar\u0103 era scriitorul Ismail Kadare?", "Which country was the writer Ismail Kadare from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul antic Butrint?", "In which country is the ancient city of Butrint?"],
+    ["Ce \u021Bar\u0103 are sute de mii de bunc\u0103re de beton, construite \xEEn timpul comunismului?", "Which country has hundreds of thousands of concrete bunkers, built under communism?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Berat, \u201Eora\u0219ul celor o mie de ferestre\u201D?", "In which country is Berat, \u201Cthe city of a thousand windows\u201D?"]
+  ],
+  ME: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Golful Kotor?", "In which country is the Bay of Kotor?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 insula-hotel Sveti Stefan?", "In which country is the island hotel of Sveti Stefan?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 M\u0103n\u0103stirea Ostrog, construit\u0103 \xEEn peretele unei st\xE2nci?", "In which country is Ostrog Monastery, built into a cliff face?"]
+  ],
+  MK: [
+    ["Maica Tereza s-a n\u0103scut la Skopje, azi capitala c\u0103rei \u021B\u0103ri?", "Mother Teresa was born in Skopje, today the capital of which country?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Canionul Matka?", "In which country is Matka Canyon?"]
+  ],
+  CY: [
+    ["Pe insula c\u0103rei \u021B\u0103ri s-a n\u0103scut zei\u021Ba Afrodita, dup\u0103 legend\u0103?", "On which country\u2019s island was the goddess Aphrodite born, according to legend?"],
+    ["Care \u021Bar\u0103 insular\u0103 e \xEEmp\u0103r\u021Bit\u0103 \xEEn dou\u0103 din 1974?", "Which island country has been divided in two since 1974?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul Pafos, cu mozaicurile lui romane?", "In which country is Paphos, with its Roman mosaics?"]
+  ],
+  MD: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Mile\u0219tii Mici, cea mai mare colec\u021Bie de vinuri din lume?", "In which country is Mile\u0219tii Mici, the largest wine collection in the world?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 complexul Orheiul Vechi, cu m\u0103n\u0103stirea s\u0103pat\u0103 \xEEn st\xE2nc\u0103?", "In which country is Old Orhei, with its monastery carved into the rock?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 cramele subterane de la Cricova?", "In which country are the underground wine cellars of Cricova?"]
+  ],
+  BY: [
+    ["Din ce \u021Bar\u0103 este tenismena Victoria Azarenka?", "Which country is the tennis player Victoria Azarenka from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Castelul Mir?", "In which country is Mir Castle?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Cetatea Brest?", "In which country is the Brest Fortress?"]
+  ],
+  LT: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Dealul Crucilor, cu peste 100.000 de cruci?", "In which country is the Hill of Crosses, with over 100,000 crosses?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Castelul Trakai, pe o insul\u0103 dintr-un lac?", "In which country is Trakai Castle, on an island in a lake?"]
+  ],
+  LV: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 centrul vechi al ora\u0219ului Riga?", "In which country is the old town of Riga?"]
+  ],
+  EE: [
+    ["Programul Skype a fost creat de programatori din ce \u021Bar\u0103?", "Skype was created by programmers from which country?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul vechi Tallinn, cu zidurile lui medievale?", "In which country is the old town of Tallinn, with its medieval walls?"]
+  ],
+  CN: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Marele Zid?", "In which country is the Great Wall?"],
+    ["\xCEn ce \u021Bar\u0103 tr\u0103iesc \xEEn s\u0103lb\u0103ticie ur\u0219ii panda uria\u0219i?", "In which country do giant pandas live in the wild?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Ora\u0219ul Interzis, palatul \xEEmp\u0103ra\u021Bilor?", "In which country is the Forbidden City, the emperors\u2019 palace?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Armata de Teracot\u0103, cu mii de solda\u021Bi din lut?", "In which country is the Terracotta Army, with its thousands of clay soldiers?"],
+    ["\xCEn ce \u021Bar\u0103 a tr\u0103it filozoful Confucius?", "In which country did the philosopher Confucius live?"],
+    ["\xCEn ce \u021Bar\u0103 au fost inventate h\xE2rtia, busola \u0219i praful de pu\u0219c\u0103?", "In which country were paper, the compass and gunpowder invented?"],
+    ["Mao Zedong a condus ce \u021Bar\u0103?", "Which country did Mao Zedong lead?"],
+    ["Ce \u021Bar\u0103 a g\u0103zduit Jocurile Olimpice de var\u0103 din 2008, la Beijing?", "Which country hosted the 2008 Summer Olympics, in Beijing?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 barajul celor Trei Defileuri, cea mai mare hidrocentral\u0103 din lume?", "In which country is the Three Gorges Dam, the largest hydroelectric plant in the world?"],
+    ["\xCEn ce \u021Bar\u0103 curge fluviul Yangtze, cel mai lung din Asia?", "In which country does the Yangtze, the longest river in Asia, flow?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Templul Shaolin, faimos pentru kung fu?", "In which country is the Shaolin Temple, famous for kung fu?"],
+    ["Din ce \u021Bar\u0103 face parte ora\u0219ul Hong Kong?", "Which country does Hong Kong belong to?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Turnul Perla Orientului, la Shanghai?", "In which country is the Oriental Pearl Tower, in Shanghai?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Templul Cerului, la Beijing?", "In which country is the Temple of Heaven, in Beijing?"],
+    ["Din ce \u021Bar\u0103 este aplica\u021Bia TikTok?", "Which country is the TikTok app from?"],
+    ["Din ce \u021Bar\u0103 este baschetbalistul Yao Ming?", "Which country is the basketball player Yao Ming from?"],
+    ["\xCEn ce \u021Bar\u0103 a fost inventat por\u021Belanul?", "In which country was porcelain invented?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 mun\u021Bii Zhangjiajie, care au inspirat mun\u021Bii plutitori din filmul \u201EAvatar\u201D?", "In which country are the Zhangjiajie mountains, which inspired the floating mountains in \u201CAvatar\u201D?"],
+    ["\xCEn ce \u021Bar\u0103 curge r\xE2ul Li, printre dealuri ca ni\u0219te c\u0103p\u0103\u021B\xE2ni de zah\u0103r, la Guilin?", "In which country does the Li River flow past sugarloaf hills, at Guilin?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Palatul de Var\u0103 al \xEEmp\u0103ra\u021Bilor, la Beijing?", "In which country is the emperors\u2019 Summer Palace, in Beijing?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 faleza Bund, din Shanghai?", "In which country is the Bund waterfront, in Shanghai?"],
+    ["Din ce \u021Bar\u0103 sunt firmele de telefoane Huawei \u0219i Xiaomi?", "Which country are the phone makers Huawei and Xiaomi from?"],
+    ["Din ce \u021Bar\u0103 provine rasa de c\xE2ini pechinez?", "Which country does the Pekingese dog breed come from?"],
+    ["Din ce \u021Bar\u0103 provine ra\u021Ba laqueat\u0103 \u201EPeking\u201D?", "Which country does Peking duck come from?"],
+    ["Vazele din por\u021Belan Ming sunt din ce \u021Bar\u0103?", "Which country are Ming porcelain vases from?"],
+    ["Din ce \u021Bar\u0103 este tenismena Li Na, prima din Asia care a c\xE2\u0219tigat un turneu de Mare \u0218lem?", "Which country is the tennis player Li Na, the first Asian to win a Grand Slam singles title, from?"]
+  ],
+  JP: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Muntele Fuji?", "In which country is Mount Fuji?"],
+    ["Din ce \u021Bar\u0103 vine sushi?", "Which country does sushi come from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 turnul Tokyo Skytree?", "In which country is the Tokyo Skytree tower?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Kinkaku-ji, Pavilionul de Aur din Kyoto?", "In which country is Kinkaku-ji, the Golden Pavilion in Kyoto?"],
+    ["Asupra c\u0103rei \u021B\u0103ri a fost aruncat\u0103 bomba atomic\u0103 de la Hiroshima, \xEEn 1945?", "On which country was the Hiroshima atomic bomb dropped, in 1945?"],
+    ["\xCEn ce \u021Bar\u0103 circul\u0103 trenurile de mare vitez\u0103 Shinkansen?", "In which country do the Shinkansen bullet trains run?"],
+    ["Din ce \u021Bar\u0103 provine luptele sumo?", "Which country does sumo wrestling come from?"],
+    ["\xCEn ce \u021Bar\u0103 tr\u0103iau r\u0103zboinicii samurai?", "In which country did the samurai warriors live?"],
+    ["Din ce \u021Bar\u0103 sunt jocurile Pok\xE9mon?", "Which country are the Pok\xE9mon games from?"],
+    ["Din ce \u021Bar\u0103 este firma Nintendo, care a creat jocul Super Mario?", "Which country is Nintendo, creator of Super Mario, from?"],
+    ["Din ce \u021Bar\u0103 sunt firmele Toyota, Honda \u0219i Sony?", "Which country are Toyota, Honda and Sony from?"],
+    ["Din ce \u021Bar\u0103 provine origami, arta \xEEmp\u0103turirii h\xE2rtiei?", "Which country does origami, the art of paper folding, come from?"],
+    ["Din ce \u021Bar\u0103 este personajul Hello Kitty?", "Which country is Hello Kitty from?"],
+    ["Din ce \u021Bar\u0103 provine karate?", "Which country does karate come from?"],
+    ["Din ce \u021Bar\u0103 provin poeziile scurte haiku?", "Which country do short haiku poems come from?"],
+    ["Din ce \u021Bar\u0103 este studioul de anima\u021Bie Ghibli, al lui Hayao Miyazaki?", "Which country is Studio Ghibli, of Hayao Miyazaki, from?"],
+    ["\xCEn ce \u021Bar\u0103 e o mare s\u0103rb\u0103toare \xEEnflorirea cire\u0219ilor, numit\u0103 \u201Esakura\u201D?", "In which country is cherry blossom season, called \u201Csakura\u201D, a great celebration?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 poarta torii care pare c\u0103 plute\u0219te pe ap\u0103, la Itsukushima?", "In which country is the torii gate that seems to float on water, at Itsukushima?"],
+    ["Care \u021Bar\u0103 e numit\u0103 \u201E\u021Aara Soarelui R\u0103sare\u201D?", "Which country is called \u201Cthe Land of the Rising Sun\u201D?"],
+    ["Din ce \u021Bar\u0103 provine \xEEmbr\u0103c\u0103mintea tradi\u021Bional\u0103 numit\u0103 kimono?", "Which country does the traditional garment called the kimono come from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Castelul Himeji, \u201ECastelul B\xE2tlanului Alb\u201D?", "In which country is Himeji Castle, \u201Cthe White Heron Castle\u201D?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 templul Senso-ji, din cartierul Asakusa?", "In which country is the Senso-ji temple, in the Asakusa district?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 p\u0103durea de bambus Arashiyama?", "In which country is the Arashiyama bamboo forest?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 intersec\u021Bia Shibuya, cea mai aglomerat\u0103 trecere de pietoni din lume?", "In which country is the Shibuya crossing, the busiest pedestrian crossing in the world?"],
+    ["Din ce \u021Bar\u0103 este monstrul Godzilla, din filme?", "Which country is the film monster Godzilla from?"],
+    ["Din ce \u021Bar\u0103 este juc\u0103ria Tamagotchi, animalul de companie electronic?", "Which country is the Tamagotchi, the electronic pet, from?"],
+    ["Din ce \u021Bar\u0103 era regizorul Akira Kurosawa, autorul filmului \u201ECei \u0219apte samurai\u201D?", "Which country was the director Akira Kurosawa, maker of \u201CSeven Samurai\u201D, from?"],
+    ["Din ce \u021Bar\u0103 sunt seriile de benzi desenate manga \u201ENaruto\u201D \u0219i \u201EOne Piece\u201D?", "Which country are the manga series \u201CNaruto\u201D and \u201COne Piece\u201D from?"],
+    ["Din ce \u021Bar\u0103 era Hachiko, c\xE2inele care \u0219i-a a\u0219teptat st\u0103p\xE2nul la gar\u0103 zece ani?", "Which country was Hachiko, the dog who waited for his owner at a station for ten years, from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul Nara, cu c\u0103prioarele care se plimb\u0103 libere printre oameni?", "In which country is Nara, where deer roam freely among people?"],
+    ["Din ce \u021Bar\u0103 provine condimentul verde iute wasabi?", "Which country does the hot green condiment wasabi come from?"]
+  ],
+  IN: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Taj Mahal?", "In which country is the Taj Mahal?"],
+    ["Mahatma Gandhi a luptat pentru independen\u021Ba c\u0103rei \u021B\u0103ri?", "Mahatma Gandhi fought for the independence of which country?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul sf\xE2nt Varanasi, pe malul Gangelui?", "In which country is the holy city of Varanasi, on the banks of the Ganges?"],
+    ["\xCEn ce \u021Bar\u0103 se fac filmele de la Bollywood?", "In which country are Bollywood films made?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Templul de Aur din Amritsar?", "In which country is the Golden Temple in Amritsar?"],
+    ["Din ce \u021Bar\u0103 provine yoga?", "Which country does yoga come from?"],
+    ["Din ce \u021Bar\u0103 este juc\u0103torul de cricket Sachin Tendulkar?", "Which country is the cricketer Sachin Tendulkar from?"],
+    ["\xCEn ce \u021Bar\u0103 a ajutat Maica Tereza s\u0103racii din Calcutta?", "In which country did Mother Teresa help the poor of Calcutta?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Templul Lotus, \xEEn form\u0103 de floare de lotus?", "In which country is the Lotus Temple, shaped like a lotus flower?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Fortul Ro\u0219u din Delhi?", "In which country is the Red Fort in Delhi?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 regiunea Goa, cu plajele ei?", "In which country is the region of Goa, with its beaches?"],
+    ["\xCEn ce \u021Bar\u0103 a fost inventat jocul de \u0219ah, \xEEn forma lui veche?", "In which country was chess invented, in its early form?"],
+    ["Matematicienii c\u0103rei \u021B\u0103ri au folosit primii cifra zero ca num\u0103r?", "The mathematicians of which country first used zero as a number?"],
+    ["Din ce \u021Bar\u0103 era Rabindranath Tagore, primul scriitor din Asia care a primit Premiul Nobel?", "Which country was Rabindranath Tagore, the first Asian writer to win the Nobel Prize, from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Hawa Mahal, \u201EPalatul V\xE2nturilor\u201D din Jaipur?", "In which country is the Hawa Mahal, the \u201CPalace of the Winds\u201D in Jaipur?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 turnul Qutub Minar, din Delhi?", "In which country is the Qutub Minar tower, in Delhi?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 templul Meenakshi, cu turnurile acoperite de statui colorate?", "In which country is the Meenakshi temple, with towers covered in colourful statues?"],
+    ["Din ce \u021Bar\u0103 este actorul Shah Rukh Khan, \u201ERegele Bollywoodului\u201D?", "Which country is the actor Shah Rukh Khan, \u201Cthe King of Bollywood\u201D, from?"],
+    ["Din ce \u021Bar\u0103 provine ceaiul Darjeeling?", "Which country does Darjeeling tea come from?"],
+    ["\xCEn ce \u021Bar\u0103 e s\u0103rb\u0103torit cel mai mult Holi, festivalul \xEEn care oamenii se stropesc cu pudre colorate?", "In which country is Holi, the festival where people throw coloured powder, most widely celebrated?"],
+    ["Din ce \u021Bar\u0103 este juc\u0103torul de cricket Virat Kohli?", "Which country is the cricketer Virat Kohli from?"],
+    ["Din ce \u021Bar\u0103 era Ravi Shankar, maestrul instrumentului sitar?", "Which country was Ravi Shankar, the master of the sitar, from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 pe\u0219terile Ajanta, cu picturi budiste vechi de 2.000 de ani?", "In which country are the Ajanta caves, with 2,000-year-old Buddhist paintings?"]
+  ],
+  TR: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Hagia Sofia?", "In which country is the Hagia Sophia?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ruinele cet\u0103\u021Bii Troia?", "In which country are the ruins of Troy?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Moscheea Albastr\u0103?", "In which country is the Blue Mosque?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Cappadocia, cu baloanele cu aer cald?", "In which country is Cappadocia, with its hot-air balloons?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Pamukkale, cu terasele albe de calcar?", "In which country is Pamukkale, with its white limestone terraces?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ruinele ora\u0219ului antic Efes?", "In which country are the ruins of the ancient city of Ephesus?"],
+    ["Ce \u021Bar\u0103 e \xEEmp\u0103r\u021Bit\u0103 de str\xE2mtoarea Bosfor \xEEntre Europa \u0219i Asia?", "Which country is split between Europe and Asia by the Bosphorus strait?"],
+    ["Atat\xFCrk este fondatorul c\u0103rei \u021B\u0103ri moderne?", "Atat\xFCrk is the founder of which modern country?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Marele Bazar din Istanbul?", "In which country is the Grand Bazaar in Istanbul?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Muntele Ararat, unde ar fi ajuns Arca lui Noe?", "In which country is Mount Ararat, where Noah\u2019s Ark is said to have landed?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Palatul Topkap\u0131, al sultanilor?", "In which country is the Topkap\u0131 Palace of the sultans?"],
+    ["Din ce \u021Bar\u0103 provine rahatul (lokum)?", "Which country does lokum, the jelly sweet dusted with sugar, come from?"],
+    ["Nastratin Hogea, personajul glumelor, este din ce \u021Bar\u0103?", "Nasreddin Hodja, the character of many jokes, is from which country?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Turnul Galata, din Istanbul?", "In which country is the Galata Tower, in Istanbul?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 sta\u021Biunea Antalya, la Marea Mediteran\u0103?", "In which country is the resort of Antalya, on the Mediterranean?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Muntele Nemrut, cu capetele uria\u0219e de piatr\u0103 de pe v\xE2rf?", "In which country is Mount Nemrut, with the giant stone heads on its summit?"],
+    ["Din ce \u021Bar\u0103 este scriitorul Orhan Pamuk, laureat al Premiului Nobel?", "Which country is the writer Orhan Pamuk, Nobel Prize laureate, from?"]
+  ],
+  KR: [
+    ["Din ce \u021Bar\u0103 este forma\u021Bia K-pop BTS?", "Which country is the K-pop band BTS from?"],
+    ["Din ce \u021Bar\u0103 sunt firmele Samsung, Hyundai \u0219i LG?", "Which country are Samsung, Hyundai and LG from?"],
+    ["Din ce \u021Bar\u0103 este serialul \u201ESquid Game\u201D?", "Which country is the series \u201CSquid Game\u201D from?"],
+    ["Din ce \u021Bar\u0103 este c\xE2nt\u0103re\u021Bul PSY, cu piesa \u201EGangnam Style\u201D?", "Which country is the singer PSY, of \u201CGangnam Style\u201D, from?"],
+    ["Din ce \u021Bar\u0103 provine taekwondo?", "Which country does taekwondo come from?"],
+    ["Din ce \u021Bar\u0103 este fotbalistul Son Heung-min?", "Which country is the footballer Son Heung-min from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Palatul Gyeongbokgung, la Seul?", "In which country is Gyeongbokgung Palace, in Seoul?"],
+    ["Ce \u021Bar\u0103 a g\u0103zduit Jocurile Olimpice de iarn\u0103 din 2018, la Pyeongchang?", "Which country hosted the 2018 Winter Olympics, in Pyeongchang?"],
+    ["Din ce \u021Bar\u0103 face parte insula vulcanic\u0103 Jeju?", "Which country does the volcanic island of Jeju belong to?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 turnul N Seoul Tower?", "In which country is the N Seoul Tower?"],
+    ["Din ce \u021Bar\u0103 este filmul \u201EParasite\u201D, primul film \xEEntr-o limb\u0103 str\u0103in\u0103 care a c\xE2\u0219tigat Oscarul pentru cel mai bun film?", "Which country is the film \u201CParasite\u201D, the first non-English film to win the Oscar for Best Picture, from?"],
+    ["Din ce \u021Bar\u0103 este forma\u021Bia K-pop Blackpink?", "Which country is the K-pop group Blackpink from?"]
+  ],
+  KP: [
+    ["Ce \u021Bar\u0103 conduce Kim Jong-un?", "Which country does Kim Jong-un lead?"],
+    ["Kim Il-sung a fost fondatorul c\u0103rei \u021B\u0103ri?", "Kim Il-sung was the founder of which country?"]
+  ],
+  MN: [
+    ["\xCEn ce \u021Bar\u0103 de azi s-a n\u0103scut Ginghis Han?", "In which present-day country was Genghis Khan born?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 cea mai rece capital\u0103 din lume, Ulan Bator?", "In which country is the coldest capital in the world, Ulaanbaatar?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 statuia uria\u0219\u0103 din o\u021Bel a lui Ginghis Han c\u0103lare?", "In which country is the giant steel statue of Genghis Khan on horseback?"]
+  ],
+  TH: [
+    ["Ce \u021Bar\u0103 se numea \xEEn trecut Siam?", "Which country used to be called Siam?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Marele Palat Regal \u0219i Templul Buddha de Smarald, la Bangkok?", "In which country are the Grand Palace and the Temple of the Emerald Buddha, in Bangkok?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 insula Phuket?", "In which country is the island of Phuket?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Insulele Phi Phi?", "In which country are the Phi Phi Islands?"],
+    ["Care e singura \u021Bar\u0103 din Asia de Sud-Est care n-a fost niciodat\u0103 colonie european\u0103?", "Which is the only country in Southeast Asia that was never a European colony?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 templul Wat Arun, pe malul r\xE2ului?", "In which country is Wat Arun, the riverside temple?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul Chiang Mai, cu sute de temple?", "In which country is the city of Chiang Mai, with its hundreds of temples?"],
+    ["Din ce \u021Bar\u0103 provine supa iute tom yum?", "Which country does the spicy tom yum soup come from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 \u201EInsula James Bond\u201D, o st\xE2nc\u0103 ascu\u021Bit\u0103 ie\u0219it\u0103 din mare?", "In which country is \u201CJames Bond Island\u201D, a sharp rock rising from the sea?"]
+  ],
+  VN: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Golful Ha Long?", "In which country is Ha Long Bay?"],
+    ["Din ce \u021Bar\u0103 provine supa pho?", "Which country does pho soup come from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 tunelurile Cu Chi?", "In which country are the Cu Chi tunnels?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul vechi Hoi An, cu lampioanele lui?", "In which country is the old town of Hoi An, with its lanterns?"],
+    ["Ho Chi Minh a fost liderul c\u0103rei \u021B\u0103ri?", "Ho Chi Minh was the leader of which country?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Podul de Aur, \u021Binut de dou\u0103 m\xE2ini uria\u0219e de piatr\u0103?", "In which country is the Golden Bridge, held up by two giant stone hands?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 terasele de orez de la Sapa?", "In which country are the rice terraces of Sapa?"]
+  ],
+  KH: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 templul Angkor Wat?", "In which country is the Angkor Wat temple?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 templul Bayon, cu fe\u021Bele uria\u0219e sculptate \xEEn piatr\u0103?", "In which country is the Bayon temple, with giant faces carved in stone?"]
+  ],
+  ID: [
+    ["Din ce \u021Bar\u0103 face parte insula Bali?", "Which country is the island of Bali part of?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 templul budist Borobudur?", "In which country is the Borobudur Buddhist temple?"],
+    ["\xCEn ce \u021Bar\u0103 tr\u0103iesc dragonii de Komodo?", "In which country do Komodo dragons live?"],
+    ["Din ce \u021Bar\u0103 face parte insula Java?", "Which country is the island of Java part of?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 vulcanul Krakatoa?", "In which country is the Krakatoa volcano?"],
+    ["Care e \u021Bara cu cei mai mul\u021Bi musulmani din lume?", "Which country has the most Muslims in the world?"],
+    ["Din ce \u021Bar\u0103 face parte insula Sumatra?", "Which country is the island of Sumatra part of?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 templul hindus Prambanan?", "In which country is the Hindu temple of Prambanan?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 insulele Raja Ampat, cu cei mai boga\u021Bi corali din lume?", "In which country are the Raja Ampat islands, with the richest coral reefs in the world?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 templul Tanah Lot, pe o st\xE2nc\u0103 \xEEn mare?", "In which country is the Tanah Lot temple, on a rock in the sea?"]
+  ],
+  MY: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Turnurile Petronas?", "In which country are the Petronas Towers?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Pe\u0219terile Batu, cu statuia aurie uria\u0219\u0103 de la intrare?", "In which country are the Batu Caves, with the giant golden statue at the entrance?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 insula Langkawi?", "In which country is the island of Langkawi?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul istoric Malacca?", "In which country is the historic city of Malacca?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Muntele Kinabalu?", "In which country is Mount Kinabalu?"]
+  ],
+  PH: [
+    ["Din ce \u021Bar\u0103 este boxerul Manny Pacquiao?", "Which country is the boxer Manny Pacquiao from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Dealurile de Ciocolat\u0103, de pe insula Bohol?", "In which country are the Chocolate Hills, on the island of Bohol?"],
+    ["\xCEn ce \u021Bar\u0103 a murit navigatorul Magellan, \xEEn 1521?", "In which country did the navigator Magellan die, in 1521?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 terasele de orez de la Banaue?", "In which country are the Banaue rice terraces?"],
+    ["\xCEn ce \u021Bar\u0103 circul\u0103 jeepney, autobuzele colorate f\u0103cute din jeepuri vechi?", "In which country do jeepneys, the colourful buses made from old jeeps, run?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 vulcanul Mayon, cu forma lui perfect\u0103 de con?", "In which country is Mayon Volcano, with its perfect cone shape?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 insula Boracay, cu plaja alb\u0103?", "In which country is the island of Boracay, with its white beach?"]
+  ],
+  AE: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Burj Khalifa, cea mai \xEEnalt\u0103 cl\u0103dire din lume?", "In which country is the Burj Khalifa, the tallest building in the world?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 insula artificial\u0103 Palm Jumeirah, \xEEn form\u0103 de palmier?", "In which country is Palm Jumeirah, the artificial island shaped like a palm tree?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 hotelul Burj Al Arab, \xEEn form\u0103 de vel\u0103?", "In which country is the Burj Al Arab hotel, shaped like a sail?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Marea Moschee Sheikh Zayed?", "In which country is the Sheikh Zayed Grand Mosque?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 muzeul Luvru Abu Dhabi?", "In which country is the Louvre Abu Dhabi museum?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul Dubai?", "In which country is the city of Dubai?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Dubai Frame, o ram\u0103 de tablou uria\u0219\u0103, aurie?", "In which country is the Dubai Frame, a giant golden picture frame?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 parcul de distrac\u021Bii Ferrari World, pe insula Yas?", "In which country is the Ferrari World theme park, on Yas Island?"]
+  ],
+  SA: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Mecca?", "In which country is Mecca?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Kaaba, cel mai sf\xE2nt loc al islamului?", "In which country is the Kaaba, the holiest site in Islam?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul Medina, unde e \xEEnmorm\xE2ntat profetul Mahomed?", "In which country is Medina, where the Prophet Muhammad is buried?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Hegra (Madain Salih), cu mormintele s\u0103pate \xEEn st\xE2nc\u0103?", "In which country is Hegra (Madain Salih), with its rock-cut tombs?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Maraya, cea mai mare cl\u0103dire acoperit\u0103 cu oglinzi din lume, la AlUla?", "In which country is Maraya, the world\u2019s largest mirror-covered building, in AlUla?"]
+  ],
+  JO: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul antic Petra, s\u0103pat \xEEn st\xE2nc\u0103?", "In which country is Petra, the ancient city carved into rock?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 de\u0219ertul Wadi Rum, unde s-au filmat scene de pe Marte?", "In which country is the Wadi Rum desert, where scenes set on Mars were filmed?"]
+  ],
+  IL: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul Tel Aviv?", "In which country is the city of Tel Aviv?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 fort\u0103rea\u021Ba Masada, pe v\xE2rful unei st\xE2nci din de\u0219ert?", "In which country is the Masada fortress, on top of a desert rock?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Gr\u0103dinile Bah\xE1\u2019\xED, \xEEn terase, din Haifa?", "In which country are the terraced Bah\xE1\u2019\xED Gardens, in Haifa?"]
+  ],
+  IR: [
+    ["Ce \u021Bar\u0103 se numea \xEEn trecut Persia?", "Which country used to be called Persia?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ruinele ora\u0219ului Persepolis?", "In which country are the ruins of Persepolis?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul Isfahan, cu marea lui pia\u021B\u0103 \u0219i moscheile albastre?", "In which country is Isfahan, with its great square and blue mosques?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Turnul Azadi, din Teheran?", "In which country is the Azadi Tower, in Tehran?"]
+  ],
+  IQ: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ruinele Babilonului?", "In which country are the ruins of Babylon?"],
+    ["\xCEn ce \u021Bar\u0103 se aflau Gr\u0103dinile Suspendate ale Babilonului, una dintre cele 7 minuni ale lumii antice?", "In which country were the Hanging Gardens of Babylon, one of the 7 wonders of the ancient world?"],
+    ["\xCEntre r\xE2urile Tigru \u0219i Eufrat se afla Mesopotamia. \xCEn ce \u021Bar\u0103 e azi cea mai mare parte a ei?", "Mesopotamia lay between the Tigris and Euphrates rivers. In which country is most of it today?"]
+  ],
+  LK: [
+    ["Ce \u021Bar\u0103, faimoas\u0103 pentru ceai, se numea \xEEn trecut Ceylon?", "Which country, famous for its tea, used to be called Ceylon?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Sigiriya, fort\u0103rea\u021Ba de pe v\xE2rful unei st\xE2nci uria\u0219e?", "In which country is Sigiriya, the fortress on top of a giant rock?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Templul Dintelui lui Buddha, din Kandy?", "In which country is the Temple of the Tooth of the Buddha, in Kandy?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 podul feroviar cu nou\u0103 arcade de la Ella?", "In which country is the Nine Arch railway bridge at Ella?"]
+  ],
+  QA: [
+    ["Ce \u021Bar\u0103 a g\u0103zduit Campionatul Mondial de fotbal din 2022?", "Which country hosted the 2022 FIFA World Cup?"],
+    ["Din ce \u021Bar\u0103 este televiziunea de \u0219tiri Al Jazeera?", "Which country is the Al Jazeera news channel from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Muzeul de Art\u0103 Islamic\u0103 din Doha?", "In which country is the Museum of Islamic Art in Doha?"]
+  ],
+  KZ: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 cosmodromul Baikonur, de unde a zburat Iuri Gagarin?", "In which country is the Baikonur Cosmodrome, where Yuri Gagarin launched from?"],
+    ["Care e cea mai mare \u021Bar\u0103 din lume f\u0103r\u0103 ie\u0219ire la ocean?", "Which is the largest landlocked country in the world?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 turnul Baiterek, cu o sfer\u0103 aurie \xEEn v\xE2rf, din Astana?", "In which country is the Baiterek tower, with a golden sphere on top, in Astana?"]
+  ],
+  UZ: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul Samarkand, de pe Drumul M\u0103t\u0103sii?", "In which country is Samarkand, the Silk Road city?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 pia\u021Ba Registan, cu cele trei \u0219coli cu mozaicuri albastre?", "In which country is Registan Square, with its three blue-tiled schools?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul vechi Buhara?", "In which country is the old city of Bukhara?"]
+  ],
+  LB: [
+    ["Ce \u021Bar\u0103 are un cedru pe drapel?", "Which country has a cedar tree on its flag?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul antic Byblos, unul dintre cele mai vechi din lume?", "In which country is the ancient city of Byblos, one of the oldest in the world?"]
+  ],
+  TW: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 zg\xE2rie-norul Taipei 101?", "In which country is the Taipei 101 skyscraper?"],
+    ["\xCEn ce \u021Bar\u0103 a fost inventat ceaiul cu perle de tapioca (bubble tea)?", "In which country was bubble tea invented?"],
+    ["Ce insul\u0103-\u021Bar\u0103 era numit\u0103 de navigatorii portughezi \u201EFormosa\u201D?", "Which island country did Portuguese sailors call \u201CFormosa\u201D?"]
+  ],
+  NP: [
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Buddha?", "In which country was Buddha born?"],
+    ["Ce \u021Bar\u0103 are singurul drapel care nu e dreptunghiular?", "Which country has the only national flag that is not rectangular?"],
+    ["Din ce \u021Bar\u0103 provin solda\u021Bii gurkha?", "Which country do the Gurkha soldiers come from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 muntele Annapurna?", "In which country is Mount Annapurna?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 stupa Boudhanath, cu ochii lui Buddha picta\u021Bi pe ea?", "In which country is the Boudhanath stupa, with the Buddha\u2019s eyes painted on it?"]
+  ],
+  BT: [
+    ["Ce \u021Bar\u0103 mic\u0103 din Himalaya m\u0103soar\u0103 \u201EFericirea Na\u021Bional\u0103 Brut\u0103\u201D \xEEn loc de bog\u0103\u021Bie?", "Which small Himalayan country measures \u201CGross National Happiness\u201D instead of wealth?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 m\u0103n\u0103stirea Cuibul Tigrului, ag\u0103\u021Bat\u0103 de o st\xE2nc\u0103?", "In which country is the Tiger\u2019s Nest monastery, clinging to a cliff?"]
+  ],
+  PK: [
+    ["Din ce \u021Bar\u0103 este Malala Yousafzai, cea mai t\xE2n\u0103r\u0103 laureat\u0103 a Premiului Nobel?", "Which country is Malala Yousafzai, the youngest Nobel Prize laureate, from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Moscheea Badshahi, din Lahore?", "In which country is the Badshahi Mosque, in Lahore?"]
+  ],
+  BD: [
+    ["Din ce \u021Bar\u0103 este Muhammad Yunus, laureatul Nobel care a inventat microcreditele pentru s\u0103raci?", "Which country is Muhammad Yunus, the Nobel laureate who pioneered microloans for the poor, from?"]
+  ],
+  AF: [
+    ["\xCEn ce \u021Bar\u0103 se aflau statuile uria\u0219e ale lui Buddha de la Bamiyan, distruse \xEEn 2001?", "In which country were the giant Buddhas of Bamiyan, destroyed in 2001?"]
+  ],
+  GE: [
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Stalin, \xEEn ora\u0219ul Gori?", "In which country was Stalin born, in the town of Gori?"],
+    ["\xCEn ce \u021Bar\u0103 se face vin de 8.000 de ani, \xEEn vase de lut \xEEngropate, numite qvevri?", "In which country has wine been made for 8,000 years in buried clay jars called qvevri?"]
+  ],
+  AM: [
+    ["Care \u021Bar\u0103 a fost prima din lume care a adoptat cre\u0219tinismul ca religie de stat, \xEEn anul 301?", "Which country was the first in the world to adopt Christianity as a state religion, in the year 301?"]
+  ],
+  AZ: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Flame Towers, trei zg\xE2rie-nori \xEEn form\u0103 de fl\u0103c\u0103ri, la Baku?", "In which country are the Flame Towers, three flame-shaped skyscrapers in Baku?"]
+  ],
+  SY: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ruinele ora\u0219ului antic Palmira?", "In which country are the ruins of the ancient city of Palmyra?"]
+  ],
+  YE: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul Shibam, numit \u201EManhattanul de\u0219ertului\u201D?", "In which country is the city of Shibam, called \u201Cthe Manhattan of the desert\u201D?"],
+    ["Cafeaua mocha \xEE\u0219i trage numele de la un port din ce \u021Bar\u0103?", "Mocha coffee is named after a port in which country?"]
+  ],
+  OM: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Marea Moschee a Sultanului Qaboos, la Muscat?", "In which country is the Sultan Qaboos Grand Mosque, in Muscat?"]
+  ],
+  MM: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Pagoda Shwedagon, acoperit\u0103 cu aur?", "In which country is the Shwedagon Pagoda, covered in gold?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul Bagan, cu peste 2.000 de temple vechi?", "In which country is Bagan, with over 2,000 ancient temples?"]
+  ],
+  LA: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul Luang Prabang, cu templele \u0219i c\u0103lug\u0103rii lui?", "In which country is the town of Luang Prabang, with its temples and monks?"]
+  ],
+  TM: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 \u201EPoarta Iadului\u201D, un crater de gaz care arde din 1971?", "In which country is the \u201CGate to Hell\u201D, a gas crater that has been burning since 1971?"]
+  ],
+  KG: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Lacul Iss\xEEk-Kul, \xEEnconjurat de mun\u021Bi?", "In which country is Lake Issyk-Kul, surrounded by mountains?"]
+  ],
+  AU: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Opera din Sydney?", "In which country is the Sydney Opera House?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 st\xE2nca uria\u0219\u0103 Uluru?", "In which country is the giant rock Uluru?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Marea Barier\u0103 de Corali?", "In which country is the Great Barrier Reef?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 podul Harbour Bridge din Sydney?", "In which country is the Sydney Harbour Bridge?"],
+    ["\xCEn ce \u021Bar\u0103 tr\u0103iesc \xEEn s\u0103lb\u0103ticie koala?", "In which country do koalas live in the wild?"],
+    ["Din ce \u021Bar\u0103 provine bumerangul?", "Which country does the boomerang come from?"],
+    ["\xCEn ce \u021Bar\u0103 tr\u0103ie\u0219te ornitorincul, mamiferul cu cioc de ra\u021B\u0103 care face ou\u0103?", "In which country does the platypus, the duck-billed mammal that lays eggs, live?"],
+    ["Din ce \u021Bar\u0103 este actorul Hugh Jackman?", "Which country is the actor Hugh Jackman from?"],
+    ["Din ce \u021Bar\u0103 este forma\u021Bia rock AC/DC?", "Which country is the rock band AC/DC from?"],
+    ["Din ce \u021Bar\u0103 face parte insula Tasmania?", "Which country does the island of Tasmania belong to?"],
+    ["Ce \u021Bar\u0103 a g\u0103zduit Jocurile Olimpice din 2000, la Sydney?", "Which country hosted the 2000 Olympics, in Sydney?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 insula de nisip K\u2019gari (Fraser)?", "In which country is the sand island of K\u2019gari (Fraser Island)?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 st\xE2ncile \u201ECei Doisprezece Apostoli\u201D, de pe Great Ocean Road?", "In which country are the \u201CTwelve Apostles\u201D rocks, on the Great Ocean Road?"],
+    ["Din ce \u021Bar\u0103 este c\xE2nt\u0103rea\u021Ba Kylie Minogue?", "Which country is the singer Kylie Minogue from?"],
+    ["Din ce \u021Bar\u0103 este Cathy Freeman, campioana olimpic\u0103 de la Sydney 2000?", "Which country is Cathy Freeman, Olympic champion at Sydney 2000, from?"],
+    ["Din ce \u021Bar\u0103 provine pasta tartinabil\u0103 Vegemite?", "Which country does Vegemite spread come from?"],
+    ["\xCEn ce \u021Bar\u0103 tr\u0103ie\u0219te c\xE2inele s\u0103lbatic dingo?", "In which country does the wild dog called the dingo live?"]
+  ],
+  NZ: [
+    ["\xCEn ce \u021Bar\u0103 au fost filmate filmele \u201ESt\u0103p\xE2nul Inelelor\u201D?", "In which country were \u201CThe Lord of the Rings\u201D films shot?"],
+    ["Pas\u0103rea kiwi este simbolul c\u0103rei \u021B\u0103ri?", "The kiwi bird is the symbol of which country?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 satul hobbi\u021Bilor, Hobbiton, din filme?", "In which country is Hobbiton, the hobbit village from the films?"],
+    ["Din ce \u021Bar\u0103 este echipa de rugby All Blacks, care danseaz\u0103 haka?", "Which country are the All Blacks, the rugby team that performs the haka, from?"],
+    ["Din ce \u021Bar\u0103 era Edmund Hillary, unul dintre primii doi oameni care au urcat pe Everest?", "Which country was Edmund Hillary, one of the first two people to climb Everest, from?"],
+    ["Care a fost prima \u021Bar\u0103 din lume \xEEn care femeile au putut vota, \xEEn 1893?", "Which was the first country in the world where women could vote, in 1893?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 fiordul Milford Sound?", "In which country is Milford Sound?"],
+    ["\xCEn ce \u021Bar\u0103 a ap\u0103rut primul centru comercial de bungee jumping, la Queenstown?", "In which country did the first commercial bungee jumping site open, in Queenstown?"],
+    ["Maorii sunt poporul b\u0103\u0219tina\u0219 al c\u0103rei \u021B\u0103ri?", "The M\u0101ori are the native people of which country?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Rotorua, ora\u0219ul cu gheizere \u0219i noroaie fierbin\u021Bi?", "In which country is Rotorua, the town of geysers and hot mud pools?"],
+    ["Din ce \u021Bar\u0103 este c\xE2nt\u0103rea\u021Ba Lorde?", "Which country is the singer Lorde from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Aoraki (Muntele Cook)?", "In which country is Aoraki (Mount Cook)?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 traseul vulcanic Tongariro Alpine Crossing?", "In which country is the volcanic Tongariro Alpine Crossing trail?"]
+  ],
+  PG: [
+    ["\xCEn ce \u021Bar\u0103 se vorbesc cele mai multe limbi din lume, peste 800?", "In which country are the most languages in the world spoken, over 800?"],
+    ["Ce \u021Bar\u0103 are pe drapel o pas\u0103re a paradisului?", "Which country has a bird of paradise on its flag?"]
+  ],
+  FJ: [
+    ["Ce \u021Bar\u0103 insular\u0103 din Pacific a c\xE2\u0219tigat primul ei aur olimpic la rugby \xEEn 7, \xEEn 2016?", "Which Pacific island country won its first Olympic gold in rugby sevens, in 2016?"]
+  ],
+  VU: [
+    ["Pe insula Pentecost a c\u0103rei \u021B\u0103ri sar oamenii de pe turnuri lega\u021Bi cu liane, str\u0103mo\u0219ul bungee jumping-ului?", "On the island of Pentecost in which country do men jump from towers tied with vines, the ancestor of bungee jumping?"]
+  ],
+  SB: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 insula Guadalcanal, unde a avut loc o b\u0103t\u0103lie celebr\u0103 \xEEn 1942?", "In which country is the island of Guadalcanal, scene of a famous 1942 battle?"]
+  ],
+  EG: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 piramidele de la Giza?", "In which country are the Pyramids of Giza?"],
+    ["Faraonul Tutankhamon a domnit \xEEn ce \u021Bar\u0103?", "In which country did the pharaoh Tutankhamun rule?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Marele Sfinx?", "In which country is the Great Sphinx?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Canalul Suez?", "In which country is the Suez Canal?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 templele de la Abu Simbel?", "In which country are the temples of Abu Simbel?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Valea Regilor, cu mormintele faraonilor?", "In which country is the Valley of the Kings, with the pharaohs\u2019 tombs?"],
+    ["Cleopatra a fost regina c\u0103rei \u021B\u0103ri?", "Cleopatra was queen of which country?"],
+    ["Din ce \u021Bar\u0103 este fotbalistul Mohamed Salah?", "Which country is the footballer Mohamed Salah from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 templul Karnak, la Luxor?", "In which country is the Karnak temple, in Luxor?"],
+    ["\xCEn ce \u021Bar\u0103 se afla Biblioteca din Alexandria, cea mai faimoas\u0103 bibliotec\u0103 a Antichit\u0103\u021Bii?", "In which country was the Library of Alexandria, the most famous library of antiquity?"],
+    ["\xCEn ce \u021Bar\u0103 se afla Farul din Alexandria, una dintre cele 7 minuni ale lumii antice?", "In which country was the Lighthouse of Alexandria, one of the 7 wonders of the ancient world?"],
+    ["Hieroglifele erau scrierea c\u0103rei \u021B\u0103ri antice?", "Hieroglyphs were the writing of which ancient country?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Muntele Sinai, unde Moise ar fi primit cele Zece Porunci?", "In which country is Mount Sinai, where Moses is said to have received the Ten Commandments?"],
+    ["Ramses al II-lea a fost faraonul c\u0103rei \u021B\u0103ri?", "Ramesses II was pharaoh of which country?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 piramida \xEEn trepte a lui Djoser, de la Saqqara?", "In which country is the Step Pyramid of Djoser, at Saqqara?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 sta\u021Biunile Hurghada \u0219i Sharm el-Sheikh, la Marea Ro\u0219ie?", "In which country are the resorts of Hurghada and Sharm el-Sheikh, on the Red Sea?"],
+    ["Zei\u021Ba-pisic\u0103 Bastet era venerat\u0103 \xEEn ce \u021Bar\u0103 antic\u0103?", "In which ancient country was the cat goddess Bastet worshipped?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 muzeul din Cairo cu comorile lui Tutankhamon?", "In which country is the Cairo museum with Tutankhamun\u2019s treasures?"]
+  ],
+  ZA: [
+    ["Nelson Mandela a fost pre\u0219edintele c\u0103rei \u021B\u0103ri?", "Nelson Mandela was president of which country?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Capul Bunei Speran\u021Be?", "In which country is the Cape of Good Hope?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Muntele Mas\u0103, deasupra ora\u0219ului Cape Town?", "In which country is Table Mountain, above Cape Town?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Parcul Na\u021Bional Kruger?", "In which country is Kruger National Park?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 insula Robben, unde a fost \xEEnchis Nelson Mandela?", "In which country is Robben Island, where Nelson Mandela was imprisoned?"],
+    ["Ce \u021Bar\u0103 a g\u0103zduit Campionatul Mondial de fotbal din 2010, primul din Africa?", "Which country hosted the 2010 FIFA World Cup, the first in Africa?"],
+    ["Din ce \u021Bar\u0103 era arhiepiscopul Desmond Tutu, laureat al Premiului Nobel pentru Pace?", "Which country was Archbishop Desmond Tutu, Nobel Peace Prize laureate, from?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Elon Musk?", "In which country was Elon Musk born?"],
+    ["Din ce \u021Bar\u0103 este actri\u021Ba Charlize Theron?", "Which country is the actress Charlize Theron from?"],
+    ["\xCEn ce \u021Bar\u0103 a existat apartheidul, separarea oamenilor dup\u0103 culoarea pielii, p\xE2n\u0103 \xEEn 1994?", "In which country did apartheid, the separation of people by skin colour, exist until 1994?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 cartierul Soweto, unde au locuit Nelson Mandela \u0219i Desmond Tutu?", "In which country is the Soweto township, where Nelson Mandela and Desmond Tutu lived?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 traseul turistic Garden Route?", "In which country is the Garden Route scenic drive?"],
+    ["\xCEn ce \u021Bar\u0103 tr\u0103iesc pinguinii de pe plaja Boulders?", "In which country do the penguins of Boulders Beach live?"],
+    ["Ce \u021Bar\u0103 are trei capitale: Pretoria, Cape Town \u0219i Bloemfontein?", "Which country has three capitals: Pretoria, Cape Town and Bloemfontein?"],
+    ["Din ce \u021Bar\u0103 este comediantul Trevor Noah?", "Which country is the comedian Trevor Noah from?"],
+    ["Ce \u021Bar\u0103 a c\xE2\u0219tigat Cupa Mondial\u0103 de rugby din 1995, cu Nelson Mandela \xEEn tribun\u0103?", "Which country won the 1995 Rugby World Cup, with Nelson Mandela in the stands?"]
+  ],
+  KE: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 rezerva\u021Bia Masai Mara, faimoas\u0103 pentru safari?", "In which country is the Maasai Mara reserve, famous for safaris?"],
+    ["Din ce \u021Bar\u0103 este maratonistul Eliud Kipchoge, primul om care a alergat un maraton sub dou\u0103 ore?", "Which country is the marathoner Eliud Kipchoge, the first person to run a marathon in under two hours, from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Lacul Nakuru, cu mii de flamingi roz?", "In which country is Lake Nakuru, with its thousands of pink flamingos?"],
+    ["Tat\u0103l lui Barack Obama era din ce \u021Bar\u0103?", "Which country was Barack Obama\u2019s father from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul-port Mombasa?", "In which country is the port city of Mombasa?"],
+    ["Din ce \u021Bar\u0103 este alerg\u0103torul David Rudisha, recordman mondial la 800 de metri?", "Which country is the runner David Rudisha, 800-metre world record holder, from?"]
+  ],
+  TZ: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Muntele Kilimanjaro, cel mai \xEEnalt din Africa?", "In which country is Mount Kilimanjaro, the highest in Africa?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Parcul Na\u021Bional Serengeti?", "In which country is Serengeti National Park?"],
+    ["Din ce \u021Bar\u0103 face parte insula Zanzibar?", "Which country does the island of Zanzibar belong to?"],
+    ["Freddie Mercury, solistul forma\u021Biei Queen, s-a n\u0103scut \xEEn Zanzibar. Din ce \u021Bar\u0103 face parte azi?", "Freddie Mercury, lead singer of Queen, was born in Zanzibar. Which country is it part of today?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 craterul Ngorongoro, plin de animale s\u0103lbatice?", "In which country is the Ngorongoro Crater, full of wild animals?"]
+  ],
+  MA: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ele Marrakech \u0219i Casablanca?", "In which country are the cities of Marrakesh and Casablanca?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Moscheea Hassan al II-lea, construit\u0103 par\u021Bial deasupra oceanului?", "In which country is the Hassan II Mosque, built partly over the ocean?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Chefchaouen, ora\u0219ul cu toate casele vopsite \xEEn albastru?", "In which country is Chefchaouen, the town with all its houses painted blue?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul Fes, cu t\u0103b\u0103c\u0103riile lui colorate?", "In which country is the city of Fes, with its colourful tanneries?"],
+    ["Care a fost prima echip\u0103 din Africa care a ajuns \xEEn semifinalele Campionatului Mondial de fotbal, \xEEn 2022?", "Which was the first African team to reach the semi-finals of the FIFA World Cup, in 2022?"],
+    ["Din ce \u021Bar\u0103 este fotbalistul Achraf Hakimi?", "Which country is the footballer Achraf Hakimi from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 dunele Merzouga, din de\u0219ertul Sahara?", "In which country are the Merzouga dunes, in the Sahara Desert?"],
+    ["Din ce \u021Bar\u0103 provine uleiul de argan?", "Which country does argan oil come from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 pia\u021Ba Jemaa el-Fna, cu povestitori \u0219i \xEEmbl\xE2nzitori de \u0219erpi?", "In which country is Jemaa el-Fna square, with its storytellers and snake charmers?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 satul fortificat de lut A\xEFt Benhaddou, folosit \xEEn multe filme?", "In which country is A\xEFt Benhaddou, the fortified mud-brick village used in many films?"]
+  ],
+  TN: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ruinele Cartaginei?", "In which country are the ruins of Carthage?"],
+    ["\xCEn ce \u021Bar\u0103 au fost filmate scenele de pe planeta Tatooine din \u201ER\u0103zboiul stelelor\u201D?", "In which country were the planet Tatooine scenes from \u201CStar Wars\u201D filmed?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 amfiteatrul roman El Djem?", "In which country is the Roman amphitheatre of El Djem?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 satul alb-albastru Sidi Bou Said?", "In which country is the blue-and-white village of Sidi Bou Said?"],
+    ["Din ce \u021Bar\u0103 face parte insula Djerba?", "Which country does the island of Djerba belong to?"]
+  ],
+  DZ: [
+    ["Care e cea mai mare \u021Bar\u0103 din Africa ca suprafa\u021B\u0103?", "Which is the largest country in Africa by area?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ruinele ora\u0219ului roman Timgad?", "In which country are the ruins of the Roman city of Timgad?"]
+  ],
+  NG: [
+    ["Care e cea mai populat\u0103 \u021Bar\u0103 din Africa?", "Which is the most populous country in Africa?"],
+    ["\xCEn ce \u021Bar\u0103 se fac filmele de la \u201ENollywood\u201D?", "In which country are \u201CNollywood\u201D films made?"],
+    ["Din ce \u021Bar\u0103 era scriitorul Chinua Achebe?", "Which country was the writer Chinua Achebe from?"],
+    ["Din ce \u021Bar\u0103 este fotbalistul Jay-Jay Okocha?", "Which country is the footballer Jay-Jay Okocha from?"],
+    ["Din ce \u021Bar\u0103 este c\xE2nt\u0103re\u021Bul Burna Boy?", "Which country is the singer Burna Boy from?"]
+  ],
+  ET: [
+    ["\xCEn ce \u021Bar\u0103 \xEE\u0219i are originea cafeaua?", "In which country did coffee originate?"],
+    ["Ce \u021Bar\u0103 se numea \xEEn trecut Abisinia?", "Which country used to be called Abyssinia?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 bisericile s\u0103pate \xEEn st\xE2nc\u0103 de la Lalibela?", "In which country are the rock-hewn churches of Lalibela?"],
+    ["Din ce \u021Bar\u0103 era Abebe Bikila, campionul olimpic care a alergat maratonul descul\u021B?", "Which country was Abebe Bikila, the Olympic champion who ran the marathon barefoot, from?"],
+    ["\xCEn ce \u021Bar\u0103 a fost g\u0103sit scheletul \u201ELucy\u201D, unul dintre cei mai vechi str\u0103mo\u0219i ai omului?", "In which country was \u201CLucy\u201D, one of the oldest human ancestors, found?"],
+    ["Din ce \u021Bar\u0103 este alerg\u0103torul Haile Gebrselassie?", "Which country is the runner Haile Gebrselassie from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 obeliscurile vechi de la Aksum?", "In which country are the ancient obelisks of Aksum?"],
+    ["Haile Selassie a fost \xEEmp\u0103ratul c\u0103rei \u021B\u0103ri?", "Haile Selassie was emperor of which country?"],
+    ["Ce \u021Bar\u0103 folose\u0219te un calendar cu 13 luni?", "Which country uses a calendar with 13 months?"]
+  ],
+  MG: [
+    ["Pe ce insul\u0103-\u021Bar\u0103 tr\u0103iesc lemurii \xEEn s\u0103lb\u0103ticie?", "On which island country do lemurs live in the wild?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Aleea Baobabilor?", "In which country is the Avenue of the Baobabs?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Tsingy, \u201Ep\u0103durea de piatr\u0103\u201D cu v\xE2rfuri ascu\u021Bite?", "In which country is the Tsingy, the \u201Cstone forest\u201D of sharp pinnacles?"],
+    ["Care \u021Bar\u0103 e cel mai mare produc\u0103tor de vanilie din lume?", "Which country is the world\u2019s largest producer of vanilla?"]
+  ],
+  GH: [
+    ["Ce \u021Bar\u0103 african\u0103 se numea \xEEn trecut Coasta de Aur?", "Which African country used to be called the Gold Coast?"],
+    ["Din ce \u021Bar\u0103 era Kofi Annan, fost secretar general al ONU?", "Which country was Kofi Annan, former UN Secretary-General, from?"],
+    ["Din ce \u021Bar\u0103 este fotbalistul Michael Essien?", "Which country is the footballer Michael Essien from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Castelul Cape Coast, fost fort pentru comer\u021Bul cu sclavi?", "In which country is Cape Coast Castle, a former slave-trade fort?"]
+  ],
+  SN: [
+    ["\xCEn capitala c\u0103rei \u021B\u0103ri, Dakar, se termina faimosul raliu Paris\u2013Dakar?", "In which country\u2019s capital, Dakar, did the famous Paris\u2013Dakar Rally end?"],
+    ["Din ce \u021Bar\u0103 este fotbalistul Sadio Man\xE9?", "Which country is the footballer Sadio Man\xE9 from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 insula Gor\xE9e, fost loc de plecare al vapoarelor cu sclavi?", "In which country is Gor\xE9e Island, a former departure point for slave ships?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Lacul Roz (Retba), cu apa colorat\u0103 \xEEn roz?", "In which country is the Pink Lake (Retba), with its pink-coloured water?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Monumentul Rena\u0219terii Africane, o statuie mai \xEEnalt\u0103 dec\xE2t Statuia Libert\u0103\u021Bii?", "In which country is the African Renaissance Monument, a statue taller than the Statue of Liberty?"]
+  ],
+  CD: [
+    ["Ce \u021Bar\u0103 se numea \xEEn trecut Zair?", "Which country used to be called Zaire?"],
+    ["\xCEn ce \u021Bar\u0103 a avut loc meciul de box \u201ERumble in the Jungle\u201D dintre Muhammad Ali \u0219i George Foreman, \xEEn 1974?", "In which country did the \u201CRumble in the Jungle\u201D boxing match between Muhammad Ali and George Foreman take place, in 1974?"]
+  ],
+  LY: [
+    ["Ce \u021Bar\u0103 a condus Muammar Gaddafi?", "Which country did Muammar Gaddafi rule?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ruinele ora\u0219ului roman Leptis Magna?", "In which country are the ruins of the Roman city of Leptis Magna?"]
+  ],
+  SD: [
+    ["\xCEn ce \u021Bar\u0103 se unesc Nilul Alb \u0219i Nilul Albastru?", "In which country do the White Nile and the Blue Nile meet?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 piramidele de la Mero\xEB, mai numeroase dec\xE2t cele din Egipt?", "In which country are the pyramids of Mero\xEB, more numerous than those in Egypt?"]
+  ],
+  CM: [
+    ["Din ce \u021Bar\u0103 este fotbalistul Samuel Eto\u2019o?", "Which country is the footballer Samuel Eto\u2019o from?"],
+    ["Din ce \u021Bar\u0103 este Roger Milla, fotbalistul care dansa la col\u021Bul terenului dup\u0103 fiecare gol la Mondialul din 1990?", "Which country is Roger Milla, the footballer who danced by the corner flag after his goals at the 1990 World Cup, from?"]
+  ],
+  CI: [
+    ["Din ce \u021Bar\u0103 este fotbalistul Didier Drogba?", "Which country is the footballer Didier Drogba from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 bazilica din Yamoussoukro, una dintre cele mai mari biserici din lume?", "In which country is the basilica of Yamoussoukro, one of the largest churches in the world?"]
+  ],
+  BW: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Delta Okavango?", "In which country is the Okavango Delta?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Parcul Na\u021Bional Chobe, cu zeci de mii de elefan\u021Bi?", "In which country is Chobe National Park, with its tens of thousands of elephants?"]
+  ],
+  ML: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul legendar Timbuktu?", "In which country is the legendary city of Timbuktu?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Marea Moschee din Djenn\xE9, cea mai mare cl\u0103dire din lut din lume?", "In which country is the Great Mosque of Djenn\xE9, the largest mud-brick building in the world?"],
+    ["Mansa Musa, considerat cel mai bogat om din istorie, a fost regele unui imperiu cu acela\u0219i nume ca ce \u021Bar\u0103 de azi?", "Mansa Musa, considered the richest person in history, ruled an empire with the same name as which present-day country?"]
+  ],
+  SO: [
+    ["Care \u021Bar\u0103 are cel mai lung \u021B\u0103rm de pe continentul african?", "Which country has the longest coastline on mainland Africa?"]
+  ],
+  NA: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Sossusvlei, cu dunele ro\u0219ii uria\u0219e?", "In which country is Sossusvlei, with its giant red dunes?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Coasta Scheletelor, plin\u0103 de epave?", "In which country is the Skeleton Coast, full of shipwrecks?"]
+  ],
+  UG: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 P\u0103durea Bwindi, casa gorilelor de munte?", "In which country is the Bwindi Forest, home of the mountain gorillas?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul Jinja, unde Nilul porne\u0219te din Lacul Victoria?", "In which country is Jinja, where the Nile leaves Lake Victoria?"]
+  ],
+  RW: [
+    ["Ce \u021Bar\u0103 african\u0103 e numit\u0103 \u201E\u021Bara celor o mie de dealuri\u201D?", "Which African country is called \u201Cthe land of a thousand hills\u201D?"]
+  ],
+  LS: [
+    ["Ce \u021Bar\u0103 e \xEEnconjurat\u0103 \xEEn \xEEntregime de Africa de Sud?", "Which country is entirely surrounded by South Africa?"]
+  ],
+  LR: [
+    ["Ce \u021Bar\u0103 african\u0103 a fost fondat\u0103 de fo\u0219ti sclavi elibera\u021Bi din Statele Unite?", "Which African country was founded by freed former slaves from the United States?"],
+    ["Din ce \u021Bar\u0103 este George Weah, fotbalist c\xE2\u0219tig\u0103tor al Balonului de Aur, devenit apoi pre\u0219edinte?", "Which country is George Weah, Ballon d\u2019Or-winning footballer who later became president, from?"]
+  ],
+  SS: [
+    ["Care e cea mai nou\u0103 \u021Bar\u0103 din lume, independent\u0103 din 2011?", "Which is the world\u2019s newest country, independent since 2011?"]
+  ],
+  MR: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 \u201EOchiul Saharei\u201D, un cerc uria\u0219 de roci care se vede din spa\u021Biu?", "In which country is the \u201CEye of the Sahara\u201D, a giant rock circle visible from space?"]
+  ],
+  US: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Statuia Libert\u0103\u021Bii?", "In which country is the Statue of Liberty?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Hollywood?", "In which country is Hollywood?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Muntele Rushmore, cu fe\u021Bele a patru pre\u0219edin\u021Bi sculptate \xEEn st\xE2nc\u0103?", "In which country is Mount Rushmore, with four presidents\u2019 faces carved in rock?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 podul Golden Gate?", "In which country is the Golden Gate Bridge?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Casa Alb\u0103?", "In which country is the White House?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Marele Canion?", "In which country is the Grand Canyon?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 zg\xE2rie-norul Empire State Building?", "In which country is the Empire State Building?"],
+    ["\xCEn ce \u021Bar\u0103 s-a deschis primul Disneyland, \xEEn 1955?", "In which country did the first Disneyland open, in 1955?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Parcul Na\u021Bional Yellowstone?", "In which country is Yellowstone National Park?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul cazinourilor, Las Vegas?", "In which country is Las Vegas, the casino city?"],
+    ["Din ce \u021Bar\u0103 era c\xE2nt\u0103re\u021Bul Michael Jackson?", "Which country was the singer Michael Jackson from?"],
+    ["Din ce \u021Bar\u0103 era Elvis Presley, \u201ERegele rock and roll-ului\u201D?", "Which country was Elvis Presley, \u201Cthe King of Rock and Roll\u201D, from?"],
+    ["Ce \u021Bar\u0103 a trimis primii oameni pe Lun\u0103, \xEEn 1969?", "Which country sent the first people to the Moon, in 1969?"],
+    ["Abraham Lincoln a fost pre\u0219edintele c\u0103rei \u021B\u0103ri?", "Abraham Lincoln was president of which country?"],
+    ["Din ce \u021Bar\u0103 sunt firmele Apple, Microsoft \u0219i Google?", "Which country are Apple, Microsoft and Google from?"],
+    ["Din ce \u021Bar\u0103 sunt Coca-Cola \u0219i McDonald\u2019s?", "Which country are Coca-Cola and McDonald\u2019s from?"],
+    ["\xCEn ce \u021Bar\u0103 se joac\u0103 Super Bowl, finala ligii NFL?", "In which country is the Super Bowl, the NFL final, played?"],
+    ["Din ce \u021Bar\u0103 fac parte Alaska \u0219i Hawaii?", "Which country do Alaska and Hawaii belong to?"],
+    ["\xCEn ce \u021Bar\u0103 au zburat fra\u021Bii Wright cu primul avion, \xEEn 1903?", "In which country did the Wright brothers fly the first aeroplane, in 1903?"],
+    ["Martin Luther King a luptat pentru drepturile civile \xEEn ce \u021Bar\u0103?", "In which country did Martin Luther King fight for civil rights?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 pia\u021Ba Times Square?", "In which country is Times Square?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 parcul Central Park?", "In which country is Central Park?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 turnul Space Needle, din Seattle?", "In which country is the Space Needle tower, in Seattle?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Gateway Arch, arcul uria\u0219 de o\u021Bel din St. Louis?", "In which country is the Gateway Arch, the giant steel arch in St. Louis?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 fosta \xEEnchisoare de pe insula Alcatraz?", "In which country is the former prison on Alcatraz Island?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 barajul Hoover?", "In which country is the Hoover Dam?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Capitoliul, cl\u0103direa Congresului?", "In which country is the Capitol, the building of Congress?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Pentagonul?", "In which country is the Pentagon?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Walk of Fame, aleea cu stele ale vedetelor?", "In which country is the Walk of Fame, the sidewalk with stars of celebrities?"],
+    ["Din ce \u021Bar\u0103 este c\xE2nt\u0103rea\u021Ba Beyonc\xE9?", "Which country is the singer Beyonc\xE9 from?"],
+    ["Din ce \u021Bar\u0103 este c\xE2nt\u0103rea\u021Ba Taylor Swift?", "Which country is the singer Taylor Swift from?"],
+    ["Din ce \u021Bar\u0103 este baschetbalistul Michael Jordan?", "Which country is the basketball player Michael Jordan from?"],
+    ["Din ce \u021Bar\u0103 este tenismena Serena Williams?", "Which country is the tennis player Serena Williams from?"],
+    ["Din ce \u021Bar\u0103 era inventatorul Thomas Edison?", "Which country was the inventor Thomas Edison from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Route 66, drumul legendar dintre Chicago \u0219i Los Angeles?", "In which country is Route 66, the legendary road between Chicago and Los Angeles?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Silicon Valley, \u201Evalea\u201D firmelor de tehnologie?", "In which country is Silicon Valley, home of the tech companies?"],
+    ["George Washington a fost primul pre\u0219edinte al c\u0103rei \u021B\u0103ri?", "George Washington was the first president of which country?"]
+  ],
+  CA: [
+    ["Ce \u021Bar\u0103 are o frunz\u0103 de ar\u021Bar pe drapel?", "Which country has a maple leaf on its flag?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Turnul CN din Toronto?", "In which country is the CN Tower in Toronto?"],
+    ["Din ce \u021Bar\u0103 este c\xE2nt\u0103rea\u021Ba C\xE9line Dion?", "Which country is the singer C\xE9line Dion from?"],
+    ["Din ce \u021Bar\u0103 este c\xE2nt\u0103re\u021Bul Justin Bieber?", "Which country is the singer Justin Bieber from?"],
+    ["Din ce \u021Bar\u0103 este hocheistul Wayne Gretzky, \u201EMarele\u201D?", "Which country is the hockey player Wayne Gretzky, \u201CThe Great One\u201D, from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Lacul Louise, \xEEn Mun\u021Bii St\xE2nco\u0219i, l\xE2ng\u0103 Banff?", "In which country is Lake Louise, in the Rocky Mountains near Banff?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 hotelul-castel Ch\xE2teau Frontenac, din Qu\xE9bec?", "In which country is the castle-hotel Ch\xE2teau Frontenac, in Quebec?"],
+    ["\xCEn ce \u021Bar\u0103 patruleaz\u0103 poli\u021Bi\u0219tii c\u0103lare \xEEn uniforme ro\u0219ii, numi\u021Bi \u201EMounties\u201D?", "In which country do the red-coated mounted police called \u201CMounties\u201D patrol?"],
+    ["Din ce \u021Bar\u0103 provine siropul de ar\u021Bar?", "Which country does maple syrup come from?"],
+    ["Din ce \u021Bar\u0103 este actorul Ryan Reynolds?", "Which country is the actor Ryan Reynolds from?"],
+    ["Din ce \u021Bar\u0103 este c\xE2nt\u0103re\u021Bul Drake?", "Which country is the singer Drake from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul Vancouver?", "In which country is the city of Vancouver?"],
+    ["Din ce \u021Bar\u0103 este Anne, feti\u021Ba ro\u0219cat\u0103 din cartea \u201EAnne of Green Gables\u201D?", "Which country is Anne, the red-haired girl from \u201CAnne of Green Gables\u201D, from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Churchill, \u201Ecapitala ur\u0219ilor polari\u201D?", "In which country is Churchill, \u201Cthe polar bear capital of the world\u201D?"],
+    ["Din ce \u021Bar\u0103 provine m\xE2ncarea poutine, cartofi pr\u0103ji\u021Bi cu br\xE2nz\u0103 \u0219i sos?", "Which country does poutine, fries with cheese curds and gravy, come from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 provincia Qu\xE9bec, unde se vorbe\u0219te franceza?", "In which country is the province of Quebec, where French is spoken?"]
+  ],
+  MX: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 piramida maya\u0219\u0103 Chich\xE9n Itz\xE1?", "In which country is the Mayan pyramid of Chich\xE9n Itz\xE1?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Piramida Soarelui de la Teotihuacan?", "In which country is the Pyramid of the Sun at Teotihuacan?"],
+    ["Din ce \u021Bar\u0103 provin tacos?", "Which country do tacos come from?"],
+    ["Din ce \u021Bar\u0103 provine muzica mariachi?", "Which country does mariachi music come from?"],
+    ["Din ce \u021Bar\u0103 era pictori\u021Ba Frida Kahlo?", "Which country was the painter Frida Kahlo from?"],
+    ["\xCEn ce \u021Bar\u0103 se s\u0103rb\u0103tore\u0219te Ziua Mor\u021Bilor, cu cranii colorate \u0219i flori portocalii?", "In which country is the Day of the Dead celebrated, with colourful skulls and orange flowers?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 sta\u021Biunea Canc\xFAn?", "In which country is the resort of Canc\xFAn?"],
+    ["\xCEn ce \u021Bar\u0103 de azi se afla Tenochtitlan, capitala aztecilor?", "In which present-day country was Tenochtitlan, the Aztec capital?"],
+    ["Din ce \u021Bar\u0103 provine tequila?", "Which country does tequila come from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ruinele maya\u0219e de la Tulum, pe malul m\u0103rii?", "In which country are the Mayan ruins of Tulum, by the sea?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ruinele maya\u0219e de la Palenque?", "In which country are the Mayan ruins of Palenque?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 sta\u021Biunea Acapulco?", "In which country is the resort of Acapulco?"],
+    ["Din ce \u021Bar\u0103 era pictorul Diego Rivera?", "Which country was the painter Diego Rivera from?"],
+    ["Din ce \u021Bar\u0103 provine lupta \u201Elucha libre\u201D, cu lupt\u0103tori masca\u021Bi?", "Which country does \u201Clucha libre\u201D, wrestling with masked fighters, come from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 cenotele din Yucat\xE1n, pe\u0219teri cu ap\u0103 limpede?", "In which country are the cenotes of Yucat\xE1n, caves with clear water?"],
+    ["Din ce \u021Bar\u0103 este regizorul Guillermo del Toro?", "Which country is the director Guillermo del Toro from?"]
+  ],
+  CU: [
+    ["Ce \u021Bar\u0103 a condus Fidel Castro?", "Which country did Fidel Castro lead?"],
+    ["\xCEn ce \u021Bar\u0103 circul\u0103 pe str\u0103zile din Havana ma\u0219ini americane vechi, din anii \u201950?", "In which country do 1950s American cars still drive the streets of Havana?"],
+    ["Din ce \u021Bar\u0103 sunt cele mai faimoase trabucuri din lume?", "Which country are the world\u2019s most famous cigars from?"],
+    ["\xCEn ce \u021Bar\u0103 a avut loc invazia e\u0219uat\u0103 din Golful Porcilor, \xEEn 1961?", "In which country did the failed Bay of Pigs invasion take place, in 1961?"],
+    ["Din ce \u021Bar\u0103 era forma\u021Bia Buena Vista Social Club?", "Which country was the band Buena Vista Social Club from?"],
+    ["\xCEn ce \u021Bar\u0103 a locuit scriitorul Ernest Hemingway, l\xE2ng\u0103 Havana?", "In which country did the writer Ernest Hemingway live, near Havana?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Malec\xF3n, faleza din Havana?", "In which country is the Malec\xF3n, the seafront in Havana?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 plaja Varadero?", "In which country is Varadero beach?"]
+  ],
+  JM: [
+    ["Din ce \u021Bar\u0103 era muzicianul Bob Marley?", "Which country was the musician Bob Marley from?"],
+    ["Din ce \u021Bar\u0103 este sprinterul Usain Bolt?", "Which country is the sprinter Usain Bolt from?"],
+    ["Din ce \u021Bar\u0103 provine muzica reggae?", "Which country does reggae music come from?"],
+    ["Ce \u021Bar\u0103 tropical\u0103 a avut o echip\u0103 de bob la Olimpiada de iarn\u0103 din 1988, cea din filmul \u201ECool Runnings\u201D?", "Which tropical country had a bobsleigh team at the 1988 Winter Olympics, the one from the film \u201CCool Runnings\u201D?"]
+  ],
+  PA: [
+    ["Prin ce \u021Bar\u0103 trece canalul care leag\u0103 Oceanul Atlantic de Oceanul Pacific?", "Which country does the canal linking the Atlantic and Pacific Oceans cross?"]
+  ],
+  HT: [
+    ["Care \u021Bar\u0103 a devenit, \xEEn 1804, prima republic\u0103 condus\u0103 de fo\u0219ti sclavi?", "Which country became, in 1804, the first republic led by former slaves?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Citadela Laferri\xE8re, o fort\u0103rea\u021B\u0103 uria\u0219\u0103 pe v\xE2rful unui munte?", "In which country is the Citadelle Laferri\xE8re, a giant fortress on a mountaintop?"]
+  ],
+  DO: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 sta\u021Biunea Punta Cana?", "In which country is the Punta Cana resort?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Santo Domingo, cel mai vechi ora\u0219 fondat de europeni \xEEn Americi?", "In which country is Santo Domingo, the oldest city founded by Europeans in the Americas?"],
+    ["Din ce \u021Bar\u0103 este c\xE2nt\u0103re\u021Bul Juan Luis Guerra, regele bachatei?", "Which country is the singer Juan Luis Guerra, king of bachata, from?"]
+  ],
+  CR: [
+    ["Care \u021Bar\u0103 din America Central\u0103 nu mai are armat\u0103 din 1948?", "Which Central American country has had no army since 1948?"],
+    ["\xCEn ce \u021Bar\u0103 \xEE\u0219i spun oamenii \u201EPura vida!\u201D ca salut?", "In which country do people say \u201CPura vida!\u201D as a greeting?"]
+  ],
+  GT: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ruinele maya\u0219e de la Tikal?", "In which country are the Mayan ruins of Tikal?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Lacul Atitl\xE1n, \xEEnconjurat de vulcani?", "In which country is Lake Atitl\xE1n, surrounded by volcanoes?"]
+  ],
+  BZ: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Marea Gaur\u0103 Albastr\u0103, o groap\u0103 uria\u0219\u0103 \xEEn mare?", "In which country is the Great Blue Hole, a giant sinkhole in the sea?"]
+  ],
+  BS: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 plaja cu porcii care \xEEnoat\u0103, \xEEn insulele Exuma?", "In which country is the beach with swimming pigs, in the Exuma islands?"]
+  ],
+  HN: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ruinele maya\u0219e de la Cop\xE1n?", "In which country are the Mayan ruins of Cop\xE1n?"]
+  ],
+  NI: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 insula Ometepe, format\u0103 din doi vulcani \xEEntr-un lac?", "In which country is Ometepe Island, formed by two volcanoes in a lake?"]
+  ],
+  SV: [
+    ["Care e cea mai mic\u0103 \u021Bar\u0103 ca suprafa\u021B\u0103 din America Central\u0103 continental\u0103?", "Which is the smallest country by area in mainland Central America?"]
+  ],
+  BR: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 statuia lui Hristos M\xE2ntuitorul de la Rio?", "In which country is the Christ the Redeemer statue in Rio?"],
+    ["Din ce \u021Bar\u0103 era fotbalistul Pel\xE9?", "Which country was the footballer Pel\xE9 from?"],
+    ["\xCEn ce \u021Bar\u0103 are loc Carnavalul de la Rio?", "In which country is the Rio Carnival held?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 plaja Copacabana?", "In which country is Copacabana Beach?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 cea mai mare parte a p\u0103durii amazoniene?", "In which country is most of the Amazon rainforest?"],
+    ["Din ce \u021Bar\u0103 este fotbalistul Neymar?", "Which country is the footballer Neymar from?"],
+    ["Din ce \u021Bar\u0103 este fotbalistul Ronaldinho?", "Which country is the footballer Ronaldinho from?"],
+    ["Din ce \u021Bar\u0103 provine dansul samba?", "Which country does the samba dance come from?"],
+    ["Care e singura \u021Bar\u0103 din America de Sud unde se vorbe\u0219te portugheza?", "Which is the only country in South America where Portuguese is spoken?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 muntele C\u0103p\u0103\u021B\xE2na de Zah\u0103r, de la Rio?", "In which country is Sugarloaf Mountain, in Rio?"],
+    ["Din ce \u021Bar\u0103 era pilotul de Formula 1 Ayrton Senna?", "Which country was the Formula 1 driver Ayrton Senna from?"],
+    ["Care \u021Bar\u0103 e cel mai mare produc\u0103tor de cafea din lume?", "Which country is the world\u2019s largest coffee producer?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Catedrala din Bras\xEDlia, proiectat\u0103 de Oscar Niemeyer?", "In which country is the Cathedral of Bras\xEDlia, designed by Oscar Niemeyer?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 cartierul colorat Pelourinho, din Salvador da Bahia?", "In which country is the colourful Pelourinho district, in Salvador da Bahia?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Teatrul Amazonas, din ora\u0219ul Manaus, din mijlocul junglei?", "In which country is the Amazon Theatre, in Manaus, in the middle of the jungle?"],
+    ["Din ce \u021Bar\u0103 este fotbalistul Kak\xE1?", "Which country is the footballer Kak\xE1 from?"],
+    ["Din ce \u021Bar\u0103 este fotomodelul Gisele B\xFCndchen?", "Which country is the model Gisele B\xFCndchen from?"],
+    ["Din ce \u021Bar\u0103 este scriitorul Paulo Coelho, autorul c\u0103r\u021Bii \u201EAlchimistul\u201D?", "Which country is the writer Paulo Coelho, author of \u201CThe Alchemist\u201D, from?"],
+    ["Din ce \u021Bar\u0103 provine capoeira, un amestec de lupt\u0103 \u0219i dans?", "Which country does capoeira, a mix of martial art and dance, come from?"],
+    ["Ce \u021Bar\u0103 a c\xE2\u0219tigat Campionatul Mondial de fotbal de cele mai multe ori, de cinci ori?", "Which country has won the FIFA World Cup the most times, five times?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Len\xE7\xF3is Maranhenses, dunele albe cu lacuri albastre \xEEntre ele?", "In which country are the Len\xE7\xF3is Maranhenses, white dunes with blue lagoons between them?"]
+  ],
+  AR: [
+    ["Din ce \u021Bar\u0103 este fotbalistul Lionel Messi?", "Which country is the footballer Lionel Messi from?"],
+    ["Din ce \u021Bar\u0103 era fotbalistul Diego Maradona?", "Which country was the footballer Diego Maradona from?"],
+    ["Din ce \u021Bar\u0103 era Papa Francisc?", "Which country was Pope Francis from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ghe\u021Barul Perito Moreno?", "In which country is the Perito Moreno Glacier?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut revolu\u021Bionarul Che Guevara?", "In which country was the revolutionary Che Guevara born?"],
+    ["Eva Per\xF3n, \u201EEvita\u201D, a fost prima doamn\u0103 a c\u0103rei \u021B\u0103ri?", "Eva Per\xF3n, \u201CEvita\u201D, was first lady of which country?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Ushuaia, numit \u201Eora\u0219ul de la cap\u0103tul lumii\u201D?", "In which country is Ushuaia, called \u201Cthe city at the end of the world\u201D?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Obeliscul din Buenos Aires?", "In which country is the Obelisk of Buenos Aires?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 teatrul de oper\u0103 Col\xF3n, din Buenos Aires?", "In which country is the Teatro Col\xF3n opera house, in Buenos Aires?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 strada colorat\u0103 Caminito, din cartierul La Boca?", "In which country is the colourful Caminito street, in the La Boca district?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Aconcagua, cel mai \xEEnalt munte din America?", "In which country is Aconcagua, the highest mountain in the Americas?"],
+    ["Din ce \u021Bar\u0103 era pilotul de Formula 1 Juan Manuel Fangio?", "Which country was the Formula 1 driver Juan Manuel Fangio from?"],
+    ["Ce \u021Bar\u0103 a c\xE2\u0219tigat Campionatul Mondial de fotbal din 2022, cu Messi?", "Which country won the 2022 FIFA World Cup, with Messi?"],
+    ["Din ce \u021Bar\u0103 este tenismena Gabriela Sabatini?", "Which country is the tennis player Gabriela Sabatini from?"]
+  ],
+  PE: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Machu Picchu?", "In which country is Machu Picchu?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Liniile Nazca, desene uria\u0219e \xEEn de\u0219ert?", "In which country are the Nazca Lines, giant drawings in the desert?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul Cusco, fosta capital\u0103 a inca\u0219ilor?", "In which country is Cusco, the former capital of the Incas?"],
+    ["Din ce \u021Bar\u0103 vine ursule\u021Bul Paddington, potrivit pove\u0219tii?", "Which country does Paddington Bear come from, according to the story?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Muntele Curcubeu (Vinicunca), cu dungi colorate?", "In which country is Rainbow Mountain (Vinicunca), with its coloured stripes?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 oaza Huacachina, \xEEnconjurat\u0103 de dune?", "In which country is the Huacachina oasis, surrounded by dunes?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 zidurile inca\u0219e de la Sacsayhuam\xE1n?", "In which country are the Inca walls of Sacsayhuam\xE1n?"]
+  ],
+  CL: [
+    ["Din ce \u021Bar\u0103 face parte Insula Pa\u0219telui, cu statuile Moai?", "Which country does Easter Island, with its Moai statues, belong to?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 de\u0219ertul Atacama, unul dintre cele mai uscate locuri de pe P\u0103m\xE2nt?", "In which country is the Atacama Desert, one of the driest places on Earth?"],
+    ["Din ce \u021Bar\u0103 era poetul Pablo Neruda?", "Which country was the poet Pablo Neruda from?"],
+    ["Care e cea mai lung\u0103 \u0219i \xEEngust\u0103 \u021Bar\u0103 din lume?", "Which is the longest and narrowest country in the world?"],
+    ["Din ce \u021Bar\u0103 este fotbalistul Alexis S\xE1nchez?", "Which country is the footballer Alexis S\xE1nchez from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Parcul Na\u021Bional Torres del Paine?", "In which country is Torres del Paine National Park?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul-port colorat Valpara\xEDso?", "In which country is the colourful port city of Valpara\xEDso?"]
+  ],
+  CO: [
+    ["Din ce \u021Bar\u0103 este c\xE2nt\u0103rea\u021Ba Shakira?", "Which country is the singer Shakira from?"],
+    ["Din ce \u021Bar\u0103 era scriitorul Gabriel Garc\xEDa M\xE1rquez, autorul romanului \u201EUn veac de singur\u0103tate\u201D?", "Which country was the writer Gabriel Garc\xEDa M\xE1rquez, author of \u201COne Hundred Years of Solitude\u201D, from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul colonial Cartagena de Indias?", "In which country is the colonial city of Cartagena de Indias?"],
+    ["Din ce \u021Bar\u0103 este fotbalistul James Rodr\xEDguez?", "Which country is the footballer James Rodr\xEDguez from?"],
+    ["Juan Valdez, cu cat\xE2rul lui, e simbolul cafelei din ce \u021Bar\u0103?", "Juan Valdez, with his mule, is the symbol of coffee from which country?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Catedrala de Sare de la Zipaquir\xE1, construit\u0103 \xEEntr-o min\u0103?", "In which country is the Salt Cathedral of Zipaquir\xE1, built inside a mine?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Ca\xF1o Cristales, \u201Er\xE2ul curcubeu\u201D?", "In which country is Ca\xF1o Cristales, \u201Cthe river of five colours\u201D?"],
+    ["Din ce \u021Bar\u0103 era pictorul Fernando Botero, cu personajele lui rotunjoare?", "Which country was the painter Fernando Botero, with his plump figures, from?"],
+    ["Din ce \u021Bar\u0103 este c\xE2nt\u0103re\u021Bul J Balvin?", "Which country is the singer J Balvin from?"]
+  ],
+  VE: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Salto \xC1ngel, cea mai \xEEnalt\u0103 cascad\u0103 din lume?", "In which country is Angel Falls, the highest waterfall in the world?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Sim\xF3n Bol\xEDvar, eliberatorul Americii de Sud?", "In which country was Sim\xF3n Bol\xEDvar, the liberator of South America, born?"]
+  ],
+  EC: [
+    ["Din ce \u021Bar\u0103 fac parte Insulele Gal\xE1pagos?", "Which country do the Gal\xE1pagos Islands belong to?"],
+    ["\xCEn ce \u021Bar\u0103 se fac de fapt p\u0103l\u0103riile Panama?", "In which country are Panama hats actually made?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 vulcanul Chimborazo?", "In which country is the Chimborazo volcano?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 monumentul Mitad del Mundo, \u201EMijlocul Lumii\u201D?", "In which country is the Mitad del Mundo monument, \u201Cthe Middle of the World\u201D?"]
+  ],
+  BO: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Salar de Uyuni, cel mai mare de\u0219ert de sare din lume?", "In which country is the Salar de Uyuni, the largest salt flat in the world?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 La Paz, cel mai \xEEnalt ora\u0219-capital\u0103 din lume?", "In which country is La Paz, the highest capital city in the world?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul Potos\xED, cu mina de argint a \u201EMuntelui Bogat\u201D?", "In which country is Potos\xED, with the silver mine of the \u201CRich Mountain\u201D?"]
+  ],
+  UY: [
+    ["Ce \u021Bar\u0103 a g\u0103zduit \u0219i a c\xE2\u0219tigat primul Campionat Mondial de fotbal, \xEEn 1930?", "Which country hosted and won the first FIFA World Cup, in 1930?"],
+    ["Din ce \u021Bar\u0103 este Luis Su\xE1rez, atacantul care a jucat la Liverpool \u0219i Barcelona?", "Which country is Luis Su\xE1rez, the striker who played for Liverpool and Barcelona, from?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 sta\u021Biunea Punta del Este, cu sculptura m\xE2inii ie\u0219ite din nisip?", "In which country is the resort of Punta del Este, with the sculpture of a hand rising from the sand?"]
+  ],
+  GY: [
+    ["Care e singura \u021Bar\u0103 din America de Sud cu limba oficial\u0103 engleza?", "Which is the only country in South America with English as its official language?"]
+  ],
+  SR: [
+    ["Care \u021Bar\u0103 din America de Sud are ca limb\u0103 oficial\u0103 neerlandeza?", "Which South American country has Dutch as its official language?"]
+  ],
+  PY: [
+    ["Care \u021Bar\u0103 din America de Sud nu are ie\u0219ire la mare, \xEEn afar\u0103 de Bolivia?", "Apart from Bolivia, which South American country is landlocked?"]
+  ],
+  BJ: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Ganvi\xE9, satul construit pe piloni deasupra unui lac?", "In which country is Ganvi\xE9, the village built on stilts above a lake?"]
+  ]
+};
+
 // src/moderation.js
 var SUBSTRINGS = [
   // engleză
@@ -2535,8 +3712,8 @@ function isInappropriateName(name) {
 }
 
 // src/validation.js
-var POOLS = Object.fromEntries(Object.keys(REGIONS).map((r) => [r, poolFor(countries_default, r)])), POOLS_BY_MODE = Object.fromEntries(
-  Object.keys(MODES).map((m) => [m, Object.fromEntries(Object.keys(REGIONS).map((r) => [r, poolFor(countries_default, r, m)]))])
+var TRIVIA_CODES = new Set(Object.keys(trivia_default).filter((code) => trivia_default[code]?.length)), POOLS = Object.fromEntries(Object.keys(REGIONS).map((r) => [r, poolFor(countries_default, r)])), POOLS_BY_MODE = Object.fromEntries(
+  Object.keys(MODES).map((m) => [m, Object.fromEntries(Object.keys(REGIONS).map((r) => [r, poolFor(countries_default, r, m, TRIVIA_CODES)]))])
 ), poolOf = (region, mode = "countries") => POOLS_BY_MODE[mode]?.[region] ?? POOLS[region], isRegion = (r) => typeof r == "string" && Object.hasOwn(REGIONS, r), MIN_SECONDS_PER_QUESTION = 0.5, MIN_ANSWER_SECONDS = 0.25, MAX_ANSWER_SECONDS = 3600, CLOCK_TOLERANCE = 0.9, fail = (error, status = 400) => ({ ok: !1, error, status }), INVISIBLE = /[\u0000-\u001f\u007f-\u009f­​-‏‪-‮⁠-⁩﻿]/g;
 function cleanName(raw) {
   return typeof raw != "string" ? "" : raw.normalize("NFC").replace(INVISIBLE, "").replace(/\s+/g, " ").trim();

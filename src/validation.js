@@ -4,12 +4,16 @@
 // e recalculat cu aceeași formulă ca în joc (timp și greșeli). Timpii
 // declarați nu pot însuma mai mult decât a durat de fapt sesiunea pe server.
 import COUNTRIES from './data/countries.json' with { type: 'json' };
+import TRIVIA from '../public/trivia.json' with { type: 'json' };
 import { MAX_WRONG, pointsFor, NAME_MAX_LENGTH, REGIONS, MODES, poolFor, boardKey } from './config.js';
 import { isInappropriateName } from './moderation.js';
 
+// Țările care au întrebări de trivia (modul „Trivia”). O țară nouă adăugată în trivia.json
+// apare în jocurile cu server după ce serverul/Worker-ul e actualizat.
+const TRIVIA_CODES = new Set(Object.keys(TRIVIA).filter((code) => TRIVIA[code]?.length));
 export const POOLS = Object.fromEntries(Object.keys(REGIONS).map((r) => [r, poolFor(COUNTRIES, r)]));
 const POOLS_BY_MODE = Object.fromEntries(
-  Object.keys(MODES).map((m) => [m, Object.fromEntries(Object.keys(REGIONS).map((r) => [r, poolFor(COUNTRIES, r, m)]))]),
+  Object.keys(MODES).map((m) => [m, Object.fromEntries(Object.keys(REGIONS).map((r) => [r, poolFor(COUNTRIES, r, m, TRIVIA_CODES)]))]),
 );
 // Țările din care se aleg întrebările unui joc (pentru un continent și un mod de joc)
 export const poolOf = (region, mode = 'countries') => POOLS_BY_MODE[mode]?.[region] ?? POOLS[region];

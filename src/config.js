@@ -1,7 +1,6 @@
 // Setările jocului: lungimea unei sesiuni și formula de punctaj.
 // Fișierul e folosit și de server, ca să verifice scorurile trimise.
 import { CAPITALS, OTHER_CAPITALS } from './capitals.js';
-import { TRIVIA } from './trivia.js';
 
 // Câte țări are o sesiune, dacă regiunea nu spune altfel (vezi `questions` în REGIONS)
 export const QUESTIONS_PER_GAME = 20;
@@ -68,13 +67,14 @@ export const BOARDS = Object.fromEntries(
 
 // Țările care se joacă într-o regiune: cele din regiune care nu sunt prea mici pe harta ei.
 // La modul „Capitală” rămân doar țările care au capitala trecută în src/capitals.js,
-// iar la modul „Trivia” doar cele care au întrebări în src/trivia.js.
-export const poolFor = (countries, regionId, mode = DEFAULT_MODE) =>
+// iar la modul „Trivia” doar cele care au întrebări în public/trivia.json (`triviaCodes`:
+// codurile țărilor din fișier; serverul le citește la pornire, jocul când începe un joc Trivia).
+export const poolFor = (countries, regionId, mode = DEFAULT_MODE, triviaCodes = new Set()) =>
   countries.filter(
     (c) =>
       (regionId === 'world' ? !c.tinyOnWorld : c.region === regionId && !c.tinyOnContinent) &&
       (mode !== 'capitals' || Boolean(CAPITALS[c.code])) &&
-      (mode !== 'trivia' || Boolean(TRIVIA[c.code])),
+      (mode !== 'trivia' || triviaCodes.has(c.code)),
   );
 
 // Numărul de întrebări pentru o regiune (niciodată mai multe decât țările din joc)

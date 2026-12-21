@@ -10,7 +10,7 @@ import {
 import { WIDTH, HEIGHT, featureKey, pathFor } from './geo.js';
 import { fetchLeaderboard, submitScore, createGame, reportFinished } from './leaderboard.js';
 import { isInappropriateName } from './moderation.js';
-import { TRIVIA } from './trivia.js';
+import { loadTrivia, pickQuestion } from './trivia.js';
 import { LANGS, lang, setLang, t, locale, countryName, capitalName, applyStatic, serverMessage } from './i18n.js';
 import './style.css';
 
@@ -205,10 +205,9 @@ const modeCaption = (m) => t(MODE_CAPTION_KEY[m] ?? 'hud.find');
 // întâmplare dintre cele ale țării (în limba aleasă)
 function questionText(c, m) {
   if (m === 'capitals') return capitalName(c.code);
-  if (m === 'trivia' && TRIVIA[c.code]) {
-    const list = TRIVIA[c.code];
-    const [ro, en] = list[Math.floor(Math.random() * list.length)];
-    return lang === 'en' ? en : ro;
+  if (m === 'trivia') {
+    const q = pickQuestion(game?.trivia, c.code);
+    if (q) return lang === 'en' ? q[1] : q[0];
   }
   return countryName(c);
 }
@@ -322,10 +321,14 @@ async function startGame() {
   const startButtons = ['btn-start', 'btn-again', 'btn-board-play'].map($);
   startButtons.forEach((b) => (b.disabled = true));
   const playMode = mode;
-  const pool = poolFor(COUNTRIES, region, playMode); // pe hartă se poate da click pe toate țările, ca la modul „Țara”
   let id = null;
   let queue;
+  let trivia = null;
   try {
+    // La modul „Trivia”, întrebările se descarcă din public/trivia.json (o singură dată)
+    if (playMode === 'trivia') trivia = await loadTrivia();
+    // Pe hartă se poate da click pe toate țările, ca la modul „Țara”
+    const pool = poolFor(COUNTRIES, region, playMode, new Set(trivia ? Object.keys(trivia) : []));
     // Cu server: serverul alege țările, ca scorul să poată fi verificat la salvare
     const session = await createGame(region, playMode);
     if (session) {
@@ -348,6 +351,7 @@ async function startGame() {
   closeMistake({ silent: true });
   game = {
     id,
+    trivia, // întrebările de trivia (doar la modul „Trivia”)
     region,
     mode: playMode,
     queue,
