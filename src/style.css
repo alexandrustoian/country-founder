@@ -88,7 +88,10 @@ button { font: inherit; color: inherit; }
   stroke-linejoin: round; transition: fill 0.2s var(--ease);
 }
 .country.playable { cursor: default; }
-.country.playable:hover { fill: var(--land-hover); }
+/* Evidențierea la hover doar cu mouse-ul: pe ecranele tactile, Safari ar transforma prima atingere în „hover” */
+@media (hover: hover) and (pointer: fine) {
+  .country.playable:hover { fill: var(--land-hover); }
+}
 .country.other { fill: var(--land-other); stroke: color-mix(in srgb, var(--border) 45%, transparent); pointer-events: none; }
 .country.correct, .country.correct:hover { fill: var(--correct); stroke: var(--correct-border); }
 .country.wrong { fill: var(--red) !important; transition: none; }
