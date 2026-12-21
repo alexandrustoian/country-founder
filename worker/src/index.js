@@ -10,7 +10,8 @@
 //   POST /api/games/finish  { gameId }                         -> { ok } (doar pentru statistici)
 //   POST /api/scores        { gameId, name, score, answers }   -> { id, rank, total, top }
 //   GET  /api/leaderboard?region=europe&mode=capitals&limit=10 -> { top, total, mode }
-//   (mode: „countries” = ghicești după numele țării, implicit; „capitals” = după capitală)
+//   (mode: „countries” = ghicești după numele țării, implicit; „capitals” = după capitală;
+//    „trivia” = după o întrebare de cultură generală)
 //
 // Setări în Cloudflare (Settings -> Variables and Secrets):
 //   GITHUB_TOKEN     (secret, obligatoriu) cheie GitHub cu drept Contents: Read and write

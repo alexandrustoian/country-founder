@@ -182,6 +182,201 @@ var CAPITALS = {
   ZW: "Harare"
 };
 
+// src/trivia.js
+var TRIVIA = {
+  // ---------- Europa ----------
+  AT: [
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Mozart?", "In which country was Mozart born?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Palatul Sch\xF6nbrunn?", "In which country is Sch\xF6nbrunn Palace?"]
+  ],
+  DE: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Poarta Brandenburg?", "In which country is the Brandenburg Gate?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Beethoven?", "In which country was Beethoven born?"]
+  ],
+  FR: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Turnul Eiffel?", "In which country is the Eiffel Tower?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 muzeul Luvru, unde e expus\u0103 Mona Lisa?", "In which country is the Louvre, home of the Mona Lisa?"]
+  ],
+  IT: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Colosseumul?", "In which country is the Colosseum?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Turnul \xEEnclinat din Pisa?", "In which country is the Leaning Tower of Pisa?"]
+  ],
+  ES: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 biserica Sagrada Fam\xEDlia?", "In which country is the Sagrada Fam\xEDlia church?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 palatul Alhambra?", "In which country is the Alhambra palace?"]
+  ],
+  PT: [
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Cristiano Ronaldo?", "In which country was Cristiano Ronaldo born?"],
+    ["Din ce \u021Bar\u0103 vine vinul de Porto?", "Which country does port wine come from?"]
+  ],
+  GB: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 turnul cu ceasul Big Ben?", "In which country is the Big Ben clock tower?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 monumentul de piatr\u0103 Stonehenge?", "In which country is Stonehenge?"]
+  ],
+  IE: [["Sf\xE2ntul Patrick este sf\xE2ntul patron al c\u0103rei \u021B\u0103ri?", "Saint Patrick is the patron saint of which country?"]],
+  GR: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Acropola?", "In which country is the Acropolis?"],
+    ["\xCEn ce \u021Bar\u0103 au avut loc Jocurile Olimpice antice?", "In which country were the ancient Olympic Games held?"]
+  ],
+  NL: [
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut pictorul Vincent van Gogh?", "In which country was the painter Vincent van Gogh born?"],
+    ["Care \u021Bar\u0103 e cunoscut\u0103 pentru morile de v\xE2nt \u0219i c\xE2mpurile de lalele?", "Which country is famous for windmills and tulip fields?"]
+  ],
+  BE: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Atomium, cl\u0103direa \xEEn form\u0103 de atom?", "In which country is the Atomium, the atom-shaped building?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 statuia Manneken Pis?", "In which country is the Manneken Pis statue?"]
+  ],
+  CH: [["Din ce \u021Bar\u0103 este tenismanul Roger Federer?", "Which country is the tennis player Roger Federer from?"]],
+  SE: [
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Alfred Nobel, cel care a creat Premiile Nobel?", "In which country was Alfred Nobel, founder of the Nobel Prizes, born?"],
+    ["Din ce \u021Bar\u0103 este forma\u021Bia ABBA?", "Which country is the band ABBA from?"]
+  ],
+  NO: [["Din ce \u021Bar\u0103 era Edvard Munch, pictorul tabloului \u201E\u021Aip\u0103tul\u201D?", "Which country was Edvard Munch, painter of \u201CThe Scream\u201D, from?"]],
+  DK: [
+    ["\xCEn ce \u021Bar\u0103 au fost inventate juc\u0103riile LEGO?", "In which country were LEGO toys invented?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Hans Christian Andersen, autorul \u201EMicii sirene\u201D?", "In which country was Hans Christian Andersen, author of \u201CThe Little Mermaid\u201D, born?"]
+  ],
+  FI: [["\xCEn ce \u021Bar\u0103 se afl\u0103 Rovaniemi, \u201Eora\u0219ul lui Mo\u0219 Cr\u0103ciun\u201D?", "In which country is Rovaniemi, \u201Cthe home town of Santa Claus\u201D?"]],
+  IS: [["Care \u021Bar\u0103 insular\u0103 e numit\u0103 \u201E\u021Bara ghe\u021Bii \u0219i a focului\u201D?", "Which island country is called \u201Cthe land of fire and ice\u201D?"]],
+  PL: [
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut compozitorul Fr\xE9d\xE9ric Chopin?", "In which country was the composer Fr\xE9d\xE9ric Chopin born?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Marie Curie?", "In which country was Marie Curie born?"]
+  ],
+  CZ: [["Din ce \u021Bar\u0103 vine berea Pilsner, dup\u0103 ora\u0219ul Plze\u0148?", "Which country does Pilsner beer, named after the city of Plze\u0148, come from?"]],
+  HU: [["\xCEn ce \u021Bar\u0103 a fost inventat cubul Rubik?", "In which country was the Rubik\u2019s Cube invented?"]],
+  RO: [
+    ["\xCEn ce \u021Bar\u0103 a domnit Mihai Viteazul?", "In which country did Michael the Brave rule?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Castelul Bran, cunoscut drept \u201ECastelul lui Dracula\u201D?", "In which country is Bran Castle, known as \u201CDracula\u2019s Castle\u201D?"]
+  ],
+  BG: [["\xCEn ce \u021Bar\u0103 se afl\u0103 M\u0103n\u0103stirea Rila?", "In which country is the Rila Monastery?"]],
+  RU: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Kremlinul?", "In which country is the Kremlin?"],
+    ["\xCEn ce \u021Bar\u0103 s-a n\u0103scut scriitorul Lev Tolstoi?", "In which country was the writer Leo Tolstoy born?"]
+  ],
+  UA: [["\xCEn ce \u021Bar\u0103 se afl\u0103 centrala nuclear\u0103 de la Cernob\xEEl?", "In which country is the Chernobyl nuclear power plant?"]],
+  HR: [["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul medieval Dubrovnik?", "In which country is the medieval city of Dubrovnik?"]],
+  RS: [["Din ce \u021Bar\u0103 este tenismanul Novak Djokovic?", "Which country is the tennis player Novak Djokovic from?"]],
+  SI: [["\xCEn ce \u021Bar\u0103 se afl\u0103 Lacul Bled, cu bisericu\u021Ba de pe insul\u0103?", "In which country is Lake Bled, with the little church on its island?"]],
+  BA: [["\xCEn ce \u021Bar\u0103 se afl\u0103 Podul Vechi din Mostar?", "In which country is the Old Bridge of Mostar?"]],
+  AL: [["Skanderbeg este eroul na\u021Bional al c\u0103rei \u021B\u0103ri?", "Skanderbeg is the national hero of which country?"]],
+  CY: [["Pe insula c\u0103rei \u021B\u0103ri s-a n\u0103scut zei\u021Ba Afrodita, dup\u0103 legend\u0103?", "On which country\u2019s island was the goddess Aphrodite born, according to legend?"]],
+  // ---------- Asia ----------
+  CN: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Marele Zid?", "In which country is the Great Wall?"],
+    ["\xCEn ce \u021Bar\u0103 tr\u0103iesc \xEEn s\u0103lb\u0103ticie ur\u0219ii panda uria\u0219i?", "In which country do giant pandas live in the wild?"]
+  ],
+  JP: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Muntele Fuji?", "In which country is Mount Fuji?"],
+    ["Din ce \u021Bar\u0103 vine sushi?", "Which country does sushi come from?"]
+  ],
+  IN: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Taj Mahal?", "In which country is the Taj Mahal?"],
+    ["Mahatma Gandhi a luptat pentru independen\u021Ba c\u0103rei \u021B\u0103ri?", "Mahatma Gandhi fought for the independence of which country?"]
+  ],
+  NP: [["\xCEn ce \u021Bar\u0103 s-a n\u0103scut Buddha?", "In which country was Buddha born?"]],
+  MN: [["\xCEn ce \u021Bar\u0103 de azi s-a n\u0103scut Ginghis Han?", "In which present-day country was Genghis Khan born?"]],
+  KR: [["Din ce \u021Bar\u0103 este forma\u021Bia K-pop BTS?", "Which country is the K-pop band BTS from?"]],
+  KP: [["Ce \u021Bar\u0103 conduce Kim Jong-un?", "Which country does Kim Jong-un lead?"]],
+  TH: [["Ce \u021Bar\u0103 se numea \xEEn trecut Siam?", "Which country used to be called Siam?"]],
+  VN: [["\xCEn ce \u021Bar\u0103 se afl\u0103 Golful Ha Long?", "In which country is Ha Long Bay?"]],
+  KH: [["\xCEn ce \u021Bar\u0103 se afl\u0103 templul Angkor Wat?", "In which country is the Angkor Wat temple?"]],
+  ID: [["Din ce \u021Bar\u0103 face parte insula Bali?", "Which country is the island of Bali part of?"]],
+  MY: [["\xCEn ce \u021Bar\u0103 se afl\u0103 Turnurile Petronas?", "In which country are the Petronas Towers?"]],
+  AE: [["\xCEn ce \u021Bar\u0103 se afl\u0103 Burj Khalifa, cea mai \xEEnalt\u0103 cl\u0103dire din lume?", "In which country is the Burj Khalifa, the tallest building in the world?"]],
+  SA: [["\xCEn ce \u021Bar\u0103 se afl\u0103 Mecca?", "In which country is Mecca?"]],
+  JO: [["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul antic Petra, s\u0103pat \xEEn st\xE2nc\u0103?", "In which country is Petra, the ancient city carved into rock?"]],
+  TR: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Hagia Sofia?", "In which country is the Hagia Sophia?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 ruinele cet\u0103\u021Bii Troia?", "In which country are the ruins of Troy?"]
+  ],
+  IR: [["Ce \u021Bar\u0103 se numea \xEEn trecut Persia?", "Which country used to be called Persia?"]],
+  IQ: [["\xCEn ce \u021Bar\u0103 se afl\u0103 ruinele Babilonului?", "In which country are the ruins of Babylon?"]],
+  LK: [["Ce \u021Bar\u0103, faimoas\u0103 pentru ceai, se numea \xEEn trecut Ceylon?", "Which country, famous for its tea, used to be called Ceylon?"]],
+  QA: [["Ce \u021Bar\u0103 a g\u0103zduit Campionatul Mondial de fotbal din 2022?", "Which country hosted the 2022 FIFA World Cup?"]],
+  KZ: [["\xCEn ce \u021Bar\u0103 se afl\u0103 cosmodromul Baikonur, de unde a zburat Iuri Gagarin?", "In which country is the Baikonur Cosmodrome, where Yuri Gagarin launched from?"]],
+  UZ: [["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul Samarkand, de pe Drumul M\u0103t\u0103sii?", "In which country is Samarkand, the Silk Road city?"]],
+  LB: [["Ce \u021Bar\u0103 are un cedru pe drapel?", "Which country has a cedar tree on its flag?"]],
+  TW: [["\xCEn ce \u021Bar\u0103 se afl\u0103 zg\xE2rie-norul Taipei 101?", "In which country is the Taipei 101 skyscraper?"]],
+  // ---------- Africa ----------
+  EG: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 piramidele de la Giza?", "In which country are the Pyramids of Giza?"],
+    ["Faraonul Tutankhamon a domnit \xEEn ce \u021Bar\u0103?", "In which country did the pharaoh Tutankhamun rule?"]
+  ],
+  ZA: [
+    ["Nelson Mandela a fost pre\u0219edintele c\u0103rei \u021B\u0103ri?", "Nelson Mandela was president of which country?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Capul Bunei Speran\u021Be?", "In which country is the Cape of Good Hope?"]
+  ],
+  KE: [["\xCEn ce \u021Bar\u0103 se afl\u0103 rezerva\u021Bia Masai Mara, faimoas\u0103 pentru safari?", "In which country is the Maasai Mara reserve, famous for safaris?"]],
+  TZ: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Muntele Kilimanjaro, cel mai \xEEnalt din Africa?", "In which country is Mount Kilimanjaro, the highest in Africa?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Parcul Na\u021Bional Serengeti?", "In which country is Serengeti National Park?"]
+  ],
+  MA: [["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ele Marrakech \u0219i Casablanca?", "In which country are the cities of Marrakesh and Casablanca?"]],
+  TN: [["\xCEn ce \u021Bar\u0103 se afl\u0103 ruinele Cartaginei?", "In which country are the ruins of Carthage?"]],
+  DZ: [["Care e cea mai mare \u021Bar\u0103 din Africa ca suprafa\u021B\u0103?", "Which is the largest country in Africa by area?"]],
+  NG: [["Care e cea mai populat\u0103 \u021Bar\u0103 din Africa?", "Which is the most populous country in Africa?"]],
+  ET: [["\xCEn ce \u021Bar\u0103 \xEE\u0219i are originea cafeaua?", "In which country did coffee originate?"]],
+  MG: [["Pe ce insul\u0103-\u021Bar\u0103 tr\u0103iesc lemurii \xEEn s\u0103lb\u0103ticie?", "On which island country do lemurs live in the wild?"]],
+  GH: [["Ce \u021Bar\u0103 african\u0103 se numea \xEEn trecut Coasta de Aur?", "Which African country used to be called the Gold Coast?"]],
+  SN: [["\xCEn capitala c\u0103rei \u021B\u0103ri, Dakar, se termina faimosul raliu Paris\u2013Dakar?", "In which country\u2019s capital, Dakar, did the famous Paris\u2013Dakar Rally end?"]],
+  CD: [["Ce \u021Bar\u0103 se numea \xEEn trecut Zair?", "Which country used to be called Zaire?"]],
+  LY: [["Ce \u021Bar\u0103 a condus Muammar Gaddafi?", "Which country did Muammar Gaddafi rule?"]],
+  SD: [["\xCEn ce \u021Bar\u0103 se unesc Nilul Alb \u0219i Nilul Albastru?", "In which country do the White Nile and the Blue Nile meet?"]],
+  CM: [["Din ce \u021Bar\u0103 este fotbalistul Samuel Eto\u2019o?", "Which country is the footballer Samuel Eto\u2019o from?"]],
+  CI: [["Din ce \u021Bar\u0103 este fotbalistul Didier Drogba?", "Which country is the footballer Didier Drogba from?"]],
+  BW: [["\xCEn ce \u021Bar\u0103 se afl\u0103 Delta Okavango?", "In which country is the Okavango Delta?"]],
+  ML: [["\xCEn ce \u021Bar\u0103 se afl\u0103 ora\u0219ul legendar Timbuktu?", "In which country is the legendary city of Timbuktu?"]],
+  SO: [["Care \u021Bar\u0103 are cel mai lung \u021B\u0103rm de pe continentul african?", "Which country has the longest coastline on mainland Africa?"]],
+  // ---------- America de Nord ----------
+  US: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Statuia Libert\u0103\u021Bii?", "In which country is the Statue of Liberty?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Hollywood?", "In which country is Hollywood?"]
+  ],
+  CA: [
+    ["Ce \u021Bar\u0103 are o frunz\u0103 de ar\u021Bar pe drapel?", "Which country has a maple leaf on its flag?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Turnul CN din Toronto?", "In which country is the CN Tower in Toronto?"]
+  ],
+  MX: [["\xCEn ce \u021Bar\u0103 se afl\u0103 piramida maya\u0219\u0103 Chich\xE9n Itz\xE1?", "In which country is the Mayan pyramid of Chich\xE9n Itz\xE1?"]],
+  CU: [["Ce \u021Bar\u0103 a condus Fidel Castro?", "Which country did Fidel Castro lead?"]],
+  JM: [
+    ["Din ce \u021Bar\u0103 era muzicianul Bob Marley?", "Which country was the musician Bob Marley from?"],
+    ["Din ce \u021Bar\u0103 este sprinterul Usain Bolt?", "Which country is the sprinter Usain Bolt from?"]
+  ],
+  PA: [["Prin ce \u021Bar\u0103 trece canalul care leag\u0103 Oceanul Atlantic de Oceanul Pacific?", "Which country does the canal linking the Atlantic and Pacific Oceans cross?"]],
+  HT: [["Care \u021Bar\u0103 a devenit, \xEEn 1804, prima republic\u0103 condus\u0103 de fo\u0219ti sclavi?", "Which country became, in 1804, the first republic led by former slaves?"]],
+  DO: [["\xCEn ce \u021Bar\u0103 se afl\u0103 sta\u021Biunea Punta Cana?", "In which country is the Punta Cana resort?"]],
+  CR: [["Care \u021Bar\u0103 din America Central\u0103 nu mai are armat\u0103 din 1948?", "Which Central American country has had no army since 1948?"]],
+  GT: [["\xCEn ce \u021Bar\u0103 se afl\u0103 ruinele maya\u0219e de la Tikal?", "In which country are the Mayan ruins of Tikal?"]],
+  // ---------- America de Sud ----------
+  BR: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 statuia lui Hristos M\xE2ntuitorul de la Rio?", "In which country is the Christ the Redeemer statue in Rio?"],
+    ["Din ce \u021Bar\u0103 era fotbalistul Pel\xE9?", "Which country was the footballer Pel\xE9 from?"]
+  ],
+  AR: [
+    ["Din ce \u021Bar\u0103 este fotbalistul Lionel Messi?", "Which country is the footballer Lionel Messi from?"],
+    ["Din ce \u021Bar\u0103 era fotbalistul Diego Maradona?", "Which country was the footballer Diego Maradona from?"]
+  ],
+  PE: [["\xCEn ce \u021Bar\u0103 se afl\u0103 Machu Picchu?", "In which country is Machu Picchu?"]],
+  CL: [["Din ce \u021Bar\u0103 face parte Insula Pa\u0219telui, cu statuile Moai?", "Which country does Easter Island, with its Moai statues, belong to?"]],
+  CO: [["Din ce \u021Bar\u0103 este c\xE2nt\u0103rea\u021Ba Shakira?", "Which country is the singer Shakira from?"]],
+  VE: [["\xCEn ce \u021Bar\u0103 se afl\u0103 Salto \xC1ngel, cea mai \xEEnalt\u0103 cascad\u0103 din lume?", "In which country is Angel Falls, the highest waterfall in the world?"]],
+  EC: [["Din ce \u021Bar\u0103 fac parte Insulele Gal\xE1pagos?", "Which country do the Gal\xE1pagos Islands belong to?"]],
+  BO: [["\xCEn ce \u021Bar\u0103 se afl\u0103 Salar de Uyuni, cel mai mare de\u0219ert de sare din lume?", "In which country is the Salar de Uyuni, the largest salt flat in the world?"]],
+  UY: [["Ce \u021Bar\u0103 a g\u0103zduit \u0219i a c\xE2\u0219tigat primul Campionat Mondial de fotbal, \xEEn 1930?", "Which country hosted and won the first FIFA World Cup, in 1930?"]],
+  GY: [["Care e singura \u021Bar\u0103 din America de Sud cu limba oficial\u0103 engleza?", "Which is the only country in South America with English as its official language?"]],
+  SR: [["Care \u021Bar\u0103 din America de Sud are ca limb\u0103 oficial\u0103 neerlandeza?", "Which South American country has Dutch as its official language?"]],
+  // ---------- Oceania ----------
+  AU: [
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 Opera din Sydney?", "In which country is the Sydney Opera House?"],
+    ["\xCEn ce \u021Bar\u0103 se afl\u0103 st\xE2nca uria\u0219\u0103 Uluru?", "In which country is the giant rock Uluru?"]
+  ],
+  NZ: [
+    ["\xCEn ce \u021Bar\u0103 au fost filmate filmele \u201ESt\u0103p\xE2nul Inelelor\u201D?", "In which country were \u201CThe Lord of the Rings\u201D films shot?"],
+    ["Pas\u0103rea kiwi este simbolul c\u0103rei \u021B\u0103ri?", "The kiwi bird is the symbol of which country?"]
+  ],
+  PG: [["\xCEn ce \u021Bar\u0103 se vorbesc cele mai multe limbi din lume, peste 800?", "In which country are the most languages in the world spoken, over 800?"]]
+};
+
 // src/config.js
 var QUESTIONS_PER_GAME = 20, MAX_WRONG = 3, MAX_POINTS = 1e3, MIN_POINTS = 100, SLOW_SECONDS = 15;
 function pointsFor(seconds, wrong = 0) {
@@ -200,17 +395,18 @@ var NAME_MAX_LENGTH = 20, REGIONS = {
 };
 var MODES = {
   countries: { label: "Numele \u021B\u0103rii" },
-  capitals: { label: "Capital\u0103" }
+  capitals: { label: "Capital\u0103" },
+  trivia: { label: "Trivia" }
 }, DEFAULT_MODE = "countries", isMode = (m) => typeof m == "string" && Object.hasOwn(MODES, m);
-var boardKey = (mode, region) => mode === "capitals" ? `capitale:${region}` : region, BOARDS = Object.fromEntries(
+var BOARD_PREFIX = { capitals: "capitale", trivia: "trivia" }, BOARD_SUFFIX = { capitals: " \xB7 capitale", trivia: " \xB7 trivia" }, boardKey = (mode, region) => BOARD_PREFIX[mode] ? `${BOARD_PREFIX[mode]}:${region}` : region, BOARDS = Object.fromEntries(
   Object.keys(MODES).flatMap(
     (mode) => Object.entries(REGIONS).map(([region, r]) => [
       boardKey(mode, region),
-      { mode, region, label: mode === "capitals" ? `${r.label} \xB7 capitale` : r.label }
+      { mode, region, label: `${r.label}${BOARD_SUFFIX[mode] ?? ""}` }
     ])
   )
 ), poolFor = (countries, regionId, mode = DEFAULT_MODE) => countries.filter(
-  (c) => (regionId === "world" ? !c.tinyOnWorld : c.region === regionId && !c.tinyOnContinent) && (mode !== "capitals" || !!CAPITALS[c.code])
+  (c) => (regionId === "world" ? !c.tinyOnWorld : c.region === regionId && !c.tinyOnContinent) && (mode !== "capitals" || !!CAPITALS[c.code]) && (mode !== "trivia" || !!TRIVIA[c.code])
 ), questionsFor = (regionId, poolSize) => Math.min(REGIONS[regionId]?.questions ?? QUESTIONS_PER_GAME, poolSize);
 
 // src/data/countries.json
@@ -580,7 +776,7 @@ var countries_default = [
     key: "156",
     region: "asia",
     ro: "China",
-    en: "People's Republic of China",
+    en: "China",
     tinyOnContinent: !1,
     tinyOnWorld: !1,
     difficulty: 1
@@ -610,7 +806,7 @@ var countries_default = [
     key: "384",
     region: "africa",
     ro: "Coasta de Filde\u0219",
-    en: "Cote d'Ivoire",
+    en: "C\xF4te d'Ivoire (Ivory Coast)",
     tinyOnContinent: !1,
     tinyOnWorld: !1,
     difficulty: 2
@@ -860,7 +1056,7 @@ var countries_default = [
     key: "270",
     region: "africa",
     ro: "Gambia",
-    en: "Republic of The Gambia",
+    en: "The Gambia",
     tinyOnContinent: !0,
     tinyOnWorld: !0,
     difficulty: 3
@@ -1270,7 +1466,7 @@ var countries_default = [
     key: "807",
     region: "europe",
     ro: "Macedonia de Nord",
-    en: "The Republic of North Macedonia",
+    en: "North Macedonia",
     tinyOnContinent: !1,
     tinyOnWorld: !1,
     difficulty: 3
@@ -1760,7 +1956,7 @@ var countries_default = [
     key: "678",
     region: "africa",
     ro: "Sao Tom\xE9 \u0219i Pr\xEDncipe",
-    en: "Sao Tome and Principe",
+    en: "S\xE3o Tom\xE9 and Pr\xEDncipe",
     tinyOnContinent: !0,
     tinyOnWorld: !0,
     difficulty: 3
@@ -2030,7 +2226,7 @@ var countries_default = [
     key: "792",
     region: "asia",
     ro: "Turcia",
-    en: "T\xFCrkiye",
+    en: "Turkey",
     tinyOnContinent: !1,
     tinyOnWorld: !1,
     difficulty: 1

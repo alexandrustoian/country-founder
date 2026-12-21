@@ -65,7 +65,7 @@ async function playAndSubmit(region, name, { wait = true, mode } = {}) {
   if (wait) {
     // simulăm trecerea timpului: sesiunea a început acum 2 minute
     const p = await _internal.verifySession(env, g.id);
-    const m = p.mode === 'capitals' ? { m: 'capitals' } : {};
+    const m = p.mode !== 'countries' ? { m: p.mode } : {};
     g.id = await _internal.signSession(env, { id: p.id, r: p.region, c: p.codes, t: Date.now() - 120_000, ...m });
   }
   return { res: await call('POST', '/api/scores', { gameId: g.id, name, score, answers }), g, score, answers };
@@ -219,4 +219,18 @@ test('nume cu caractere speciale și diacritice se salvează corect în fișier'
   const { res } = await playAndSubmit('asia', 'Ștefan Țărănescu');
   assert.equal(res.status, 201);
   assert.equal(JSON.parse(file.text).asia[0].name, 'Ștefan Țărănescu');
+});
+
+test('modul „Trivia”: doar țări cu întrebări, clasament separat', async () => {
+  const { TRIVIA } = await import('../src/trivia.js');
+  const { res, g, score } = await playAndSubmit('africa', 'Ana', { mode: 'trivia' });
+  assert.equal(g.mode, 'trivia');
+  for (const c of g.codes) assert.ok(TRIVIA[c], c);
+  assert.equal(res.status, 201);
+  const saved = JSON.parse(file.text);
+  assert.equal(saved['trivia:africa'][0].score, score);
+  const board = await (await call('GET', '/api/leaderboard?region=africa&mode=trivia')).json();
+  assert.equal(board.mode, 'trivia');
+  assert.equal(board.top[0].name, 'Ana');
+  assert.equal(stats()['pe continente']['Africa · trivia'].salvate, 1);
 });
