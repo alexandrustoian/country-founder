@@ -205,3 +205,11 @@ test('modul „Trivia”: întrebări în română și engleză, fără răspuns
   }
   assert.equal(boardKey('trivia', 'asia'), 'trivia:asia');
 });
+
+test('Cipru nu apare în niciun joc (prea greu de nimerit)', async () => {
+  const { poolOf } = await import('../src/validation.js');
+  const { REGIONS, MODES } = await import('../src/config.js');
+  for (const mode of Object.keys(MODES)) {
+    for (const r of Object.keys(REGIONS)) assert.ok(!poolOf(r, mode).some((c) => c.code === 'CY'), `${mode} ${r}`);
+  }
+});

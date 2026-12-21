@@ -65,13 +65,18 @@ export const BOARDS = Object.fromEntries(
   ),
 );
 
-// Țările care se joacă într-o regiune: cele din regiune care nu sunt prea mici pe harta ei.
+// Țări scoase din toate jocurile, deși trec de pragul de mărime: sunt prea greu de nimerit cu click.
+export const EXCLUDED = new Set(['CY']); // Cipru
+
+// Țările care se joacă într-o regiune: cele din regiune care nu sunt prea mici pe harta ei
+// și nu sunt în lista EXCLUDED.
 // La modul „Capitală” rămân doar țările care au capitala trecută în src/capitals.js,
 // iar la modul „Trivia” doar cele care au întrebări în public/trivia.json (`triviaCodes`:
 // codurile țărilor din fișier; serverul le citește la pornire, jocul când începe un joc Trivia).
 export const poolFor = (countries, regionId, mode = DEFAULT_MODE, triviaCodes = new Set()) =>
   countries.filter(
     (c) =>
+      !EXCLUDED.has(c.code) &&
       (regionId === 'world' ? !c.tinyOnWorld : c.region === regionId && !c.tinyOnContinent) &&
       (mode !== 'capitals' || Boolean(CAPITALS[c.code])) &&
       (mode !== 'trivia' || triviaCodes.has(c.code)),
