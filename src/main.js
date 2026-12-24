@@ -248,11 +248,25 @@ function show(screen) {
 
 // Mesajele: „Corect!” apare jos; greșelile și răspunsul arătat apar în centrul ecranului
 const TOAST_ICONS = { good: '#i-check', bad: '#i-xmark', info: '#i-forward' };
+// Cardurile din mijloc (greșeala, țara arătată) nu acoperă bara de joc: când întrebarea e lungă
+// și bara e înaltă, coboară sub ea. Altfel rămân la locul din CSS. (top = centrul cardului)
+function placeBelowHud(card) {
+  card.style.top = '';
+  if (ui.hud.hidden) return;
+  const half = card.offsetHeight / 2;
+  const below = ui.hud.offsetTop + ui.hud.offsetHeight + 12 + half;
+  const lowest = window.innerHeight - half - 12;
+  const top = Math.min(below, lowest);
+  if (top > card.offsetTop) card.style.top = `${top}px`;
+}
+
 function toast(text, kind, ms = 1700) {
   const place = kind === 'good' ? 'bottom' : 'center';
   ui.toastText.textContent = text;
   ui.toastIcon.setAttribute('href', TOAST_ICONS[kind] || '#i-check');
   ui.toast.className = `toast material ${place} ${kind}`;
+  if (place === 'center') placeBelowHud(ui.toast);
+  else ui.toast.style.top = '';
   void ui.toast.offsetWidth; // repornește animația dacă mesajul se schimbă rapid
   ui.toast.classList.add('show');
   clearTimeout(toast.timer);
@@ -373,6 +387,8 @@ async function startGame() {
   };
   ui.score.textContent = '0';
   ui.hudCaption.textContent = `${regionLabel(region)} · ${modeCaption(playMode)}`;
+  $('map-caption').textContent = ui.hudCaption.textContent;
+  $('map-caption').hidden = playMode !== 'trivia';
   ui.hud.dataset.mode = playMode; // întrebările de trivia sunt mai lungi: alt font (vezi style.css)
   show(null); // întâi bara de joc, ca harta să fie potrivită în spațiul de sub ea
   drawMap(region);
@@ -652,6 +668,7 @@ function showMistake(title, text, onClose) {
   $('mistake-hint').textContent = t(isTouch() ? 'mistake.hintTouch' : 'mistake.hintClick');
   mistake.onClose = onClose;
   mistake.box.hidden = false;
+  placeBelowHud($('mistake-box'));
   $('mistake-box').focus({ preventScroll: true });
 }
 function closeMistake({ silent = false } = {}) {

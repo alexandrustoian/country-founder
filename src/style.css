@@ -56,6 +56,10 @@ body {
   background: var(--bg); color: var(--label); font: 17px/1.4 var(--font);
   -webkit-font-smoothing: antialiased; letter-spacing: -0.01em; overflow: hidden;
 }
+/* Ca într-o aplicație: textul nu se selectează la apăsare lungă (fără lupă și mânere pe iOS).
+   Câmpurile de scris rămân selectabile, altfel Safari nu te lasă să tastezi în ele. */
+body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+input, textarea { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
 #app { height: 100%; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid color-mix(in srgb, var(--blue) 55%, transparent); outline-offset: 2px; }
@@ -168,6 +172,17 @@ button { font: inherit; color: inherit; }
   font-size: clamp(17px, 2.3vw, 22px); line-height: 1.25; letter-spacing: -0.01em;
   min-height: 2.5em; /* loc pentru două rânduri, ca bara să nu-și schimbe înălțimea de la o întrebare la alta */
 }
+
+/* ---------- Titlul de jos (doar la Trivia) ---------- */
+.hud[data-mode='trivia'] #hud-caption { display: none; }
+.map-caption {
+  position: absolute; z-index: 2; left: 50%; transform: translateX(-50%); pointer-events: none;
+  bottom: max(10px, env(safe-area-inset-bottom)); white-space: nowrap;
+  text-shadow: 0 0 4px var(--ocean-bottom), 0 0 8px var(--ocean-bottom);
+}
+.map-caption[hidden], .hud[hidden] ~ .map-caption { display: none; }
+/* „Corect!” apare deasupra titlului, nu peste el */
+.map-caption:not([hidden]) ~ .toast.bottom { bottom: calc(max(10px, env(safe-area-inset-bottom)) + 28px); }
 
 /* ---------- Zoom ---------- */
 .zoom-controls {
@@ -435,6 +450,16 @@ h1 { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -0.025em; lin
   .sheet { padding: 22px 18px 18px; border-radius: 24px; }
   h1 { font-size: 30px; }
   .final-score { font-size: 54px; }
+}
+
+/* Trivia pe telefonul ținut vertical: întrebarea ocupă tot rândul, cu litere mai mari,
+   iar butoanele stau sub ea, pe orizontală (e loc și pentru textul „Sari peste”) */
+@media (max-width: 640px) and (orientation: portrait) {
+  .hud[data-mode='trivia'] .hud-top { flex-direction: column; align-items: stretch; gap: 10px; }
+  .hud[data-mode='trivia'] #prompt-name { font-size: 20px; }
+  .hud[data-mode='trivia'] .pill-btn { flex: 1; width: auto; }
+  .hud[data-mode='trivia'] .pill-btn span { display: inline; }
+  .hud[data-mode='trivia'] .icon-btn { width: 56px; border-radius: 999px; }
 }
 
 /* ---------- Telefon ținut orizontal ---------- */
