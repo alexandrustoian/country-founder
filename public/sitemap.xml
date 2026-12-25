@@ -18,6 +18,16 @@
   </url>
   <url>
     <loc>https://pauzadejoc.ro/whist/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://pauzadejoc.ro/whist/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pauzadejoc.ro/whist/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pauzadejoc.ro/whist/" />
+  </url>
+  <url>
+    <loc>https://pauzadejoc.ro/whist/?lang=en</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://pauzadejoc.ro/whist/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pauzadejoc.ro/whist/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pauzadejoc.ro/whist/" />
   </url>
 </urlset>

@@ -132,6 +132,7 @@ src/capitals.js         capitalele țărilor, în română și engleză (modul �
 public/trivia.json      întrebările de cultură generală, în română și engleză (modul „Trivia”)
 src/trivia.js           citirea întrebărilor și ținerea minte a celor deja văzute
 src/i18n.js             traducerile (română / engleză), butonul de limbă și ?lang=en
+public/whist/index.html tabelul de scor pentru whist (RO / EN), o singură pagină, fără build
 public/robots.txt       reguli pentru motoarele de căutare
 public/sitemap.xml      lista paginilor (RO și EN), pentru Search Console
 public/og-image.jpg     imaginea de previzualizare a linkului
