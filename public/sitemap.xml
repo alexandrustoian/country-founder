@@ -16,4 +16,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://pauzadejoc.ro/?lang=en" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pauzadejoc.ro/" />
   </url>
+  <url>
+    <loc>https://pauzadejoc.ro/whist/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
 </urlset>

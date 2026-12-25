@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Scor la whist · Tabel de punctaj</title>
+<meta name="description" content="Tabel de scor pentru whist românesc, cu 3-6 jucători: scrii numele, alegi licitațiile și mâinile făcute, iar punctele și premiile se calculează singure.">
+<link rel="canonical" href="https://pauzadejoc.ro/whist/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b3fbf'/%3E%3Cpath d='M16 6c-3 5-8 7-8 12a4 4 0 0 0 7 2.500l-1.500 5h5l-1.500-5a4 4 0 0 0 7-2.500c0-5-5-7-8-12z' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Patrick+Hand&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1533);--ink:light-dark(#14204f,#e9edff);--pen:light-dark(#1b3fbf,#a9bcff);--red:light-dark(#c8102e,#ff8792);--grid:light-dark(#d9e4fb,#1b2651);--line:light-dark(#8ea6e6,#435596);--soft:light-dark(#e8eeff,#1d2a5e);--mute:light-dark(#53608c,#a5b0da);--on:light-dark(#fff,#0e1533)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/22px 22px,var(--bg)}
+main{max-width:860px;margin:auto;padding:20px 16px 56px}
+h1,h2{font-family:"Patrick Hand",cursive;font-weight:400;line-height:1.05;margin:0;color:var(--pen)}
+h1{font-size:40px}h2{font-size:28px}p{margin:0}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 16px;font-weight:600;cursor:pointer}
+button:disabled{opacity:.35;cursor:not-allowed}
+.main{background:var(--pen);border-color:var(--pen);color:var(--on)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+[hidden]{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+#setup{max-width:520px;margin:auto}
+#setup form{display:grid;gap:24px;margin-top:20px}
+fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:700;margin-bottom:8px}
+.pl{display:grid;grid-template-columns:28px minmax(0,1fr) 44px;gap:8px;align-items:center;margin-bottom:8px;font:24px "Patrick Hand",cursive;color:var(--pen)}
+.pl input{height:48px;width:100%;border:0;border-bottom:2px solid var(--line);background:var(--bg);padding:4px 10px;font-size:24px;border-radius:0}
+.pl button{padding:0;font-family:Figtree,sans-serif}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.seg label{position:relative;display:grid;place-items:center;min-height:48px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font-weight:600;cursor:pointer}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg label:has(:checked){background:var(--pen);border-color:var(--pen);color:var(--on)}
+.seg label:has(:focus-visible){outline:3px solid var(--red);outline-offset:2px}
+.hint{color:var(--mute);font-size:14px;margin-top:8px;background:var(--bg)}
+.ck{display:flex;gap:10px;align-items:center;min-height:44px;background:var(--bg)}.ck input{width:22px;height:22px;accent-color:var(--pen)}
+</style>
+<section id="setup" hidden>
+<h1>Scor la whist</h1>
+<form id="f">
+<fieldset><legend>Cine joacă, în ordinea de la masă</legend><div id="names"></div><button type="button" id="add">Adaugă jucător</button><p class="hint">Primul din listă împarte primul.</p></fieldset>
+<fieldset id="types"><legend>Tipul jocului</legend><div class="seg"><label><input type="radio" name="type" id="t181" value="181">1-8-1</label><label><input type="radio" name="type" id="t818" value="818">8-1-8</label></div></fieldset>
+<fieldset><legend>Premiu la 5 jocuri la rând</legend><div class="seg"><label><input type="radio" name="prime" id="p0" value="0">Fără</label><label><input type="radio" name="prime" id="p5" value="5">±5</label><label><input type="radio" name="prime" id="p10" value="10">±10</label></div>
+<label class="ck"><input type="checkbox" id="ones">Se pun și jocurile de 1</label></fieldset>
+<button class="main" id="go">Începe jocul</button>
+</form>
+</section>
+<style>
+table{width:100%;border-collapse:collapse;table-layout:fixed;background:var(--bg);border:2px solid var(--pen)}
+th,td{border:1px solid var(--line);text-align:center;padding:4px 2px}
+.c{width:38px;font-weight:700}
+thead th{position:sticky;top:0;background:var(--pen);color:var(--on);z-index:2;font-weight:600;font-size:14px;line-height:1.2;padding:8px 3px}
+thead span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+thead b{display:block;font:28px/1.1 "Patrick Hand",cursive}
+tbody td{font-family:"Patrick Hand",cursive;color:var(--pen);line-height:1.1;height:46px}
+td small{display:block;font:13px/1.3 Figtree,sans-serif;color:var(--mute)}
+td b{font-size:23px;font-weight:400}
+.lost b,.lost small{color:var(--red)}
+.pr{font-weight:700;white-space:nowrap}
+.c button{width:100%;padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:3px}
+.next th{color:var(--mute)}.next td{height:30px}
+.now>th{background:var(--pen);color:var(--on)}
+.now>td{height:auto;padding:14px 10px;background:var(--soft);font-family:inherit;color:var(--ink);text-align:start}
+.now h2{margin-bottom:2px}
+.who{margin-top:12px}.who p{display:flex;justify-content:space-between;gap:8px;font-weight:700;line-height:1.4;margin-bottom:4px}.who p span:last-child{font-weight:400;font-size:14px;color:var(--mute);flex:none}
+.who p span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nums{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
+.nums button{padding:0;font:24px/1 "Patrick Hand",cursive}
+.nums [aria-pressed=true]{background:var(--pen);border-color:var(--pen);color:var(--on)}
+.nums .bid{border:2.5px solid var(--pen)}
+.msg{margin:14px 0 10px;font-weight:600}.bad{color:var(--red)}
+#end{background:var(--pen);color:var(--on);padding:20px;margin-bottom:16px}#end h2{color:inherit;font-size:36px}#end ol{margin:10px 0 0;padding-left:24px}
+</style>
+<section id="game" hidden>
+<div class="top"><h1>Scor la whist</h1><div class="acts"><button id="edit">Setări</button><button id="new">Joc nou</button></div></div>
+<div id="end" role="status" hidden></div>
+<table><thead id="hd"></thead><tbody id="bd"></tbody></table>
+<p class="hint">Apasă pe numărul din stânga ca să corectezi un rând deja scris.</p>
+</section>
+</main>
+<script>
+{
+const KEY='whist-scor-v1',$=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fresh=()=>({names:['','','',''],type:'181',prime:10,ones:false,on:false,r:[],d:null,e:null});
+let S=fresh(),setup=true,sure=0;
+const sum=a=>a.reduce((x,y)=>x+(y??0),0),full=a=>a.every(x=>x!=null);
+const sgn=x=>x>0?'+'+x:'−'+(-x);const num=x=>x<0?'−'+(-x):''+x;
+function deals(n,type){
+  const rep=v=>Array(n).fill(v),up=[2,3,4,5,6,7],dn=[7,6,5,4,3,2];
+  return type==='181'?[...rep(1),...up,...rep(8),...dn,...rep(1)]:[...rep(8),...dn,...rep(1),...up,...rep(8)];
+}
+/* Reușit: 5 + mâini. Ratat: minus diferența. Premiu la 5 la rând, apoi seria o ia de la capăt. */
+function score(rounds,cards,n,prime,ones){
+  const tot=Array(n).fill(0),run=Array(n).fill(0);
+  return rounds.map((r,i)=>r.b.map((b,p)=>{
+    const m=r.m[p],ok=b===m;let bonus=0;
+    if(cards[i]===1&&!ones)run[p]=0;
+    else{run[p]=ok?Math.max(run[p],0)+1:Math.min(run[p],0)-1;
+      if(Math.abs(run[p])===5){bonus=ok?prime:-prime;run[p]=0}}
+    tot[p]+=(ok?5+m:-Math.abs(b-m))+bonus;
+    return{b,m,ok,bonus,tot:tot[p]};
+  }));
+}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const cards=()=>deals(S.names.length,S.type);
+const blank=()=>({b:S.names.map(()=>null),m:S.names.map(()=>null),step:0,auto:null});
+const cur=()=>S.e||S.d;
+const idx=()=>S.e?S.e.i:S.r.length;
+
+function drawSetup(){
+  $('names').innerHTML=S.names.map((v,i)=>`<div class="pl"><span>${i+1}.</span><input id="n${i}" data-n="${i}" value="${esc(v)}" maxlength="14" autocomplete="off" placeholder="Jucător ${i+1}" aria-label="Numele jucătorului ${i+1}">${!S.on&&S.names.length>3?`<button type="button" data-del="${i}" aria-label="Scoate jucătorul ${i+1}">✕</button>`:''}</div>`).join('');
+  $('add').hidden=S.on||S.names.length>5;$('types').hidden=S.on;
+  $('t'+S.type).checked=true;$('p'+S.prime).checked=true;$('ones').checked=S.ones;
+  $('go').textContent=S.on?'Înapoi la tabel':'Începe jocul';
+}
+function panel(i,c){
+  const d=cur(),n=S.names.length,dealer=i%n,mk=d.step===1,a=mk?d.m:d.b,s=sum(a);
+  const order=S.names.map((_,k)=>(dealer+1+k)%n);
+  const othersIn=order.slice(0,-1).every(p=>d.b[p]!=null),ban=othersIn?c-(sum(d.b)-(d.b[dealer]??0)):-1;
+  let msg,ok=full(a);
+  if(!mk){ok=ok&&s!==c;msg=full(a)&&s===c?`Suma licitațiilor nu poate fi ${c}. Schimbă una.`:`Licitat ${s} din ${c}`}
+  else{ok=ok&&s===c;msg=full(a)&&s!==c?`Ați trecut ${s} mâini, dar trebuie să fie ${c}.`:`Făcute ${s} din ${c}`}
+  return `<h2>${mk?'Câte mâini a făcut fiecare?':'Cât licitează fiecare?'}</h2><p>${c===1?'Joc de 1 carte':`Joc de ${c} cărți`}, împarte ${esc(S.names[dealer])}</p>`+
+  order.map(p=>`<div class="who"><p><span>${esc(S.names[p])}</span><span>${mk?'a licitat '+d.b[p]:p===dealer?(ban>=0&&ban<=c?'nu poate zice '+ban:'ultimul'):''}</span></p><div class="nums" role="group" aria-label="${esc(S.names[p])}">${Array.from({length:c+1},(_,v)=>`<button id="v${p}-${v}" data-p="${p}" data-v="${v}" aria-pressed="${a[p]===v}"${mk&&d.b[p]===v?' class="bid"':''}${!mk&&p===dealer&&v===ban&&a[p]!==v?' disabled':''}>${v}</button>`).join('')}</div></div>`).join('')+
+  `<p class="msg${!ok&&full(a)?' bad':''}" role="status">${msg}</p><div class="acts"><button class="main" data-a="ok"${ok?'':' disabled'}>${mk?'Scrie scorul':'Gata licitația'}</button>${mk?'<button data-a="back">Schimbă licitația</button>':''}${S.e?'<button data-a="cancel">Renunță</button>':''}</div>`;
+}
+function drawGame(){
+  const C=cards(),n=S.names.length,T=score(S.r,C,n,S.prime,S.ones),last=T.at(-1)||S.names.map(()=>({tot:0})),at=idx();
+  $('hd').innerHTML='<tr><th class="c" scope="col">Joc</th>'+S.names.map((x,p)=>`<th scope="col"><span title="${esc(x)}">${esc(x)}</span><b>${num(last[p].tot)}</b></th>`).join('')+'</tr>';
+  $('bd').innerHTML=C.map((c,i)=>{
+    if(i===at)return `<tr class="now" id="now"><th class="c" scope="row">${c}</th><td colspan="${n}">${panel(i,c)}</td></tr>`;
+    if(T[i])return `<tr><th class="c" scope="row"><button data-row="${i}" aria-label="Corectează rândul ${i+1}, joc de ${c}">${c}</button></th>${T[i].map(x=>`<td class="${x.ok?'':'lost'}"><small>${x.b} / ${x.m}${x.bonus?` <span class="pr">${sgn(x.bonus)}</span>`:''}</small><b>${num(x.tot)}</b></td>`).join('')}</tr>`;
+    return `<tr class="next"><th class="c" scope="row">${c}</th>${'<td></td>'.repeat(n)}</tr>`;
+  }).join('');
+  const fin=S.r.length===C.length&&!S.e;$('end').hidden=!fin;
+  if(fin){const o=S.names.map((x,p)=>({x,t:last[p].tot})).sort((a,b)=>b.t-a.t),w=o.filter(q=>q.t===o[0].t);
+    $('end').innerHTML=`<h2>${w.length>1?'Egalitate: ':'A câștigat '}${w.map(q=>esc(q.x)).join(', ')}</h2><ol>${o.map(q=>`<li value="${1+o.filter(z=>z.t>q.t).length}">${esc(q.x)}: ${num(q.t)}</li>`).join('')}</ol>`}
+  $('new').textContent=sure?'Sigur? Se șterge scorul':'Joc nou';
+}
+function draw(){
+  const f=document.activeElement?.id;
+  $('setup').hidden=!setup;$('game').hidden=setup;
+  setup?drawSetup():drawGame();save();
+  if(f&&$(f)&&document.activeElement!==$(f))$(f).focus({preventScroll:true});
+}
+const show=id=>$(id)?.scrollIntoView({block:id==='now'?'center':'start'});
+$('names').addEventListener('input',e=>{S.names[e.target.dataset.n]=e.target.value;save()});
+$('names').addEventListener('keydown',e=>{if(e.key==='Enter'){const x=$('n'+(+e.target.dataset.n+1));if(x){e.preventDefault();x.focus()}}});
+$('names').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){S.names.splice(+b.dataset.del,1);draw()}});
+$('add').onclick=()=>{S.names.push('');draw();$('n'+(S.names.length-1)).focus()};
+$('f').addEventListener('change',e=>{const t=e.target;if(t.name==='type')S.type=t.value;if(t.name==='prime')S.prime=+t.value;if(t.id==='ones')S.ones=t.checked;save()});
+$('f').addEventListener('submit',e=>{e.preventDefault();S.names=S.names.map((x,i)=>x.trim()||'Jucător '+(i+1));if(!S.on){S.on=true;S.r=[];S.e=null;S.d=blank()}setup=false;draw();scrollTo(0,0)});
+$('edit').onclick=()=>{setup=true;sure=0;draw();scrollTo(0,0)};
+$('new').onclick=()=>{
+  if(S.r.length&&S.r.length<cards().length&&!sure){sure=1;draw();setTimeout(()=>{if(sure){sure=0;draw()}},4000);return}
+  sure=0;S.on=false;S.r=[];S.e=S.d=null;setup=true;draw();scrollTo(0,0)};
+$('bd').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=cur(),c=cards()[idx()];
+  if(b.dataset.row){const i=+b.dataset.row,r=S.r[i];S.e={i,b:[...r.b],m:[...r.m],step:0,auto:null};draw();show('now');return}
+  if(b.dataset.v){
+    const p=+b.dataset.p,v=+b.dataset.v,a=d.step?d.m:d.b;a[p]=a[p]===v?null:v;
+    if(d.step){ /* ultimul jucător rămas primește singur restul mâinilor */
+      if(d.auto===p)d.auto=null;else if(d.auto!=null){a[d.auto]=null;d.auto=null}
+      const left=a.flatMap((x,k)=>x==null&&k!==p?[k]:[]),rest=c-sum(a);
+      if(a[p]!=null&&left.length===1&&rest>=0){a[left[0]]=rest;d.auto=left[0]}
+    }
+    draw();return}
+  const k=b.dataset.a;
+  if(k==='back')d.step=0;
+  if(k==='cancel')S.e=null;
+  if(k==='ok'){
+    if(!d.step)d.step=1;
+    else{const r={b:d.b,m:d.m};if(S.e){S.r[S.e.i]=r;S.e=null}else{S.r.push(r);S.d=S.r.length<cards().length?blank():null}}
+  }
+  draw();show($('now')?'now':'end');
+});
+function start(h){
+  let s=h?.S;try{s??=JSON.parse(localStorage.getItem(KEY))}catch{}
+  if(s&&Array.isArray(s.names))S={...fresh(),...s};
+  setup=h?.S?h.setup:!S.on;draw();if(!setup&&S.r.length)show('now');
+}
+start();
+}
+</script>
+</body>
+</html>
