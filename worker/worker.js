@@ -189,7 +189,7 @@ function pointsFor(seconds, wrong = 0) {
   let t = Number.isFinite(seconds) ? Math.max(0, seconds) : SLOW_SECONDS, byTime = MIN_POINTS + (MAX_POINTS - MIN_POINTS) * Math.max(0, 1 - t / SLOW_SECONDS);
   return Math.round(byTime * (1 - wrong / MAX_WRONG));
 }
-var NAME_MAX_LENGTH = 20, REGIONS = {
+var totalTimeMs = (answers) => answers.every((a) => Number.isInteger(a.ms)) ? answers.reduce((s, a) => s + a.ms, 0) : void 0, timeOf = (row) => Number.isFinite(row.timeMs) ? row.timeMs : Number.MAX_SAFE_INTEGER, compareScores = (a, b) => b.score - a.score || timeOf(a) - timeOf(b) || String(a.date).localeCompare(String(b.date)), NAME_MAX_LENGTH = 20, REGIONS = {
   europe: { label: "Europa", center: [15, 52], bbox: [-24, 34, 45, 71] },
   asia: { label: "Asia", center: [88, 28] },
   africa: { label: "Africa", center: [17, 2] },
@@ -3924,23 +3924,29 @@ function validateSubmission(body, game, nowMs = Date.now()) {
   let { answers, score } = body;
   if (!Number.isInteger(score) || score < 0) return fail("Scor invalid.");
   if (!Array.isArray(answers) || answers.length !== game.codes.length) return fail("Sesiunea de joc nu este complet\u0103.");
-  let total = 0, correct = 0, declaredSeconds = 0;
+  let total = 0, correct = 0, declaredSeconds = 0, declaredMs = 0;
   for (let i = 0; i < answers.length; i++) {
     let a = answers[i];
     if (!a || typeof a != "object" || a.code !== game.codes[i] || typeof a.found != "boolean" || !Number.isInteger(a.wrong) || a.wrong < 0 || a.wrong > MAX_WRONG) return fail("R\u0103spuns invalid.");
+    if (a.ms !== void 0) {
+      if (!Number.isInteger(a.ms) || a.ms < 0 || a.ms > MAX_ANSWER_SECONDS * 1e3) return fail("R\u0103spuns invalid.");
+      declaredMs += a.ms;
+    }
     if (!a.found) continue;
     if (a.wrong >= MAX_WRONG) return fail("R\u0103spuns invalid.");
     let t = a.seconds;
-    if (typeof t != "number" || !Number.isFinite(t) || t < MIN_ANSWER_SECONDS || t > MAX_ANSWER_SECONDS)
-      return fail("R\u0103spuns invalid.");
+    if (typeof t != "number" || !Number.isFinite(t) || t < MIN_ANSWER_SECONDS || t > MAX_ANSWER_SECONDS || a.ms !== void 0 && a.ms + 10 < t * 1e3) return fail("R\u0103spuns invalid.");
     total += pointsFor(t, a.wrong), declaredSeconds += t, correct++;
   }
   if (total !== score) return fail("Scorul nu corespunde r\u0103spunsurilor.");
   let realSeconds = (nowMs - game.startedAt) / 1e3;
   if (realSeconds < answers.length * MIN_SECONDS_PER_QUESTION) return fail("Jocul a fost terminat prea repede.");
-  if (declaredSeconds * CLOCK_TOLERANCE > realSeconds) return fail("Timpii r\u0103spunsurilor nu corespund sesiunii.");
-  let board = boardKey(game.mode, game.region);
-  return { ok: !0, entry: { name: n.name, score, correct, total: answers.length, region: game.region, board } };
+  if (Math.max(declaredSeconds, declaredMs / 1e3) * CLOCK_TOLERANCE > realSeconds) return fail("Timpii r\u0103spunsurilor nu corespund sesiunii.");
+  let board = boardKey(game.mode, game.region), timeMs = totalTimeMs(answers);
+  return {
+    ok: !0,
+    entry: { name: n.name, score, correct, total: answers.length, ...timeMs === void 0 ? {} : { timeMs }, region: game.region, board }
+  };
 }
 
 // worker/src/index.js
@@ -4024,12 +4030,11 @@ function statsAllowed() {
   let now = Date.now();
   return statsWrites = statsWrites.filter((t) => now - t < 6e4), statsWrites.length >= STATS_MAX_PER_MINUTE ? !1 : (statsWrites.push(now), !0);
 }
-var byScore = (a, b) => b.score - a.score || String(a.date).localeCompare(String(b.date));
 function normalize(data) {
   let board = {};
   for (let r of Object.keys(BOARDS)) {
     let rows = Array.isArray(data?.[r]) ? data[r] : [];
-    board[r] = rows.filter((x) => x && typeof x.name == "string" && Number.isFinite(x.score)).sort(byScore);
+    board[r] = rows.filter((x) => x && typeof x.name == "string" && Number.isFinite(x.score)).sort(compareScores);
   }
   return board;
 }
@@ -4057,7 +4062,7 @@ async function writeBoard(env, board, sha, message) {
   if (!res.ok) throw new HttpError(502, "Scorul nu a putut fi salvat acum. \xCEncearc\u0103 din nou.");
   return !0;
 }
-var publicRow = ({ id, name, score, correct, total, date }) => ({ id, name, score, correct, total, date }), STAT_FIELDS = ["\xEEncepute", "terminate", "salvate"], RECENT_FINISHED = 500;
+var publicRow = ({ id, name, score, correct, total, timeMs, date }) => ({ id, name, score, correct, total, timeMs, date }), STAT_FIELDS = ["\xEEncepute", "terminate", "salvate"], RECENT_FINISHED = 500;
 function normalizeStats(data) {
   let zero = () => Object.fromEntries(STAT_FIELDS.map((f) => [f, 0])), fix = (o) => Object.fromEntries(STAT_FIELDS.map((f) => [f, Number.isInteger(o?.[f]) ? o[f] : 0])), byRegion = {};
   for (let r of Object.values(BOARDS)) byRegion[r.label] = fix(data?.["pe continente"]?.[r.label] ?? zero());
@@ -4151,7 +4156,7 @@ async function submitScore(env, body, url, ctx) {
     let { board, sha } = await readBoard(env);
     if (Object.values(board).some((rows2) => rows2.some((r) => r.id === game.id)))
       throw new HttpError(410, "Scorul acestui joc a fost deja salvat.");
-    let row = { ...entry, date: (/* @__PURE__ */ new Date()).toISOString(), id: game.id }, rows = [...board[key], row].sort(byScore), rank = rows.indexOf(row) + 1;
+    let row = { ...entry, date: (/* @__PURE__ */ new Date()).toISOString(), id: game.id }, rows = [...board[key], row].sort(compareScores), rank = rows.indexOf(row) + 1;
     board[key] = rows.slice(0, MAX_PER_REGION);
     let label = `${BOARDS[key].label}: ${entry.name} \u2013 ${entry.score} puncte`;
     if (await writeBoard(env, board, sha, `Clasament: ${label}`)) {

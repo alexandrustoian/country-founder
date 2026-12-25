@@ -22,6 +22,19 @@ export function pointsFor(seconds, wrong = 0) {
   return Math.round(byTime * (1 - wrong / MAX_WRONG));
 }
 
+// Departajarea la puncte egale: timpul real de joc, în miimi de secundă. La fiecare țară se
+// măsoară (`ms`) de când apare întrebarea pe ecran, deci și în timpul animației, când
+// cronometrul pentru puncte încă stă pe 0. Pauza ferestrei de greșeală nu se pune.
+// Întoarce undefined dacă lipsește vreun timp (jocuri vechi).
+export const totalTimeMs = (answers) =>
+  answers.every((a) => Number.isInteger(a.ms)) ? answers.reduce((s, a) => s + a.ms, 0) : undefined;
+
+// Ordinea în clasament: punctele, apoi timpul real, apoi cine a salvat primul.
+// Scorurile vechi, fără timp salvat, stau sub cele cu timp la puncte egale.
+const timeOf = (row) => (Number.isFinite(row.timeMs) ? row.timeMs : Number.MAX_SAFE_INTEGER);
+export const compareScores = (a, b) =>
+  b.score - a.score || timeOf(a) - timeOf(b) || String(a.date).localeCompare(String(b.date));
+
 export const NAME_MAX_LENGTH = 20;
 
 // Continentele (regiunile) din care se poate juca. `center` = centrul hărții

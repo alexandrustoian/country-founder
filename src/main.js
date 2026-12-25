@@ -237,6 +237,13 @@ function scoreWhen(iso) {
   return `${d.toLocaleDateString(locale())}, ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
 }
 
+// Timpul total al unui joc, la miime: „18,437 s” sau „1:05,123”
+function fmtTime(ms) {
+  const whole = Math.floor(ms / 1000);
+  const frac = `${lang === 'en' ? '.' : ','}${String(ms % 1000).padStart(3, '0')}`;
+  return whole < 60 ? `${whole}${frac} s` : `${Math.floor(whole / 60)}:${pad2(whole % 60)}${frac}`;
+}
+
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
 }
@@ -377,10 +384,11 @@ async function startGame() {
     queue,
     index: -1,
     score: 0,
-    answers: [], // { code, found, wrong } — trimise serverului pentru verificare
+    answers: [], // { code, found, wrong, seconds, ms } — trimise serverului pentru verificare
     correct: new Set(),
     wrong: 0,
-    startedAt: 0,
+    startedAt: 0, // cronometrul pentru puncte: pornește când numele a ajuns sus
+    shownAt: 0, // timpul real, pentru departajare: pornește când apare întrebarea
     locked: false,
     finished: false,
     submitted: false,
@@ -412,6 +420,7 @@ function nextQuestion() {
   updateValue();
   const g = game;
   const name = questionText(c, game.mode);
+  game.shownAt = performance.now();
   playIntro(name, modeCaption(game.mode), game.mode === 'trivia', () => {
     if (game !== g || g.finished) return;
     g.startedAt = performance.now();
@@ -530,12 +539,16 @@ const elapsed = () => {
   const now = game.pausedAt ?? performance.now();
   return Math.round((now - game.startedAt) / 10) / 100;
 };
+// Timpul real de la apariția întrebării, în miimi: departajează scorurile egale
+const realMs = () => Math.round((game.pausedAt ?? performance.now()) - game.shownAt);
 function pauseClock() {
   if (game.startedAt !== null && game.pausedAt == null) game.pausedAt = performance.now();
 }
 function resumeClock() {
   if (game.pausedAt == null) return;
-  game.startedAt += performance.now() - game.pausedAt; // timpul de pauză nu se pune la socoteală
+  const pause = performance.now() - game.pausedAt; // timpul de pauză nu se pune la socoteală
+  game.startedAt += pause;
+  game.shownAt += pause;
   game.pausedAt = null;
 }
 // Serverul nu acceptă răspunsuri corecte mai rapide de 0,25 s
@@ -608,7 +621,7 @@ function answer(key) {
     const pts = pointsFor(secs, game.wrong);
     game.score += pts;
     game.correct.add(key);
-    game.answers.push({ code: target.code, found: true, wrong: game.wrong, seconds: secs });
+    game.answers.push({ code: target.code, found: true, wrong: game.wrong, seconds: secs, ms: Math.max(realMs(), MIN_ANSWER_SECONDS * 1000) });
     ui.score.textContent = fmt(game.score);
     nodesFor(key).classed('correct', true);
     toast(t('game.correct', { pts: fmt(pts) }), 'good');
@@ -699,7 +712,7 @@ function reveal({ auto = true } = {}) {
   const target = game.queue[game.index];
   const g = game;
   game.locked = true;
-  game.answers.push({ code: target.code, found: false, wrong: game.wrong });
+  game.answers.push({ code: target.code, found: false, wrong: game.wrong, ms: realMs() });
   focusCountry(target.key);
   nodesFor(target.key).classed('reveal', true);
   if (auto) setTimeout(() => game === g && !g.finished && endReveal(g), REVEAL_MS);
@@ -813,7 +826,7 @@ function renderBoard(container, rows, highlightId, local) {
             <span class="name">${escapeHtml(r.name)}</span>
             <span class="meta">${Number(r.correct) || 0}/${Number(r.total ?? r.correct) || 0} ${escapeHtml(t('board.countries'))} · <span class="when">${escapeHtml(scoreWhen(r.date))}</span></span>
           </span>
-          <span class="pts">${fmt(Number(r.score) || 0)}</span>
+          <span class="pts">${fmt(Number(r.score) || 0)}${Number.isInteger(r.timeMs) ? `<small>${fmtTime(r.timeMs)}</small>` : ''}</span>
         </li>`,
       )
       .join('')}</ol>`;

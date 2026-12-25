@@ -3,6 +3,8 @@
 //   - altfel, serverul Node.js de pe același site (/api), dacă există.
 // Fără niciunul, cade pe un clasament local, salvat în browser.
 
+import { compareScores, totalTimeMs } from './config.js';
+
 const API_BASE = (import.meta.env?.VITE_API_URL || '').replace(/\/$/, '');
 const TOP = 10;
 const LOCAL_KEY = 'country-founder:local-scores';
@@ -98,7 +100,7 @@ function writeLocal(rows) {
   }
 }
 
-const sortRows = (rows) => rows.sort((a, b) => b.score - a.score || a.date.localeCompare(b.date));
+const sortRows = (rows) => rows.sort(compareScores);
 const localTop = (rows) => sortRows(rows).slice(0, TOP);
 
 function submitLocal({ name, score, answers, region, mode }) {
@@ -108,6 +110,7 @@ function submitLocal({ name, score, answers, region, mode }) {
     score,
     correct: answers.filter((a) => a.found).length,
     total: answers.length,
+    timeMs: totalTimeMs(answers),
     region,
     mode,
     date: new Date().toISOString(),

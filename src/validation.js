@@ -5,7 +5,7 @@
 // declarați nu pot însuma mai mult decât a durat de fapt sesiunea pe server.
 import COUNTRIES from './data/countries.json' with { type: 'json' };
 import TRIVIA from '../public/trivia.json' with { type: 'json' };
-import { MAX_WRONG, pointsFor, NAME_MAX_LENGTH, REGIONS, MODES, poolFor, boardKey } from './config.js';
+import { MAX_WRONG, pointsFor, NAME_MAX_LENGTH, REGIONS, MODES, poolFor, boardKey, totalTimeMs } from './config.js';
 import { isInappropriateName } from './moderation.js';
 
 // Țările care au întrebări de trivia (modul „Trivia”). O țară nouă adăugată în trivia.json
@@ -47,7 +47,7 @@ export function validateName(raw) {
 }
 
 /**
- * @param body  ce a trimis jocul: { gameId, name, score, answers: [{ code, found, wrong, seconds }] }
+ * @param body  ce a trimis jocul: { gameId, name, score, answers: [{ code, found, wrong, seconds, ms }] }
  * @param game  sesiunea de pe server ({ region, mode, codes, startedAt }) sau null
  * @param nowMs momentul primirii scorului
  */
@@ -65,17 +65,25 @@ export function validateSubmission(body, game, nowMs = Date.now()) {
   let total = 0;
   let correct = 0;
   let declaredSeconds = 0;
+  let declaredMs = 0;
   for (let i = 0; i < answers.length; i++) {
     const a = answers[i];
     if (!a || typeof a !== 'object' || a.code !== game.codes[i]) return fail('Răspuns invalid.');
     if (typeof a.found !== 'boolean') return fail('Răspuns invalid.');
     if (!Number.isInteger(a.wrong) || a.wrong < 0 || a.wrong > MAX_WRONG) return fail('Răspuns invalid.');
+    // Timpul real, pentru departajare; lipsește la jocurile deschise înainte de actualizare
+    if (a.ms !== undefined) {
+      if (!Number.isInteger(a.ms) || a.ms < 0 || a.ms > MAX_ANSWER_SECONDS * 1000) return fail('Răspuns invalid.');
+      declaredMs += a.ms;
+    }
     if (!a.found) continue; // țară ratată sau sărită: 0 puncte
     if (a.wrong >= MAX_WRONG) return fail('Răspuns invalid.');
     const t = a.seconds;
     if (typeof t !== 'number' || !Number.isFinite(t) || t < MIN_ANSWER_SECONDS || t > MAX_ANSWER_SECONDS) {
       return fail('Răspuns invalid.');
     }
+    // Timpul real pornește mai devreme decât cel pentru puncte, deci nu poate fi mai mic (±10 ms, rotunjire)
+    if (a.ms !== undefined && a.ms + 10 < t * 1000) return fail('Răspuns invalid.');
     total += pointsFor(t, a.wrong);
     declaredSeconds += t;
     correct++;
@@ -83,8 +91,12 @@ export function validateSubmission(body, game, nowMs = Date.now()) {
   if (total !== score) return fail('Scorul nu corespunde răspunsurilor.');
   const realSeconds = (nowMs - game.startedAt) / 1000;
   if (realSeconds < answers.length * MIN_SECONDS_PER_QUESTION) return fail('Jocul a fost terminat prea repede.');
-  if (declaredSeconds * CLOCK_TOLERANCE > realSeconds) return fail('Timpii răspunsurilor nu corespund sesiunii.');
+  if (Math.max(declaredSeconds, declaredMs / 1000) * CLOCK_TOLERANCE > realSeconds) return fail('Timpii răspunsurilor nu corespund sesiunii.');
 
   const board = boardKey(game.mode, game.region); // clasamentul în care intră scorul
-  return { ok: true, entry: { name: n.name, score, correct, total: answers.length, region: game.region, board } };
+  const timeMs = totalTimeMs(answers);
+  return {
+    ok: true,
+    entry: { name: n.name, score, correct, total: answers.length, ...(timeMs === undefined ? {} : { timeMs }), region: game.region, board },
+  };
 }

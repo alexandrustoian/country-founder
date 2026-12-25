@@ -17,10 +17,9 @@
 import { readFile, writeFile, rename, mkdir } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
+import { compareScores as byScore } from '../src/config.js';
 
 const MAX_PER_REGION = 1000; // păstrăm doar cele mai bune scoruri
-
-const byScore = (a, b) => b.score - a.score || String(a.date).localeCompare(String(b.date));
 
 export async function createScoreStore(file, regions) {
   await mkdir(path.dirname(file), { recursive: true });
@@ -59,7 +58,7 @@ export async function createScoreStore(file, regions) {
   // Creăm fișierul de la început, ca să poată fi găsit și deschis
   await serial(async () => save(await load()));
 
-  const publicRow = ({ id, name, score, correct, total, date }) => ({ id, name, score, correct, total, date });
+  const publicRow = ({ id, name, score, correct, total, timeMs, date }) => ({ id, name, score, correct, total, timeMs, date });
 
   return {
     file,

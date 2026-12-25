@@ -122,7 +122,7 @@ app.post('/api/scores', rateLimit(10), async (req, res) => {
     id: row.id,
     rank,
     total,
-    top: board.slice(0, limitOf(req)).map(({ id, name, score, correct, total: t, date }) => ({ id, name, score, correct, total: t, date })),
+    top: board.slice(0, limitOf(req)).map(({ id, name, score, correct, total: t, timeMs, date }) => ({ id, name, score, correct, total: t, timeMs, date })),
   });
 });
 

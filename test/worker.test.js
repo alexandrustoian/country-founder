@@ -55,9 +55,9 @@ const call = (method, path, body, origin = ORIGIN) =>
     env,
   );
 
-async function playAndSubmit(region, name, { wait = true, mode } = {}) {
+async function playAndSubmit(region, name, { wait = true, mode, extraMs } = {}) {
   const g = await (await call('POST', '/api/games', { region, ...(mode ? { mode } : {}) })).json();
-  const answers = g.codes.map((code, i) => ({ code, found: i % 3 !== 0, wrong: i % 4 === 0 ? 1 : 0, seconds: 1.5 + i * 0.37 }));
+  const answers = g.codes.map((code, i) => ({ code, found: i % 3 !== 0, wrong: i % 4 === 0 ? 1 : 0, seconds: 1.5 + i * 0.37, ...(extraMs === undefined ? {} : { ms: 1500 + i * 370 + extraMs }) }));
   const score = answers.reduce(
     (s, a) => s + (a.found ? pointsFor(a.seconds, a.wrong) : 0),
     0,
@@ -120,6 +120,17 @@ test('top 10 ordonat după scor', async () => {
   assert.equal(board.total, 12);
   assert.equal(stats()['pe continente']['America de Sud'].salvate, 12);
   for (let i = 1; i < board.top.length; i++) assert.ok(board.top[i - 1].score >= board.top[i].score);
+});
+
+test('la puncte egale câștigă timpul real mai mic, iar timpul apare în clasament', async () => {
+  await playAndSubmit('europe', 'Vechi');
+  await playAndSubmit('europe', 'Lent', { extraMs: 1001 });
+  const { res } = await playAndSubmit('europe', 'Rapid', { extraMs: 1000 });
+  assert.equal((await res.json()).rank, 1);
+  const { top } = await (await call('GET', '/api/leaderboard?region=europe')).json();
+  assert.deepEqual(top.map((r) => r.name), ['Rapid', 'Lent', 'Vechi']);
+  assert.equal(top[1].timeMs - top[0].timeMs, 20);
+  assert.equal(top[2].timeMs, undefined);
 });
 
 test('reîncearcă dacă fișierul s-a schimbat între timp', async () => {

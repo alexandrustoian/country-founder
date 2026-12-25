@@ -23,7 +23,9 @@ Toate țările valorează la fel. Contează doar **timpul** și **greșelile**:
 puncte = (100 + 900 × max(0, 1 − secunde/15)) × (1 − greșeli/3)
 ```
 
-Pentru că timpul e măsurat la sutimi, două scoruri egale sunt foarte rare. Formula se află în [`src/config.js`](src/config.js) și o folosesc jocul, serverul și Worker-ul. La salvare se verifică și că timpii declarați nu însumează mai mult decât a durat de fapt jocul pe server.
+**La puncte egale** contează timpul total real, în miimi de secundă (`timeMs`). El se măsoară de când apare fiecare întrebare pe ecran, deci și în timpul animației, când cronometrul pentru puncte încă stă pe 0; fereastra de greșeală nu se pune. De aceea, doi jucători cu punctajul maxim (19.700 la 20 de țări) sunt totuși departajați. Scorurile vechi, fără timp salvat, stau sub cele cu timp.
+
+Formula se află în [`src/config.js`](src/config.js) și o folosesc jocul, serverul și Worker-ul. La salvare se verifică și că timpii declarați nu însumează mai mult decât a durat de fapt jocul pe server.
 
 ## Clasamentul
 
@@ -176,7 +178,7 @@ Dacă serverul Node.js rulează în spatele unui proxy (de exemplu Hostinger, Re
 
 - `GET /api/leaderboard?region=europe&mode=capitals&limit=20`: cele mai bune scoruri pentru un continent (`europe`, `asia`, `africa`, `northAmerica`, `southAmerica`, `oceania`, `world`) și un mod de joc (`countries`, implicit, sau `capitals`).
 - `POST /api/games`: începe o sesiune, cu `{ region, mode }`. Răspunsul e `{ id, mode, codes }`, adică țările alese de server.
-- `POST /api/scores`: salvează scorul unei sesiuni, cu `{ gameId, name, score, answers: [{ code, found, wrong }] }`.
+- `POST /api/scores`: salvează scorul unei sesiuni, cu `{ gameId, name, score, answers: [{ code, found, wrong, seconds, ms }] }`.
 
 Scorurile se salvează în `data/clasament.json` (vezi mai sus).
 

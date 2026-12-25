@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { pointsFor, questionsFor } from '../src/config.js';
+import { pointsFor, questionsFor, compareScores } from '../src/config.js';
 import { validateSubmission, validateName, POOLS } from '../server/validate.js';
 import { createGameStore } from '../server/games.js';
 import COUNTRIES from '../src/data/countries.json' with { type: 'json' };
@@ -95,6 +95,32 @@ test('respinge timpi lipsă, prea mici sau mai lungi decât jocul real', () => {
   c.body.answers.forEach((x) => (x.seconds = 100));
   c.body.score = c.body.answers.reduce((s, x) => s + (x.found ? pointsFor(x.seconds, x.wrong) : 0), 0);
   assert.equal(validateSubmission(c.body, c.game, c.now).ok, false);
+});
+
+test('timpul real departajează scorurile egale și e verificat', () => {
+  const withMs = (extra) => {
+    const p = play();
+    p.body.answers.forEach((a) => (a.ms = Math.round(a.seconds * 1000) + extra));
+    return p;
+  };
+  const a = withMs(1490);
+  const r = validateSubmission(a.body, a.game, a.now);
+  assert.equal(r.entry.timeMs, a.body.answers.reduce((s, x) => s + x.ms, 0));
+  const old = play(); // joc deschis înainte de actualizare: se salvează, fără timp
+  const o = validateSubmission(old.body, old.game, old.now);
+  assert.ok(o.ok && !('timeMs' in o.entry));
+  for (const extra of [-500, 0.5, 60_000]) {
+    const b = withMs(extra);
+    assert.equal(validateSubmission(b.body, b.game, b.now).ok, false, String(extra));
+  }
+  const rows = [
+    { name: 'vechi', score: 19700, date: '2026-12-21' },
+    { name: 'lent', score: 19700, timeMs: 18438, date: '2026-12-26' },
+    { name: 'mai puține puncte', score: 19699, timeMs: 1, date: '2026-12-20' },
+    { name: 'rapid', score: 19700, timeMs: 18437, date: '2026-12-27' },
+    { name: 'mai vechi', score: 19700, date: '2026-12-20' },
+  ];
+  assert.deepEqual(rows.sort(compareScores).map((x) => x.name), ['rapid', 'lent', 'mai vechi', 'vechi', 'mai puține puncte']);
 });
 
 test('respinge răspunsuri fără câmpul found', () => {

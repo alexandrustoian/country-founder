@@ -24,7 +24,7 @@
 //                    implicit "https://alexandrustoian.github.io"
 //   SESSION_SECRET   (secret, opțional, recomandat) cheie separată pentru semnarea sesiunilor de joc;
 //                    dacă lipsește, e derivată din GITHUB_TOKEN
-import { BOARDS, boardKey, questionsFor, DEFAULT_MODE } from '../../src/config.js';
+import { BOARDS, boardKey, questionsFor, DEFAULT_MODE, compareScores as byScore } from '../../src/config.js';
 import { poolOf, isRegion, isMode, validateSubmission } from '../../src/validation.js';
 
 const DEFAULTS = {
@@ -160,8 +160,6 @@ function statsAllowed() {
   return true;
 }
 
-const byScore = (a, b) => b.score - a.score || String(a.date).localeCompare(String(b.date));
-
 function normalize(data) {
   const board = {};
   for (const r of Object.keys(BOARDS)) {
@@ -199,7 +197,7 @@ async function writeBoard(env, board, sha, message) {
   return true;
 }
 
-const publicRow = ({ id, name, score, correct, total, date }) => ({ id, name, score, correct, total, date });
+const publicRow = ({ id, name, score, correct, total, timeMs, date }) => ({ id, name, score, correct, total, timeMs, date });
 
 // ---------------------------------------------------------------------------
 // Statistici (statistici.json, pe aceeași ramură): câte jocuri au fost începute,
