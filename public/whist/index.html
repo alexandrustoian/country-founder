@@ -81,7 +81,7 @@ td b{font-size:19px;font-weight:700}
 .now>th{background:var(--ink);color:var(--on)}
 .now>td{height:auto;padding:14px 10px;background:var(--card);font-family:inherit;color:var(--ink);text-align:start}
 .now h2{margin-bottom:2px}
-.who{margin-top:12px}.who p{display:flex;justify-content:space-between;gap:8px;font-weight:700;line-height:1.4;margin-bottom:4px}.who p span:last-child{font-weight:400;font-size:14px;color:var(--mute);flex:none}
+.who{margin-top:12px}.who p{display:flex;align-items:baseline;gap:5px;font-weight:700;line-height:1.4;margin-bottom:4px}.who p span:last-child{font-weight:400;font-size:14px;color:var(--mute);flex:none}
 .who p span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nums{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
 .nums button{padding:0;font:600 18px/1 var(--round)}
@@ -221,7 +221,7 @@ function panel(i,c){
   if(!mk){ok=ok&&s!==c;msg=full(a)&&s===c?L('badBid',c):L('bidSum',s,c)}
   else{ok=ok&&s===c;msg=full(a)&&s!==c?L('badMade',s,c):L('madeSum',s,c)}
   return `<h2>${L(mk?'askMade':'askBid')}</h2><p>${L('deal',c,esc(S.names[dealer]))}</p>`+
-  order.map(p=>`<div class="who"><p><span>${esc(S.names[p])}</span><span>${mk?L('bidWas',d.b[p]):p===dealer?(ban>=0&&ban<=c?L('cant',ban):L('last')):''}</span></p><div class="nums" role="group" aria-label="${esc(S.names[p])}">${Array.from({length:c+1},(_,v)=>`<button id="v${p}-${v}" data-p="${p}" data-v="${v}" aria-pressed="${a[p]===v}"${mk&&d.b[p]===v?' class="bid"':''}${!mk&&p===dealer&&v===ban&&a[p]!==v?' disabled':''}>${v}</button>`).join('')}</div></div>`).join('')+
+  order.map(p=>`<div class="who"><p><span>${esc(S.names[p])}</span><span>${mk?'- '+L('bidWas',d.b[p]):p===dealer?'- '+(ban>=0&&ban<=c?L('cant',ban):L('last')):''}</span></p><div class="nums" role="group" aria-label="${esc(S.names[p])}">${Array.from({length:c+1},(_,v)=>`<button id="v${p}-${v}" data-p="${p}" data-v="${v}" aria-pressed="${a[p]===v}"${mk&&d.b[p]===v?' class="bid"':''}${!mk&&p===dealer&&v===ban&&a[p]!==v?' disabled':''}>${v}</button>`).join('')}</div></div>`).join('')+
   `<p class="msg${!ok&&full(a)?' bad':''}" role="status">${msg}</p><div class="acts"><button class="main" data-a="ok"${ok?'':' disabled'}>${L(mk?'write':'bidDone')}</button>${mk?`<button data-a="back">${L('rebid')}</button>`:''}${S.e?`<button data-a="cancel">${L('cancel')}</button>`:''}</div>`;
 }
 function drawGame(){
