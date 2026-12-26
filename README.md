@@ -84,7 +84,7 @@ Jocul (GitHub Pages) → Worker Cloudflare (ține cheia GitHub secretă, verific
 ```
 
 - Scorurile se salvează în **`clasament.json`**, în repository-ul de date privat **`country-founder-clasament`**, separat de cod (câte o listă pe continent). Cheia Worker-ului are acces **doar** la acel repository, deci nu poate modifica jocul. Ramura `clasament` din acest repository e doar o arhivă a datelor vechi.
-- Butonul „Clasament” arată **top 10** pe continentul ales, citit din același fișier, și **numărul de jocuri terminate** pe acel continent (jocuri cu scor salvat, din `statistici.json`).
+- Butonul „Clasament” arată **top 20** pe continentul ales, citit din același fișier, și **numărul de jocuri terminate** pe acel continent (jocuri cu scor salvat, din `statistici.json`).
 - Fișierul păstrează cele mai bune **200 de scoruri pe continent**, pentru că API-ul GitHub citește conținutul fișierelor doar până la 1 MB.
 - **Statistici** (doar pentru tine, pe GitHub): fișierul **`statistici.json`**, în același repository de date, numără jocurile **începute**, **terminate** (chiar dacă scorul nu e salvat) și cu scor **salvat**, în total și pe continente. Conține doar numere, fără date personale.
 - Worker-ul folosește aceeași verificare a scorurilor ca serverul Node.js (`src/validation.js`).
@@ -118,7 +118,7 @@ Jocul (GitHub Pages) → Worker Cloudflare (ține cheia GitHub secretă, verific
 2. Pune **Name:** `API_URL` și **Value:** adresa Worker-ului.
 3. Pornește publicarea: **Actions** → **Publicare pe GitHub Pages** → **Run workflow**.
 
-Gata: jocul de pe GitHub Pages salvează scorurile online, iar „Clasament” arată top 10.
+Gata: jocul de pe GitHub Pages salvează scorurile online, iar „Clasament” arată top 20.
 
 Setări opționale ale Worker-ului (ca variabile simple): `GITHUB_REPO`, `GITHUB_BRANCH`, `LEADERBOARD_PATH`, `STATS_PATH`, `ALLOWED_ORIGINS`, plus secretul `SESSION_SECRET`. Valorile implicite sunt `alexandrustoian/country-founder-clasament`, ramura `main` și site-urile `https://pauzadejoc.ro`, `https://www.pauzadejoc.ro` și `https://alexandrustoian.github.io`.
 

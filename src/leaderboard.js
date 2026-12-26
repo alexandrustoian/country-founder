@@ -6,7 +6,7 @@
 import { compareScores, totalTimeMs } from './config.js';
 
 const API_BASE = (import.meta.env?.VITE_API_URL || '').replace(/\/$/, '');
-const TOP = 10;
+const TOP = 20;
 const LOCAL_KEY = 'country-founder:local-scores';
 
 class ApiUnavailable extends Error {}
