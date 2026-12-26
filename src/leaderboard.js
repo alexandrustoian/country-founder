@@ -75,7 +75,7 @@ export async function fetchLeaderboard(region, mode = 'countries') {
 
 export async function submitScore({ gameId, name, score, answers, region, mode = 'countries' }) {
   if (!gameId) return submitLocal({ name, score, answers, region, mode }); // joc fără server
-  const res = await api('/api/scores', { method: 'POST', body: JSON.stringify({ gameId, name, score, answers }) });
+  const res = await api(`/api/scores?limit=${TOP}`, { method: 'POST', body: JSON.stringify({ gameId, name, score, answers }) });
   return { ...res, local: false };
 }
 
